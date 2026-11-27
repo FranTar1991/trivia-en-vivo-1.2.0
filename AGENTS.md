@@ -68,17 +68,17 @@ question blocks. A typical block is:
 ``` text
 ronda: 1
 pregunta: ¿Cuál es la pregunta?
-A: Primera respuesta
-B: Segunda respuesta
-C: Tercera respuesta
-D: Cuarta respuesta
-correcta: B
+1: Primera respuesta
+2: Segunda respuesta
+3: Tercera respuesta
+4: Cuarta respuesta
+correcta: 2
 dato: Explicación breve que se muestra después de revelar la respuesta.
 ```
 
 Important details: - `ronda` groups questions into rounds. - `pregunta`
-is the question text. - Options are keyed internally as `A`, `B`, `C`,
-and `D`. - `correcta` stores the correct internal letter. - `dato` is
+is the question text. - Options are keyed as `1`, `2`, `3`, and `4`.
+- `correcta` stores the correct option number. - `dato` is
 the explanatory fact shown after the answer is revealed. - Each question
 must have all four options and a valid correct answer. - Preserve
 Spanish wording and accents where present. - Do not add new fields such
@@ -88,37 +88,18 @@ sessions. Before creating a new bank, compare against the existing bank
 and any available project question-history file. If no complete history
 exists, say that duplicate-free status cannot be guaranteed.
 
-## Answer input: visible numbers versus internal keys
+## Answer input and internal keys
 
 The intended viewer experience discussed in the project is to show
 numbered choices (`1)`, `2)`, `3)`, `4)`) and let viewers submit `1`,
 `2`, `3`, or `4` in chat.
 
-The server can preserve the existing question-bank format by translating
-numeric input to the internal keys:
-
--   `1` → `A`
--   `2` → `B`
--   `3` → `C`
--   `4` → `D`
-
-This mapping must be consistent across: - the visible answer-card labels
-in the HTML; - the on-screen instruction text; - server-side chat answer
-parsing; - the simulator/test-answer generator; - any answer-count or
-result display.
-
-Do not change `preguntas.txt` to numeric option keys unless the parser
-and the user-approved data format are intentionally being migrated.
-
-**Important snapshot warning:** The supplied project snapshots are not
-fully consistent. One supplied `server.js` snapshot uses a numeric-input
-regex (`[1-4]`) and maps it to `ABCD`, while another uses letters
-(`[abcd]`). The supplied HTML snapshots still contain instructions
-telling viewers to send A/B/C/D. One simulator snippet also generates
-letter answers. Therefore, inspect the actual project folder and
-reconcile these paths before claiming numeric voting is completely
-implemented. Do not blindly overwrite the current files with an older
-snapshot.
+Numbers are the only answer identifiers throughout the project. The
+HTML labels choices `1)` through `4)`, the chat parser accepts those
+numbers, the simulator generates those numbers, and the server uses
+them directly for scoring, counts, and reveal events. `preguntas.txt`
+uses `1:` through `4:` and a numeric `correcta:` value. Do not reintroduce
+letter keys or translation layers.
 
 ## Timing and game flow
 
@@ -150,9 +131,9 @@ snapshot.
 -   The HTML uses a vertical 9:16-oriented layout, dark purple
     background, gold accents, and high-contrast answer cards. Preserve
     responsive sizing and legibility when editing the layout.
--   The supplied HTML uses the answer keys `A`--`D` as color/style
-    identifiers. Numeric labels should not accidentally break those
-    internal style mappings.
+-   The HTML uses numeric answer keys `1`--`4` for both labels and
+    answer data. Keep the four distinct high contrast colors mapped to
+    those numeric keys.
 
 ## Safe change workflow
 
@@ -175,12 +156,9 @@ snapshot.
 
 ## Current known follow-up checks
 
--   Verify whether the active HTML displays `1)`, `2)`, `3)`, `4)` and
-    tells viewers to submit `1`--`4`.
--   Verify whether the active server accepts numeric answers and maps
-    them to `A`--`D`.
--   Verify whether the simulator generates numeric answers rather than
-    letters.
+-   Numeric-only answer handling has been migrated across the active
+    HTML, server, simulator, and question bank. The numeric bank format
+    above is now required.
 -   Verify the active default question duration (15 vs. 20 seconds); the
     supplied snapshots disagree.
 -   Confirm the exact startup command and static-file directory from the
@@ -196,3 +174,14 @@ commands; - tests performed; - known limitations or unresolved issues.
 
 Do not store credentials, access tokens, private keys, or other secrets
 in this file.
+
+## Change log
+
+- 2026-11-27: Migrated answer identifiers from letters to numbers across
+  `preguntas.txt`, `server.js`, and `public/index.html`. The question
+  parser, chat votes, simulator, answer counts, and reveal payloads now
+  use `1`--`4` directly. No new dependencies or commands were added.
+  Checks performed: `node --check server.js`; validated all 250 question
+  blocks have four numeric options and a numeric correct answer; searched
+  active project files for remaining letter-key formats. Full live UI
+  and TikTok chat behavior were not exercised.
