@@ -7,6 +7,36 @@ Viewers answer multiple-choice questions in the LIVE chat. The game
 displays the current question, a countdown, four answer choices,
 response statistics, and a leaderboard.
 
+## Project vision
+
+This project is a TikTok LIVE trivia game that will eventually support
+multiple independent content creators.
+
+The long-term goal is for creators to use the application simultaneously,
+each with their own game session and state, questions and rounds, player
+rankings and scores, timers and controls, TikTok LIVE connection, and
+public game overlay.
+
+## Development strategy
+
+Development proceeds in three stages:
+
+1. **Architecture:** Refactor the existing application into clearly
+   separated, maintainable modules. Prepare foundations for independent
+   game sessions without implementing multi-creator functionality.
+2. **Game refinement:** Improve gameplay, scoring, presentation,
+   reliability, and user experience while keeping the existing
+   single-creator game fully functional.
+3. **Multi-creator implementation:** After the game is stable and
+   approved, implement independent creator sessions and prepare for
+   cloud deployment.
+
+Do not implement future features prematurely or add unnecessary
+complexity. Preserve existing game behavior and Socket.IO contracts
+unless explicitly requested. Keep future multi-creator requirements in
+mind in architectural decisions. Work incrementally and complete and
+validate each phase before moving to the next.
+
 Treat this file as persistent project context. Read it before changing
 code, and update it when an important architectural decision or behavior
 changes.
