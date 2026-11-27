@@ -1,0 +1,74 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control de Trivia</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#100b1e;color:#fff;font-family:Arial,sans-serif;padding:20px}
+.card{width:100%;max-width:460px;background:#1c1333;border:1px solid rgba(255,200,61,.35);border-radius:16px;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+h1{margin:0 0 6px;font-size:22px;color:#ffc83d}
+.status{font-size:14px;color:#cfc4ff;margin-bottom:20px}
+.main-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+button{border:0;border-radius:12px;padding:15px 16px;font-size:16px;font-weight:700;cursor:pointer;transition:transform .12s,opacity .2s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.4;cursor:not-allowed}
+#btn-stop{background:#ef4444;color:#fff}
+#btn-play{background:#22c55e;color:#081b0e}
+.sub-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec{background:#2c1f50;color:#fff;font-size:14px;padding:11px 12px}
+.tiktok{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,200,61,.25)}
+.tiktok h2{font-size:17px;color:#ffc83d;margin:0 0 10px}
+.tiktok-status{font-size:13px;color:#cfc4ff;min-height:18px;margin:0 0 10px;overflow-wrap:anywhere}
+.tiktok-row{display:flex;gap:8px}
+.tiktok input{min-width:0;flex:1;border:1px solid #59467d;border-radius:10px;background:#100b1e;color:#fff;padding:12px;font-size:15px}
+.tiktok button{padding:12px 13px;font-size:14px}
+#btn-connect{background:#22c55e;color:#081b0e}
+#btn-disconnect{background:#ef4444;color:#fff}
+
+</style></head><body>
+<div class="card">
+ <h1>🎛️ Control en Vivo</h1>
+ <div class="status" id="st">Conectando…</div>
+ <div class="main-btns">
+  <button id="btn-stop" onclick="socket.emit('ctl',{accion:'pausar'})">⏹ Detener</button>
+  <button id="btn-play" onclick="socket.emit('ctl',{accion:'reanudar'})">▶ Play</button>
+ </div>
+ <div class="sub-btns">
+  <button class="sec" onclick="socket.emit('ctl',{accion:'saltar'})">⏭ Saltar</button>
+  <button class="sec" onclick="socket.emit('ctl',{accion:'simular',n:10})">🤖 Simular 10</button>
+  <button class="sec" onclick="socket.emit('ctl',{accion:'bienvenida',n:1})">👋 Simular entrada</button>
+  <button class="sec" onclick="socket.emit('ctl',{accion:'bienvenida',n:5})">👥 Simular 5 entradas</button>
+ </div>
+ <section class="tiktok">
+  <h2>Conexión con TikTok LIVE</h2>
+  <div class="tiktok-status" id="tiktok-st">Desconectado. TikTok no se conecta automáticamente.</div>
+  <div class="tiktok-row">
+   <input id="tiktok-user" type="text" value="fran.tardencilla" placeholder="Usuario de TikTok (sin @)" autocomplete="off">
+  </div>
+  <div class="tiktok-row" style="margin-top:9px">
+   <button id="btn-connect" onclick="conectarTikTok()">Conectar a TikTok</button>
+   <button id="btn-disconnect" onclick="desconectarTikTok()" disabled>Desconectar</button>
+  </div>
+ </section>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io(),$=id=>document.getElementById(id);
+function conectarTikTok(){
+ socket.emit('ctl',{accion:'tiktok_conectar',usuario:$('tiktok-user').value});
+}
+function desconectarTikTok(){
+ socket.emit('ctl',{accion:'tiktok_desconectar'});
+}
+socket.on('estado_tiktok',d=>{
+ $('tiktok-st').textContent=d.estado || 'Sin conectar';
+ if(d.usuario) $('tiktok-user').value=d.usuario;
+ $('btn-connect').disabled=!!d.conectando || !!d.conectado;
+ $('btn-disconnect').disabled=!d.conectando && !d.conectado;
+});
+socket.on('estado_control',d=>{
+ $('btn-stop').disabled=!!d.pausado;
+ $('btn-play').disabled=!d.pausado;
+ const rTxt=d.totalRondas?`Ronda ${d.ronda}/${d.totalRondas}`:'Sin rondas';
+ $('st').textContent=d.pausado
+  ?`⏸ EN PAUSA (${rTxt}) — Puedes hablar con el público`
+  :`▶ ACTIVO · Fase: ${d.fase} · ${rTxt}`;
+});
+</script></body></html>

@@ -1,0 +1,2028 @@
+# --- RONDA 1 ---
+ronda: 1
+pregunta: ¿Qué estrecho separa Asia de América del Norte?
+1: Estrecho de Bering
+2: Estrecho de Gibraltar
+3: Canal de la Mancha
+4: Estrecho de Malaca
+correcta: 1
+dato: El estrecho de Bering separa Siberia de Alaska.
+
+pregunta: ¿En qué país se encuentra la región de Transilvania?
+1: Hungría
+2: Rumanía
+3: Serbia
+4: Bulgaria
+correcta: 2
+dato: Transilvania es una región histórica situada en el centro de Rumanía.
+
+pregunta: ¿Cuál es la capital de Nueva Zelanda?
+1: Auckland
+2: Christchurch
+3: Wellington
+4: Hamilton
+correcta: 3
+dato: Wellington es la capital desde 1865.
+
+pregunta: ¿Qué río atraviesa la ciudad de Budapest?
+1: Danubio
+2: Rin
+3: Sena
+4: Tíber
+correcta: 1
+dato: El Danubio divide Budapest en las zonas históricas de Buda y Pest.
+
+pregunta: ¿Cuál de estos países no tiene salida al mar?
+1: Croacia
+2: Eslovenia
+3: Eslovaquia
+4: Albania
+correcta: 3
+dato: Eslovaquia es un país sin litoral de Europa central.
+
+pregunta: ¿En qué continente está el desierto de Atacama?
+1: África
+2: Asia
+3: América del Sur
+4: Oceanía
+correcta: 3
+dato: El Atacama se extiende principalmente por el norte de Chile.
+
+pregunta: ¿Qué país tiene forma de bota en los mapas?
+1: Grecia
+2: Italia
+3: Portugal
+4: Noruega
+correcta: 2
+dato: La península italiana suele compararse con una bota.
+
+pregunta: ¿Cuál es la capital de Marruecos?
+1: Casablanca
+2: Marrakech
+3: Fez
+4: Rabat
+correcta: 4
+dato: Rabat es la capital política y administrativa de Marruecos.
+
+pregunta: ¿En qué país se encuentra la ciudad de Dubrovnik?
+1: Montenegro
+2: Croacia
+3: Grecia
+4: Eslovenia
+correcta: 2
+dato: Dubrovnik es una ciudad costera croata junto al mar Adriático.
+
+pregunta: ¿Qué mar se encuentra entre la península arábiga y el noreste de África?
+1: Mar Rojo
+2: Mar Negro
+3: Mar Caspio
+4: Mar Báltico
+correcta: 1
+dato: El mar Rojo separa la península arábiga de África.
+
+pregunta: ¿Cuál es la capital de Canadá?
+1: Toronto
+2: Vancouver
+3: Ottawa
+4: Montreal
+correcta: 3
+dato: Ottawa, en Ontario, es la capital de Canadá.
+
+pregunta: ¿Qué país sudamericano tiene como capital a Sucre según su constitución?
+1: Perú
+2: Bolivia
+3: Paraguay
+4: Ecuador
+correcta: 2
+dato: Sucre es la capital constitucional de Bolivia; La Paz es sede del gobierno.
+
+pregunta: ¿En qué cordillera se encuentra el monte Aconcagua?
+1: Alpes
+2: Himalaya
+3: Andes
+4: Montes Urales
+correcta: 3
+dato: El Aconcagua está en los Andes argentinos.
+
+pregunta: ¿Cuál es la isla más grande del mar Mediterráneo?
+1: Cerdeña
+2: Chipre
+3: Sicilia
+4: Creta
+correcta: 3
+dato: Sicilia es la mayor isla del Mediterráneo.
+
+pregunta: ¿Qué país tiene como moneda el forinto?
+1: Polonia
+2: Hungría
+3: Chequia
+4: Rumanía
+correcta: 2
+dato: El forinto es la moneda oficial de Hungría.
+
+pregunta: ¿Cuál es la capital de Senegal?
+1: Bamako
+2: Dakar
+3: Conakri
+4: Abiyán
+correcta: 2
+dato: Dakar está situada en la península de Cabo Verde, en Senegal.
+
+pregunta: ¿Qué canal conecta el mar Mediterráneo con el mar Rojo?
+1: Canal de Panamá
+2: Canal de Kiel
+3: Canal de Suez
+4: Canal de Corinto
+correcta: 3
+dato: El canal de Suez atraviesa Egipto y une ambos mares.
+
+pregunta: ¿En qué país está el monte Fuji?
+1: China
+2: Japón
+3: Corea del Sur
+4: Tailandia
+correcta: 2
+dato: El monte Fuji es la montaña más alta de Japón.
+
+pregunta: ¿Cuál es la capital de Islandia?
+1: Oslo
+2: Helsinki
+3: Reikiavik
+4: Estocolmo
+correcta: 3
+dato: Reikiavik es la capital y ciudad más grande de Islandia.
+
+pregunta: ¿Qué país africano tiene como capital a Addis Abeba?
+1: Etiopía
+2: Kenia
+3: Uganda
+4: Tanzania
+correcta: 1
+dato: Addis Abeba es la capital de Etiopía.
+
+pregunta: ¿Qué lago comparten Perú y Bolivia?
+1: Lago Victoria
+2: Lago Titicaca
+3: Lago Baikal
+4: Lago Tanganica
+correcta: 2
+dato: El Titicaca se encuentra en el altiplano andino.
+
+pregunta: ¿Cuál es la capital de Vietnam?
+1: Ho Chi Minh
+2: Da Nang
+3: Hanói
+4: Hue
+correcta: 3
+dato: Hanói es la capital de Vietnam, en el norte del país.
+
+pregunta: ¿En qué país se encuentra la región de Baviera?
+1: Austria
+2: Alemania
+3: Suiza
+4: Bélgica
+correcta: 2
+dato: Baviera es uno de los estados federados de Alemania.
+
+pregunta: ¿Qué océano baña la costa occidental de México?
+1: Atlántico
+2: Índico
+3: Pacífico
+4: Ártico
+correcta: 3
+dato: El océano Pacífico bordea la costa occidental mexicana.
+
+pregunta: ¿Cuál es la capital de Uruguay?
+1: Montevideo
+2: Punta del Este
+3: Colonia del Sacramento
+4: Salto
+correcta: 1
+dato: Montevideo concentra la sede del gobierno uruguayo.
+
+
+# --- RONDA 2 ---
+ronda: 2
+pregunta: ¿Cuánto es el 15 % de 240?
+1: 24
+2: 30
+3: 36
+4: 42
+correcta: 3
+dato: El 10 % es 24 y el 5 % es 12; juntos suman 36.
+
+pregunta: Si un artículo cuesta 80 y recibe un descuento del 25 %, ¿cuánto se paga?
+1: 55
+2: 60
+3: 65
+4: 70
+correcta: 2
+dato: El descuento es 20, por lo que el precio final es 60.
+
+pregunta: ¿Cuál es el resultado de 7 al cuadrado?
+1: 14
+2: 21
+3: 49
+4: 56
+correcta: 3
+dato: Elevar 7 al cuadrado significa multiplicar 7 por 7.
+
+pregunta: ¿Cuántos lados tiene un dodecágono?
+1: 10
+2: 11
+3: 12
+4: 14
+correcta: 3
+dato: El prefijo dodeca- indica doce.
+
+pregunta: ¿Cuál es el número primo más pequeño?
+1: 0
+2: 1
+3: 2
+4: 3
+correcta: 3
+dato: El 2 es el único número primo par.
+
+pregunta: ¿Cuánto es 3/4 expresado como porcentaje?
+1: 25 %
+2: 50 %
+3: 75 %
+4: 80 %
+correcta: 3
+dato: Tres cuartos equivalen a 0,75 o 75 %.
+
+pregunta: ¿Cuál es el perímetro de un cuadrado de lado 9 cm?
+1: 18 cm
+2: 27 cm
+3: 36 cm
+4: 81 cm
+correcta: 3
+dato: El perímetro del cuadrado es cuatro veces su lado.
+
+pregunta: ¿Qué número romano representa  XL?
+1: 30
+2: 40
+3: 50
+4: 60
+correcta: 2
+dato: X antes de L significa 50 menos 10.
+
+pregunta: ¿Cuánto es 144 dividido entre 12?
+1: 10
+2: 11
+3: 12
+4: 14
+correcta: 3
+dato: 12 por 12 es 144.
+
+pregunta: ¿Cuál es el valor de 2³ + 3²?
+1: 13
+2: 15
+3: 17
+4: 19
+correcta: 3
+dato: 2³ es 8 y 3² es 9; la suma es 17.
+
+pregunta: Un triángulo tiene ángulos de 50° y 60°. ¿Cuánto mide el tercero?
+1: 60°
+2: 70°
+3: 80°
+4: 90°
+correcta: 2
+dato: Los ángulos interiores de un triángulo suman 180 grados.
+
+pregunta: ¿Cuál es el promedio de 6, 8 y 10?
+1: 7
+2: 8
+3: 9
+4: 10
+correcta: 2
+dato: La suma es 24 y, al dividir entre tres, resulta 8.
+
+pregunta: ¿Qué fracción es equivalente a 2/5?
+1: 4/10
+2: 3/10
+3: 5/8
+4: 6/10
+correcta: 1
+dato: Multiplicar numerador y denominador por 2 da 4/10.
+
+pregunta: ¿Cuántos minutos hay en 2,5 horas?
+1: 120
+2: 135
+3: 150
+4: 180
+correcta: 3
+dato: Dos horas son 120 minutos y media hora son 30.
+
+pregunta: Si x + 17 = 29, ¿cuánto vale x?
+1: 10
+2: 11
+3: 12
+4: 13
+correcta: 3
+dato: Restar 17 a ambos lados deja x igual a 12.
+
+pregunta: ¿Cuál es el área de un rectángulo de 8 cm por 5 cm?
+1: 13 cm²
+2: 26 cm²
+3: 40 cm²
+4: 80 cm²
+correcta: 3
+dato: El área de un rectángulo es base por altura.
+
+pregunta: ¿Qué número sigue en la secuencia 2, 6, 18, 54...?
+1: 108
+2: 126
+3: 162
+4: 216
+correcta: 3
+dato: Cada término se obtiene multiplicando el anterior por 3.
+
+pregunta: ¿Cuánto es la raíz cuadrada de 225?
+1: 12
+2: 13
+3: 15
+4: 25
+correcta: 3
+dato: 15 multiplicado por 15 es 225.
+
+pregunta: ¿Cuál es el mínimo común múltiplo de 4 y 6?
+1: 8
+2: 10
+3: 12
+4: 24
+correcta: 3
+dato: 12 es el menor número divisible entre 4 y entre 6.
+
+pregunta: Un vehículo recorre 180 km en 3 horas. ¿Cuál es su velocidad media?
+1: 50 km/h
+2: 60 km/h
+3: 70 km/h
+4: 90 km/h
+correcta: 2
+dato: La velocidad media es distancia dividida entre tiempo.
+
+pregunta: ¿Cuánto es 1,2 + 0,35?
+1: 1,45
+2: 1,50
+3: 1,55
+4: 1,65
+correcta: 3
+dato: Alinear los decimales permite sumar 1,20 y 0,35.
+
+pregunta: ¿Cuántas diagonales tiene un pentágono?
+1: 3
+2: 4
+3: 5
+4: 7
+correcta: 3
+dato: Un pentágono tiene cinco diagonales.
+
+pregunta: Si 5 cuadernos cuestan 15, ¿cuánto cuestan 8 al mismo precio unitario?
+1: 18
+2: 21
+3: 24
+4: 30
+correcta: 3
+dato: Cada cuaderno cuesta 3; ocho cuestan 24.
+
+pregunta: ¿Cuál es el valor absoluto de -23?
+1: -23
+2: 0
+3: 23
+4: 46
+correcta: 3
+dato: El valor absoluto representa la distancia al cero.
+
+pregunta: ¿Cuántos grados tiene un ángulo llano?
+1: 90°
+2: 120°
+3: 180°
+4: 360°
+correcta: 3
+dato: Un ángulo llano forma una línea recta.
+
+
+# --- RONDA 3 ---
+ronda: 3
+pregunta: ¿Qué órgano del cuerpo humano produce la insulina?
+1: Hígado
+2: Páncreas
+3: Riñones
+4: Estómago
+correcta: 2
+dato: El páncreas produce insulina, una hormona que regula la glucosa en sangre.
+
+pregunta: ¿Qué gas constituye la mayor parte de la atmósfera terrestre?
+1: Oxígeno
+2: Dióxido de carbono
+3: Nitrógeno
+4: Argón
+correcta: 3
+dato: El nitrógeno representa aproximadamente el 78 % del aire.
+
+pregunta: ¿Cómo se llama el proceso por el que las plantas pierden vapor de agua?
+1: Fermentación
+2: Transpiración
+3: Germinación
+4: Polinización
+correcta: 2
+dato: La transpiración ocurre principalmente a través de los estomas de las hojas.
+
+pregunta: ¿Qué parte de la célula contiene la mayor parte del material genético?
+1: Membrana
+2: Núcleo
+3: Citoplasma
+4: Ribosoma
+correcta: 2
+dato: En las células eucariotas, el ADN se encuentra principalmente en el núcleo.
+
+pregunta: ¿Qué instrumento mide la presión atmosférica?
+1: Termómetro
+2: Barómetro
+3: Anemómetro
+4: Higrómetro
+correcta: 2
+dato: El barómetro se utiliza para medir la presión del aire.
+
+pregunta: ¿Qué vitamina puede producir la piel con ayuda de la luz solar?
+1: Vitamina A
+2: Vitamina B12
+3: Vitamina C
+4: Vitamina D
+correcta: 4
+dato: La exposición solar permite que la piel sintetice vitamina D.
+
+pregunta: ¿Cuál es la unidad básica de la herencia?
+1: Neurona
+2: Gen
+3: Tejido
+4: Enzima
+correcta: 2
+dato: Los genes son segmentos de ADN que contienen información hereditaria.
+
+pregunta: ¿Qué fenómeno explica que el cielo se vea azul durante el día?
+1: Efecto Doppler
+2: Dispersión de Rayleigh
+3: Reflexión total
+4: Conducción térmica
+correcta: 2
+dato: La atmósfera dispersa más la luz azul que otras longitudes de onda visibles.
+
+pregunta: ¿Qué metal es líquido a temperatura ambiente?
+1: Hierro
+2: Mercurio
+3: Cobre
+4: Aluminio
+correcta: 2
+dato: El mercurio es un metal que permanece líquido a temperatura ambiente.
+
+pregunta: ¿Qué estructura del oído ayuda principalmente al equilibrio?
+1: Cóclea
+2: Canales semicirculares
+3: Tímpano
+4: Martillo
+correcta: 2
+dato: Los canales semicirculares detectan movimientos de rotación de la cabeza.
+
+pregunta: ¿Cuál es el pH aproximado del agua pura a 25 °C?
+1: 5
+2: 6
+3: 7
+4: 9
+correcta: 3
+dato: El agua pura es neutra y tiene un pH cercano a 7.
+
+pregunta: ¿Qué tipo de animal es una salamandra?
+1: Reptil
+2: Anfibio
+3: Mamífero
+4: Pez
+correcta: 2
+dato: Las salamandras son anfibios, como las ranas y los sapos.
+
+pregunta: ¿Qué partícula subatómica tiene carga negativa?
+1: Protón
+2: Neutrón
+3: Electrón
+4: Núcleo
+correcta: 3
+dato: Los electrones tienen carga eléctrica negativa.
+
+pregunta: ¿Qué capa de la Tierra es sólida y forma las placas tectónicas?
+1: Núcleo externo
+2: Manto inferior
+3: Litosfera
+4: Núcleo interno
+correcta: 3
+dato: La litosfera incluye la corteza y la parte superior rígida del manto.
+
+pregunta: ¿Qué científico formuló las leyes del movimiento y la gravitación universal?
+1: Albert Einstein
+2: Isaac Newton
+3: Galileo Galilei
+4: Niels Bohr
+correcta: 2
+dato: Newton presentó sus leyes del movimiento y la gravitación en 1687.
+
+pregunta: ¿Cómo se llama el cambio de estado de sólido a gas sin pasar por líquido?
+1: Condensación
+2: Sublimación
+3: Fusión
+4: Solidificación
+correcta: 2
+dato: La sublimación ocurre, por ejemplo, con el hielo seco.
+
+pregunta: ¿Qué células sanguíneas ayudan principalmente a combatir infecciones?
+1: Glóbulos rojos
+2: Plaquetas
+3: Glóbulos blancos
+4: Plasma
+correcta: 3
+dato: Los leucocitos forman parte del sistema inmunitario.
+
+pregunta: ¿Qué escala se utiliza para medir la dureza de los minerales?
+1: Richter
+2: Mohs
+3: Celsius
+4: Beaufort
+correcta: 2
+dato: La escala de Mohs clasifica minerales según su resistencia al rayado.
+
+pregunta: ¿Qué nombre recibe la energía almacenada en los alimentos?
+1: Energía química
+2: Energía nuclear
+3: Energía sonora
+4: Energía magnética
+correcta: 1
+dato: Los enlaces químicos de los nutrientes almacenan energía utilizable por el organismo.
+
+pregunta: ¿Qué planeta tiene el día más largo en relación con su año?
+1: Mercurio
+2: Venus
+3: Marte
+4: Neptuno
+correcta: 2
+dato: Venus tarda más en girar sobre su eje que en completar una órbita solar.
+
+pregunta: ¿Qué tejido conecta los músculos con los huesos?
+1: Cartílago
+2: Ligamento
+3: Tendón
+4: Dermis
+correcta: 3
+dato: Los tendones transmiten la fuerza muscular a los huesos.
+
+pregunta: ¿Cuál es el principal componente del gas natural?
+1: Metano
+2: Propano
+3: Butano
+4: Etano
+correcta: 1
+dato: El metano suele ser el componente predominante del gas natural.
+
+pregunta: ¿Qué nombre recibe la ciencia que estudia los hongos?
+1: Botánica
+2: Micología
+3: Ecología
+4: Zoología
+correcta: 2
+dato: La micología estudia los hongos, incluidas levaduras y setas.
+
+pregunta: ¿Qué fenómeno ocurre cuando la Luna se interpone entre la Tierra y el Sol?
+1: Eclipse lunar
+2: Eclipse solar
+3: Solsticio
+4: Equinoccio
+correcta: 2
+dato: En un eclipse solar, la Luna bloquea total o parcialmente la luz del Sol.
+
+pregunta: ¿Qué tipo de roca se forma al enfriarse el magma o la lava?
+1: Sedimentaria
+2: Metamórfica
+3: Ígnea
+4: Orgánica
+correcta: 3
+dato: Las rocas ígneas se originan por el enfriamiento y solidificación de material fundido.
+
+
+# --- RONDA 4 ---
+ronda: 4
+pregunta: ¿En qué año cayó Constantinopla ante los otomanos?
+1: 1204
+2: 1453
+3: 1492
+4: 1521
+correcta: 2
+dato: La caída de Constantinopla en 1453 marcó el fin del Imperio bizantino.
+
+pregunta: ¿Qué civilización construyó la ciudad de Petra?
+1: Fenicia
+2: Nabatea
+3: Hitita
+4: Minoica
+correcta: 2
+dato: Petra fue una importante ciudad nabatea en la actual Jordania.
+
+pregunta: ¿Quién fue la primera mujer en ganar un Premio Nobel?
+1: Ada Lovelace
+2: Marie Curie
+3: Rosalind Franklin
+4: Jane Addams
+correcta: 2
+dato: Marie Curie recibió el Nobel de Física en 1903.
+
+pregunta: ¿Qué documento inglés de 1215 limitó el poder del rey Juan?
+1: Carta Magna
+2: Bill of Rights
+3: Edicto de Milán
+4: Tratado de Versalles
+correcta: 1
+dato: La Carta Magna estableció límites y garantías frente al poder real.
+
+pregunta: ¿En qué país comenzó la Revolución Industrial?
+1: Francia
+2: Alemania
+3: Gran Bretaña
+4: Estados Unidos
+correcta: 3
+dato: La Revolución Industrial comenzó en Gran Bretaña durante el siglo XVIII.
+
+pregunta: ¿Quién fue conocido como el Libertador de gran parte del norte de Sudamérica?
+1: José de San Martín
+2: Simón Bolívar
+3: Bernardo O'Higgins
+4: Antonio José de Sucre
+correcta: 2
+dato: Bolívar lideró campañas independentistas en varios países sudamericanos.
+
+pregunta: ¿Qué imperio tenía su capital en Tenochtitlan?
+1: Maya
+2: Inca
+3: Azteca
+4: Olmeca
+correcta: 3
+dato: Tenochtitlan fue la capital del Imperio mexica o azteca.
+
+pregunta: ¿En qué año se firmó la Declaración de Independencia de Estados Unidos?
+1: 1776
+2: 1783
+3: 1789
+4: 1812
+correcta: 1
+dato: La Declaración fue aprobada el 4 de julio de 1776.
+
+pregunta: ¿Qué faraón es famoso por su tumba casi intacta descubierta en 1922?
+1: Ramsés II
+2: Tutankamón
+3: Akenatón
+4: Keops
+correcta: 2
+dato: Howard Carter descubrió la tumba de Tutankamón en el Valle de los Reyes.
+
+pregunta: ¿Qué guerra terminó con el Tratado de Versalles de 1919?
+1: Guerra de Crimea
+2: Primera Guerra Mundial
+3: Guerra Franco-Prusiana
+4: Segunda Guerra Mundial
+correcta: 2
+dato: El tratado formalizó la paz entre Alemania y las potencias aliadas.
+
+pregunta: ¿Quién fue la reina de Egipto asociada con Julio César y Marco Antonio?
+1: Nefertiti
+2: Hatshepsut
+3: Cleopatra VII
+4: Sobekneferu
+correcta: 3
+dato: Cleopatra VII fue la última gobernante activa de la dinastía ptolemaica.
+
+pregunta: ¿Qué pueblo antiguo desarrolló la escritura cuneiforme?
+1: Sumerios
+2: Romanos
+3: Vikingos
+4: Persas
+correcta: 1
+dato: La escritura cuneiforme surgió en Mesopotamia, especialmente entre los sumerios.
+
+pregunta: ¿Qué líder encabezó la independencia de India mediante la resistencia no violenta?
+1: Jawaharlal Nehru
+2: Mahatma Gandhi
+3: Subhas Chandra Bose
+4: Muhammad Ali Jinnah
+correcta: 2
+dato: Gandhi impulsó la resistencia civil no violenta contra el dominio británico.
+
+pregunta: ¿En qué año comenzó la Revolución francesa?
+1: 1776
+2: 1789
+3: 1815
+4: 1848
+correcta: 2
+dato: La toma de la Bastilla ocurrió el 14 de julio de 1789.
+
+pregunta: ¿Qué ciudad fue sepultada por la erupción del Vesubio en el año 79?
+1: Atenas
+2: Pompeya
+3: Cartago
+4: Esparta
+correcta: 2
+dato: Pompeya quedó cubierta por ceniza y material volcánico.
+
+pregunta: ¿Quién fue el primer emperador romano?
+1: Julio César
+2: Nerón
+3: Augusto
+4: Trajano
+correcta: 3
+dato: Augusto se convirtió en el primer emperador romano en el 27 a. C.
+
+pregunta: ¿Qué expedición completó la primera vuelta al mundo?
+1: Colón
+2: Magallanes-Elcano
+3: James Cook
+4: Vasco da Gama
+correcta: 2
+dato: La expedición iniciada por Magallanes fue completada por Juan Sebastián Elcano en 1522.
+
+pregunta: ¿Qué muro dividió una ciudad europea durante la Guerra Fría?
+1: Muro de Adriano
+2: Muro de Berlín
+3: Muralla de Ávila
+4: Muro de las Lamentaciones
+correcta: 2
+dato: El Muro de Berlín separó Berlín Oriental y Occidental desde 1961 hasta 1989.
+
+pregunta: ¿Qué cultura antigua construyó Chichén Itzá?
+1: Inca
+2: Maya
+3: Moche
+4: Nazca
+correcta: 2
+dato: Chichén Itzá fue una importante ciudad maya en la península de Yucatán.
+
+pregunta: ¿Quién fue el primer presidente de Sudáfrica elegido en elecciones democráticas multirraciales?
+1: Desmond Tutu
+2: Nelson Mandela
+3: F. W. de Klerk
+4: Thabo Mbeki
+correcta: 2
+dato: Mandela asumió la presidencia en 1994.
+
+pregunta: ¿Qué dinastía gobernaba China durante la construcción de gran parte de la Ciudad Prohibida?
+1: Han
+2: Tang
+3: Ming
+4: Qing
+correcta: 3
+dato: La Ciudad Prohibida fue construida principalmente bajo la dinastía Ming.
+
+pregunta: ¿Qué movimiento artístico se asocia con Pablo Picasso y Georges Braque?
+1: Impresionismo
+2: Cubismo
+3: Surrealismo
+4: Barroco
+correcta: 2
+dato: El cubismo descompone las formas en figuras geométricas y múltiples perspectivas.
+
+pregunta: ¿Qué tratado creó formalmente la Unión Europea en 1993?
+1: Tratado de Roma
+2: Tratado de Maastricht
+3: Tratado de Lisboa
+4: Tratado de Utrecht
+correcta: 2
+dato: El Tratado de Maastricht entró en vigor en 1993.
+
+pregunta: ¿Qué navegante llegó a la India por mar rodeando África en 1498?
+1: Cristóbal Colón
+2: Vasco da Gama
+3: Fernando de Magallanes
+4: Bartolomé Díaz
+correcta: 2
+dato: Vasco da Gama llegó a Calicut en 1498.
+
+pregunta: ¿Qué antigua ciudad fue la capital del Imperio asirio en tiempos de Senaquerib?
+1: Nínive
+2: Babilonia
+3: Ur
+4: Persépolis
+correcta: 1
+dato: Nínive fue una de las grandes capitales del Imperio neoasirio.
+
+
+# --- RONDA 5 ---
+ronda: 5
+pregunta: ¿Qué instrumento musical tiene normalmente 88 teclas?
+1: Acordeón
+2: Piano moderno
+3: Clavecín
+4: Órgano portátil
+correcta: 2
+dato: El piano estándar moderno suele tener 88 teclas.
+
+pregunta: ¿Quién escribió la novela 'Cien años de soledad'?
+1: Mario Vargas Llosa
+2: Gabriel García Márquez
+3: Julio Cortázar
+4: Carlos Fuentes
+correcta: 2
+dato: La novela de García Márquez se publicó en 1967.
+
+pregunta: ¿En qué museo se encuentra la Mona Lisa?
+1: Museo del Prado
+2: Louvre
+3: British Museum
+4: Uffizi
+correcta: 2
+dato: La Mona Lisa se exhibe en el Museo del Louvre, en París.
+
+pregunta: ¿Qué compositor creó el ballet 'El lago de los cisnes'?
+1: Mozart
+2: Tchaikovsky
+3: Chopin
+4: Vivaldi
+correcta: 2
+dato: Piotr Ilich Tchaikovsky compuso el ballet estrenado en 1877.
+
+pregunta: ¿Cuál es el idioma original de la obra 'Don Quijote de la Mancha'?
+1: Italiano
+2: Español
+3: Francés
+4: Portugués
+correcta: 2
+dato: Miguel de Cervantes publicó la primera parte en español en 1605.
+
+pregunta: ¿Qué pintora mexicana es conocida por sus autorretratos?
+1: Remedios Varo
+2: Frida Kahlo
+3: Leonora Carrington
+4: María Izquierdo
+correcta: 2
+dato: Frida Kahlo realizó numerosos autorretratos con elementos simbólicos.
+
+pregunta: ¿Qué género literario suele narrar hechos imaginarios en prosa extensa?
+1: Ensayo
+2: Novela
+3: Oda
+4: Epigrama
+correcta: 2
+dato: La novela es una narración extensa de ficción en prosa.
+
+pregunta: ¿Qué país es la cuna del flamenco?
+1: Portugal
+2: España
+3: Italia
+4: Grecia
+correcta: 2
+dato: El flamenco se desarrolló especialmente en Andalucía.
+
+pregunta: ¿Quién pintó 'La noche estrellada'?
+1: Claude Monet
+2: Vincent van Gogh
+3: Salvador Dalí
+4: Paul Cézanne
+correcta: 2
+dato: Van Gogh pintó la obra en 1889 durante su estancia en Saint-Rémy.
+
+pregunta: ¿Qué escritor creó al detective Sherlock Holmes?
+1: Agatha Christie
+2: Arthur Conan Doyle
+3: Edgar Allan Poe
+4: Charles Dickens
+correcta: 2
+dato: Arthur Conan Doyle presentó a Holmes en 1887.
+
+pregunta: ¿Cuál de estos instrumentos pertenece a la familia de viento-madera?
+1: Trompeta
+2: Clarinete
+3: Trombón
+4: Tuba
+correcta: 2
+dato: El clarinete produce sonido mediante una lengüeta simple.
+
+pregunta: ¿Qué movimiento artístico tuvo como figura destacada a Salvador Dalí?
+1: Realismo
+2: Surrealismo
+3: Neoclasicismo
+4: Futurismo
+correcta: 2
+dato: Dalí es uno de los representantes más conocidos del surrealismo.
+
+pregunta: ¿Qué poeta chileno recibió el Nobel de Literatura en 1971?
+1: Gabriela Mistral
+2: Pablo Neruda
+3: Vicente Huidobro
+4: Nicanor Parra
+correcta: 2
+dato: Pablo Neruda recibió el Nobel de Literatura en 1971.
+
+pregunta: ¿Qué forma poética japonesa suele organizarse en tres versos de 5, 7 y 5 moras?
+1: Soneto
+2: Haiku
+3: Romance
+4: Oda
+correcta: 2
+dato: El haiku tradicional japonés se asocia con el patrón 5-7-5.
+
+pregunta: ¿Quién compuso la ópera 'La flauta mágica'?
+1: Beethoven
+2: Mozart
+3: Verdi
+4: Wagner
+correcta: 2
+dato: Wolfgang Amadeus Mozart compuso esta ópera estrenada en 1791.
+
+pregunta: ¿Qué escultor creó la estatua 'El pensador'?
+1: Auguste Rodin
+2: Donatello
+3: Miguel Ángel
+4: Bernini
+correcta: 1
+dato: Rodin creó El pensador como parte de un proyecto mayor llamado La puerta del Infierno.
+
+pregunta: ¿Qué novela comienza con la frase 'Llamadme Ismael'?
+1: Moby-Dick
+2: La isla del tesoro
+3: Robinson Crusoe
+4: Los viajes de Gulliver
+correcta: 1
+dato: La frase inicial pertenece a Moby-Dick, de Herman Melville.
+
+pregunta: ¿Qué país es famoso por el teatro tradicional Kabuki?
+1: China
+2: Japón
+3: India
+4: Corea del Sur
+correcta: 2
+dato: El Kabuki es una forma clásica de teatro japonés.
+
+pregunta: ¿Qué artista pintó el techo de la Capilla Sixtina?
+1: Rafael
+2: Miguel Ángel
+3: Botticelli
+4: Caravaggio
+correcta: 2
+dato: Miguel Ángel pintó los frescos del techo entre 1508 y 1512.
+
+pregunta: ¿Qué escritor argentino escribió 'Ficciones'?
+1: Jorge Luis Borges
+2: Ernesto Sábato
+3: Adolfo Bioy Casares
+4: Roberto Arlt
+correcta: 1
+dato: Ficciones es una colección de cuentos publicada por Borges en 1944.
+
+pregunta: ¿Qué baile nació en la región del Río de la Plata?
+1: Samba
+2: Tango
+3: Merengue
+4: Cumbia
+correcta: 2
+dato: El tango se desarrolló en el área de Buenos Aires y Montevideo.
+
+pregunta: ¿Qué compositor quedó sordo progresivamente y aun así continuó creando música?
+1: Frédéric Chopin
+2: Ludwig van Beethoven
+3: Johann Strauss
+4: Franz Schubert
+correcta: 2
+dato: Beethoven sufrió una pérdida auditiva progresiva desde joven.
+
+pregunta: ¿Cuál es el nombre del teatro de ópera más famoso de Milán?
+1: La Scala
+2: La Fenice
+3: San Carlo
+4: Arena de Verona
+correcta: 1
+dato: El Teatro alla Scala abrió en 1778 en Milán.
+
+pregunta: ¿Qué autora escribió 'Orgullo y prejuicio'?
+1: Emily Brontë
+2: Jane Austen
+3: Mary Shelley
+4: Virginia Woolf
+correcta: 2
+dato: Jane Austen publicó Orgullo y prejuicio en 1813.
+
+pregunta: ¿Qué técnica pictórica utiliza pequeños puntos de color para formar imágenes?
+1: Fresco
+2: Puntillismo
+3: Acuarela
+4: Grabado
+correcta: 2
+dato: El puntillismo aplica puntos de color que se mezclan ópticamente a distancia.
+
+
+# --- RONDA 6 ---
+ronda: 6
+pregunta: ¿Qué significan las siglas URL en internet?
+1: Uniform Resource Locator
+2: Universal Reading Link
+3: User Route List
+4: Unified Reference Language
+correcta: 1
+dato: Una URL identifica la dirección de un recurso en la web.
+
+pregunta: ¿Qué empresa desarrolló el sistema operativo Android inicialmente antes de ser adquirida por Google?
+1: Nokia
+2: Android Inc.
+3: Palm
+4: BlackBerry
+correcta: 2
+dato: Google adquirió Android Inc. en 2005.
+
+pregunta: ¿Qué dispositivo convierte señales digitales en señales adecuadas para una conexión de red?
+1: Escáner
+2: Módem
+3: Proyector
+4: Micrófono
+correcta: 2
+dato: El término módem viene de modulador-demodulador.
+
+pregunta: ¿Cuál es la función principal de la memoria RAM?
+1: Almacenar archivos permanentemente
+2: Guardar datos temporales en uso
+3: Enfriar el procesador
+4: Proteger contra virus
+correcta: 2
+dato: La RAM guarda temporalmente datos y programas que el sistema está utilizando.
+
+pregunta: ¿Qué lenguaje se utiliza principalmente para dar estructura a una página web?
+1: HTML
+2: SQL
+3: Python
+4: Bash
+correcta: 1
+dato: HTML define la estructura y el contenido de una página web.
+
+pregunta: ¿Qué significa GPS?
+1: Global Positioning System
+2: General Path Service
+3: Geographic Program Signal
+4: Ground Position Software
+correcta: 1
+dato: GPS es un sistema de posicionamiento basado en satélites.
+
+pregunta: ¿Qué componente de una computadora ejecuta instrucciones y cálculos?
+1: CPU
+2: SSD
+3: Fuente de poder
+4: Tarjeta de sonido
+correcta: 1
+dato: La CPU procesa instrucciones y coordina operaciones del equipo.
+
+pregunta: ¿Qué protocolo se utiliza para transferir páginas web de forma cifrada?
+1: FTP
+2: HTTP
+3: HTTPS
+4: SMTP
+correcta: 3
+dato: HTTPS protege la comunicación web mediante cifrado TLS.
+
+pregunta: ¿Qué tipo de archivo suele utilizar la extensión .PNG?
+1: Audio
+2: Imagen
+3: Video
+4: Documento ejecutable
+correcta: 2
+dato: PNG es un formato de imagen que admite transparencia.
+
+pregunta: ¿Qué significa la palabra 'bug' en programación?
+1: Una actualización
+2: Un error o defecto
+3: Una copia de seguridad
+4: Un lenguaje
+correcta: 2
+dato: Un bug es un fallo que provoca un comportamiento no deseado.
+
+pregunta: ¿Qué tecnología permite conectar dispositivos cercanos sin cables y con bajo consumo?
+1: Bluetooth
+2: HDMI
+3: Ethernet
+4: VGA
+correcta: 1
+dato: Bluetooth está diseñado para comunicaciones inalámbricas de corto alcance.
+
+pregunta: ¿Cuál es la función de un código QR?
+1: Comprimir audio
+2: Almacenar información legible por cámara
+3: Aumentar la señal Wi-Fi
+4: Encriptar discos duros
+correcta: 2
+dato: Un código QR codifica datos que pueden leerse con una cámara.
+
+pregunta: ¿Qué unidad se utiliza habitualmente para medir la capacidad de almacenamiento?
+1: Hertz
+2: Byte
+3: Watt
+4: Voltio
+correcta: 2
+dato: Los bytes y sus múltiplos expresan capacidad de almacenamiento digital.
+
+pregunta: ¿Qué significa 'phishing' en seguridad informática?
+1: Un método de enfriamiento
+2: Un engaño para robar información
+3: Una copia de archivos
+4: Una actualización del sistema
+correcta: 2
+dato: El phishing suplanta identidades para obtener datos confidenciales.
+
+pregunta: ¿Qué empresa creó el lenguaje de programación Java?
+1: Sun Microsystems
+2: Microsoft
+3: IBM
+4: Apple
+correcta: 1
+dato: Java fue desarrollado originalmente por Sun Microsystems.
+
+pregunta: ¿Qué significa que un programa sea de código abierto?
+1: Que no necesita internet
+2: Que su código fuente puede consultarse bajo una licencia
+3: Que siempre es gratuito
+4: Que solo funciona en Linux
+correcta: 2
+dato: Las licencias open source permiten estudiar y modificar el código bajo ciertas condiciones.
+
+pregunta: ¿Qué componente almacena datos incluso cuando la computadora está apagada?
+1: RAM
+2: Caché
+3: SSD
+4: Registro de CPU
+correcta: 3
+dato: Un SSD conserva los datos sin alimentación eléctrica.
+
+pregunta: ¿Qué red inalámbrica doméstica suele identificarse con el nombre SSID?
+1: Bluetooth
+2: Wi-Fi
+3: NFC
+4: GPS
+correcta: 2
+dato: El SSID es el nombre que identifica una red Wi-Fi.
+
+pregunta: ¿Qué significa la sigla PDF?
+1: Portable Document Format
+2: Personal Data File
+3: Printed Design Form
+4: Program Document Function
+correcta: 1
+dato: PDF es un formato de documento diseñado para conservar su presentación.
+
+pregunta: ¿Qué sistema numérico utiliza únicamente los dígitos 0 y 1?
+1: Decimal
+2: Hexadecimal
+3: Binario
+4: Octal
+correcta: 3
+dato: El sistema binario es la base de la representación digital.
+
+pregunta: ¿Qué es una copia de seguridad?
+1: Una versión de respaldo de los datos
+2: Un tipo de contraseña
+3: Un programa de diseño
+4: Un cable de red
+correcta: 1
+dato: Una copia de seguridad permite recuperar información ante pérdidas o daños.
+
+pregunta: ¿Qué tecnología permite pagar acercando una tarjeta o teléfono a un terminal?
+1: NFC
+2: VHS
+3: DVI
+4: SATA
+correcta: 1
+dato: NFC permite intercambiar datos a muy corta distancia.
+
+pregunta: ¿Qué significa la sigla API en desarrollo de software?
+1: Application Programming Interface
+2: Automated Program Internet
+3: Advanced Processing Input
+4: Application Protocol Installation
+correcta: 1
+dato: Una API define cómo interactúan distintos programas o componentes.
+
+pregunta: ¿Qué tipo de malware se hace pasar por un programa legítimo?
+1: Troyano
+2: Cortafuegos
+3: Parche
+4: Controlador
+correcta: 1
+dato: Un troyano oculta su propósito malicioso dentro de un programa aparentemente útil.
+
+pregunta: ¿Qué empresa creó el lenguaje de programación Swift?
+1: Google
+2: Apple
+3: Meta
+4: Adobe
+correcta: 2
+dato: Apple presentó Swift en 2014.
+
+
+# --- RONDA 7 ---
+ronda: 7
+pregunta: ¿Qué país tiene la mayor cantidad de volcanes activos de Centroamérica?
+1: Guatemala
+2: Nicaragua
+3: Costa Rica
+4: El Salvador
+correcta: 1
+dato: Guatemala posee numerosos volcanes activos, entre ellos Fuego y Pacaya.
+
+pregunta: ¿Cuál es la capital de Madagascar?
+1: Maputo
+2: Antananarivo
+3: Nairobi
+4: Lilongüe
+correcta: 2
+dato: Antananarivo es la capital de Madagascar.
+
+pregunta: ¿En qué país se encuentra el salar de Uyuni?
+1: Chile
+2: Argentina
+3: Bolivia
+4: Perú
+correcta: 3
+dato: El salar de Uyuni está en el suroeste de Bolivia.
+
+pregunta: ¿Qué país europeo tiene como capital a Liubliana?
+1: Eslovaquia
+2: Eslovenia
+3: Letonia
+4: Lituania
+correcta: 2
+dato: Liubliana es la capital de Eslovenia.
+
+pregunta: ¿Qué río forma parte de la frontera entre Estados Unidos y México?
+1: Colorado
+2: Bravo o Grande
+3: Mississippi
+4: Columbia
+correcta: 2
+dato: El río Bravo, llamado Río Grande en Estados Unidos, forma largos tramos de la frontera.
+
+pregunta: ¿En qué país está la región de Alsacia?
+1: Francia
+2: Bélgica
+3: Luxemburgo
+4: Alemania
+correcta: 1
+dato: Alsacia se encuentra en el noreste de Francia, junto a Alemania.
+
+pregunta: ¿Cuál es la capital de Kazajistán?
+1: Almatý
+2: Taskent
+3: Astaná
+4: Biskek
+correcta: 3
+dato: Astaná es la capital de Kazajistán.
+
+pregunta: ¿Qué país ocupa la mayor parte de la península de Anatolia?
+1: Grecia
+2: Turquía
+3: Siria
+4: Georgia
+correcta: 2
+dato: La mayor parte del territorio turco se encuentra en Anatolia.
+
+pregunta: ¿Qué archipiélago pertenece a Ecuador?
+1: Canarias
+2: Galápagos
+3: Azores
+4: Maldivas
+correcta: 2
+dato: Las islas Galápagos son parte de Ecuador y están en el océano Pacífico.
+
+pregunta: ¿Cuál es la capital de Estonia?
+1: Riga
+2: Tallin
+3: Vilna
+4: Helsinki
+correcta: 2
+dato: Tallin es la capital de Estonia, a orillas del golfo de Finlandia.
+
+pregunta: ¿En qué país se encuentra el monte Kilimanjaro?
+1: Kenia
+2: Tanzania
+3: Uganda
+4: Etiopía
+correcta: 2
+dato: El Kilimanjaro se ubica en el noreste de Tanzania.
+
+pregunta: ¿Qué país tiene como capital a Paramaribo?
+1: Guyana
+2: Surinam
+3: Guayana Francesa
+4: Belice
+correcta: 2
+dato: Paramaribo es la capital de Surinam, en la costa norte de Sudamérica.
+
+pregunta: ¿Qué estrecho separa España de Marruecos?
+1: Bósforo
+2: Gibraltar
+3: Dardanelos
+4: Ormuz
+correcta: 2
+dato: El estrecho de Gibraltar conecta el Atlántico con el Mediterráneo.
+
+pregunta: ¿Cuál es la capital de Bután?
+1: Katmandú
+2: Thimphu
+3: Daca
+4: Colombo
+correcta: 2
+dato: Thimphu es la capital del reino de Bután.
+
+pregunta: ¿Qué país africano está completamente rodeado por Sudáfrica?
+1: Esuatini
+2: Lesoto
+3: Botsuana
+4: Namibia
+correcta: 2
+dato: Lesoto es un enclave rodeado por territorio sudafricano.
+
+pregunta: ¿En qué país se encuentra la ciudad de Samarcanda?
+1: Irán
+2: Uzbekistán
+3: Afganistán
+4: Turkmenistán
+correcta: 2
+dato: Samarcanda fue una ciudad clave de la Ruta de la Seda en Uzbekistán.
+
+pregunta: ¿Qué mar baña la costa de Georgia y Bulgaria?
+1: Mar Adriático
+2: Mar Negro
+3: Mar Egeo
+4: Mar del Norte
+correcta: 2
+dato: Georgia y Bulgaria tienen costa en el mar Negro.
+
+pregunta: ¿Cuál es la capital de Malta?
+1: Valeta
+2: Nicosia
+3: Palermo
+4: Catania
+correcta: 1
+dato: Valeta es la capital de Malta.
+
+pregunta: ¿Qué país tiene como capital a Yamusukro?
+1: Ghana
+2: Costa de Marfil
+3: Togo
+4: Benín
+correcta: 2
+dato: Yamusukro es la capital oficial de Costa de Marfil.
+
+pregunta: ¿En qué país se encuentra el delta del Okavango?
+1: Namibia
+2: Botsuana
+3: Zambia
+4: Zimbabue
+correcta: 2
+dato: El delta del Okavango es un gran humedal interior de Botsuana.
+
+pregunta: ¿Qué isla comparten Haití y República Dominicana?
+1: Jamaica
+2: Cuba
+3: La Española
+4: Puerto Rico
+correcta: 3
+dato: Ambos países ocupan la isla de La Española, en el Caribe.
+
+pregunta: ¿Cuál es la capital de Mongolia?
+1: Ulán Bator
+2: Bujará
+3: Dusambé
+4: Ereván
+correcta: 1
+dato: Ulán Bator es la capital y principal ciudad de Mongolia.
+
+pregunta: ¿Qué país tiene como capital a Skopie?
+1: Albania
+2: Macedonia del Norte
+3: Kosovo
+4: Montenegro
+correcta: 2
+dato: Skopie es la capital de Macedonia del Norte.
+
+pregunta: ¿Qué cordillera separa tradicionalmente Europa de Asia?
+1: Pirineos
+2: Apeninos
+3: Urales
+4: Cárpatos
+correcta: 3
+dato: Los montes Urales se consideran parte de la frontera geográfica entre Europa y Asia.
+
+pregunta: ¿Cuál es la capital de Omán?
+1: Doha
+2: Mascate
+3: Manama
+4: Kuwait
+correcta: 2
+dato: Mascate es la capital de Omán, en la península arábiga.
+
+
+# --- RONDA 8 ---
+ronda: 8
+pregunta: ¿Cuántos segundos hay en 3 horas?
+1: 7.200
+2: 9.800
+3: 10.800
+4: 12.600
+correcta: 3
+dato: Una hora tiene 3.600 segundos; tres horas suman 10.800.
+
+pregunta: Si el doble de un número es 86, ¿cuál es el número?
+1: 38
+2: 42
+3: 43
+4: 46
+correcta: 3
+dato: La mitad de 86 es 43.
+
+pregunta: ¿Cuál es el resultado de 18 × 7?
+1: 116
+2: 126
+3: 136
+4: 146
+correcta: 2
+dato: 18 multiplicado por 7 es 126.
+
+pregunta: ¿Cuántos mililitros hay en 2,75 litros?
+1: 275
+2: 1.750
+3: 2.500
+4: 2.750
+correcta: 4
+dato: Un litro equivale a 1.000 mililitros.
+
+pregunta: ¿Cuál es el siguiente número primo después de 19?
+1: 21
+2: 22
+3: 23
+4: 25
+correcta: 3
+dato: 23 solo es divisible entre 1 y entre sí mismo.
+
+pregunta: ¿Cuánto mide cada ángulo interior de un hexágono regular?
+1: 90°
+2: 108°
+3: 120°
+4: 135°
+correcta: 3
+dato: La suma interior es 720 grados; dividida entre seis da 120.
+
+pregunta: ¿Qué porcentaje representa 18 de 60?
+1: 20 %
+2: 25 %
+3: 30 %
+4: 35 %
+correcta: 3
+dato: 18 dividido entre 60 equivale a 0,30.
+
+pregunta: ¿Cuál es el resultado de 5 × (12 - 4)?
+1: 20
+2: 30
+3: 40
+4: 50
+correcta: 3
+dato: Primero se resuelve el paréntesis: 12 menos 4 es 8; 5 por 8 es 40.
+
+pregunta: ¿Cuál es la mediana de 3, 7, 9, 12 y 20?
+1: 7
+2: 9
+3: 10
+4: 12
+correcta: 2
+dato: La mediana es el valor central de la lista ordenada.
+
+pregunta: ¿Cuánto es 0,6 multiplicado por 0,5?
+1: 0,03
+2: 0,3
+3: 3
+4: 30
+correcta: 2
+dato: Seis décimas por cinco décimas es tres décimas.
+
+pregunta: ¿Cuál es el área de un círculo de radio 2?
+1: 2π
+2: 4π
+3: 8π
+4: 16π
+correcta: 2
+dato: El área es π por el radio al cuadrado: 4π.
+
+pregunta: ¿Qué número equivale a 2⁵?
+1: 16
+2: 24
+3: 32
+4: 64
+correcta: 3
+dato: 2 elevado a la quinta potencia es 32.
+
+pregunta: Si 3 trabajadores terminan una tarea en 12 días, ¿cuántos días tardarían 6 al mismo ritmo?
+1: 3
+2: 6
+3: 9
+4: 24
+correcta: 2
+dato: Al duplicar los trabajadores, el tiempo se reduce a la mitad, bajo las mismas condiciones.
+
+pregunta: ¿Cuál es el máximo común divisor de 18 y 30?
+1: 3
+2: 6
+3: 9
+4: 12
+correcta: 2
+dato: 6 es el mayor número que divide exactamente a ambos.
+
+pregunta: ¿Cuánto es 7/8 en forma decimal?
+1: 0,725
+2: 0,825
+3: 0,875
+4: 0,925
+correcta: 3
+dato: Dividir 7 entre 8 da 0,875.
+
+pregunta: Un producto pasa de 50 a 65. ¿En qué porcentaje aumentó?
+1: 15 %
+2: 20 %
+3: 25 %
+4: 30 %
+correcta: 4
+dato: El aumento es 15 sobre 50, equivalente al 30 %.
+
+pregunta: ¿Cuántas caras tiene un cubo?
+1: 4
+2: 6
+3: 8
+4: 12
+correcta: 2
+dato: Un cubo tiene seis caras cuadradas.
+
+pregunta: ¿Cuál es el resultado de 1000 - 375?
+1: 525
+2: 575
+3: 625
+4: 675
+correcta: 3
+dato: 1000 menos 375 es 625.
+
+pregunta: ¿Qué valor tiene el dígito 7 en el número 5.724?
+1: 7 unidades
+2: 7 decenas
+3: 7 centenas
+4: 7 millares
+correcta: 3
+dato: El 7 ocupa la posición de las centenas.
+
+pregunta: Si un reloj marca las 3:15, ¿qué ángulo menor forman sus agujas?
+1: 0°
+2: 7,5°
+3: 15°
+4: 30°
+correcta: 2
+dato: A las 3:15, la aguja horaria avanza un cuarto de hora: el ángulo menor es 7,5 grados.
+
+pregunta: ¿Cuánto es el 40 % de 350?
+1: 120
+2: 130
+3: 140
+4: 150
+correcta: 3
+dato: El 10 % es 35; cuatro veces esa cantidad son 140.
+
+pregunta: ¿Cuál es la suma de los primeros cinco números naturales positivos?
+1: 10
+2: 12
+3: 15
+4: 20
+correcta: 3
+dato: 1 + 2 + 3 + 4 + 5 es igual a 15.
+
+pregunta: ¿Qué número falta: 81, 27, 9, 3, __?
+1: 0
+2: 1
+3: 2
+4: 6
+correcta: 2
+dato: Cada término se obtiene dividiendo el anterior entre 3.
+
+pregunta: ¿Cuál es el volumen de un cubo de 3 cm de lado?
+1: 9 cm³
+2: 18 cm³
+3: 27 cm³
+4: 36 cm³
+correcta: 3
+dato: El volumen es lado al cubo: 3 × 3 × 3.
+
+pregunta: Si una docena cuesta 48, ¿cuánto cuestan 5 unidades al mismo precio?
+1: 16
+2: 18
+3: 20
+4: 24
+correcta: 3
+dato: Cada unidad cuesta 4; cinco unidades cuestan 20.
+
+
+# --- RONDA 9 ---
+ronda: 9
+pregunta: ¿Qué científico propuso la teoría de la deriva continental?
+1: Charles Darwin
+2: Alfred Wegener
+3: Louis Pasteur
+4: James Hutton
+correcta: 2
+dato: Wegener presentó la hipótesis de la deriva continental en 1912.
+
+pregunta: ¿Qué órgano filtra la sangre y produce la orina?
+1: Pulmón
+2: Riñón
+3: Bazo
+4: Páncreas
+correcta: 2
+dato: Los riñones eliminan desechos y regulan el equilibrio de líquidos.
+
+pregunta: ¿Qué fenómeno hace que una cuchara parezca doblada al introducirla en agua?
+1: Difracción
+2: Refracción
+3: Evaporación
+4: Magnetismo
+correcta: 2
+dato: La luz cambia de dirección al pasar del agua al aire.
+
+pregunta: ¿Cuál es el hueso más largo del cuerpo humano?
+1: Húmero
+2: Tibia
+3: Fémur
+4: Peroné
+correcta: 3
+dato: El fémur se extiende por el muslo y es el hueso más largo.
+
+pregunta: ¿Qué tipo de sangre se considera donante universal de glóbulos rojos?
+1: AB positivo
+2: O negativo
+3: A positivo
+4: B negativo
+correcta: 2
+dato: O negativo carece de antígenos A, B y Rh en los glóbulos rojos.
+
+pregunta: ¿Qué nombre recibe el estudio de los terremotos?
+1: Meteorología
+2: Sismología
+3: Vulcanología
+4: Oceanografía
+correcta: 2
+dato: La sismología estudia los terremotos y la propagación de ondas sísmicas.
+
+pregunta: ¿Qué planeta del sistema solar tiene los anillos más destacados?
+1: Marte
+2: Saturno
+3: Venus
+4: Mercurio
+correcta: 2
+dato: Saturno es conocido por su extenso y brillante sistema de anillos.
+
+pregunta: ¿Qué sustancia da el color verde a muchas plantas?
+1: Hemoglobina
+2: Clorofila
+3: Melanina
+4: Queratina
+correcta: 2
+dato: La clorofila absorbe luz y participa en la fotosíntesis.
+
+pregunta: ¿Qué escala mide la intensidad del viento según sus efectos observados?
+1: Mohs
+2: Beaufort
+3: Kelvin
+4: Fujita
+correcta: 2
+dato: La escala Beaufort clasifica la fuerza del viento por sus efectos.
+
+pregunta: ¿Qué parte del cerebro coordina principalmente el equilibrio y los movimientos precisos?
+1: Cerebelo
+2: Hipotálamo
+3: Amígdala
+4: Hipocampo
+correcta: 1
+dato: El cerebelo participa en la coordinación motora y el equilibrio.
+
+pregunta: ¿Cuál es el principal gas que absorben las plantas durante la fotosíntesis?
+1: Oxígeno
+2: Nitrógeno
+3: Dióxido de carbono
+4: Helio
+correcta: 3
+dato: Las plantas utilizan dióxido de carbono y agua para producir azúcares.
+
+pregunta: ¿Qué nombre recibe un animal que se alimenta tanto de plantas como de otros animales?
+1: Herbívoro
+2: Carnívoro
+3: Omnívoro
+4: Detritívoro
+correcta: 3
+dato: Los omnívoros consumen alimentos de origen vegetal y animal.
+
+pregunta: ¿Qué científico descubrió la penicilina?
+1: Alexander Fleming
+2: Gregor Mendel
+3: Robert Koch
+4: Edward Jenner
+correcta: 1
+dato: Fleming observó el efecto antibacteriano del hongo Penicillium en 1928.
+
+pregunta: ¿Qué unidad mide la frecuencia?
+1: Newton
+2: Hertz
+3: Pascal
+4: Joule
+correcta: 2
+dato: Un hertz equivale a un ciclo por segundo.
+
+pregunta: ¿Qué fenómeno natural produce las auroras polares?
+1: Reflexión lunar
+2: Interacción de partículas solares con la atmósfera
+3: Choque de placas tectónicas
+4: Evaporación oceánica
+correcta: 2
+dato: Partículas cargadas interactúan con gases de la atmósfera y generan luz.
+
+pregunta: ¿Qué nombre recibe el punto de la órbita más cercano al Sol?
+1: Afelio
+2: Perihelio
+3: Perigeo
+4: Apogeo
+correcta: 2
+dato: El perihelio es el punto de una órbita alrededor del Sol más cercano a este.
+
+pregunta: ¿Cuál es la unidad básica de los seres vivos?
+1: Átomo
+2: Célula
+3: Molécula
+4: Órgano
+correcta: 2
+dato: La célula es la unidad estructural y funcional básica de la vida.
+
+pregunta: ¿Qué proceso utilizan las levaduras para transformar azúcares y producir alcohol?
+1: Fotosíntesis
+2: Fermentación
+3: Ósmosis
+4: Transpiración
+correcta: 2
+dato: La fermentación alcohólica produce etanol y dióxido de carbono.
+
+pregunta: ¿Qué capa atmosférica contiene la mayor parte del ozono que protege de radiación ultravioleta?
+1: Troposfera
+2: Estratosfera
+3: Mesosfera
+4: Exosfera
+correcta: 2
+dato: La capa de ozono se concentra principalmente en la estratosfera.
+
+pregunta: ¿Qué mamífero pone huevos?
+1: Koala
+2: Ornitorrinco
+3: Delfín
+4: Murciélago
+correcta: 2
+dato: El ornitorrinco es un monotremo, un grupo de mamíferos ovíparos.
+
+pregunta: ¿Qué fuerza mantiene a los planetas en órbita alrededor del Sol?
+1: Fricción
+2: Gravedad
+3: Electricidad estática
+4: Fuerza nuclear
+correcta: 2
+dato: La gravedad del Sol mantiene a los planetas ligados a sus órbitas.
+
+pregunta: ¿Qué mineral es la principal fuente de hierro en muchos alimentos de origen animal?
+1: Calcio
+2: Hierro hemo
+3: Yodo
+4: Potasio
+correcta: 2
+dato: El hierro hemo se encuentra en carnes y otros alimentos animales.
+
+pregunta: ¿Qué nombre recibe la frontera entre dos masas de aire con características distintas?
+1: Falla
+2: Frente meteorológico
+3: Dorsal oceánica
+4: Ecuador térmico
+correcta: 2
+dato: Un frente meteorológico separa masas de aire diferentes.
+
+pregunta: ¿Qué rama de la biología estudia las relaciones entre organismos y su ambiente?
+1: Genética
+2: Ecología
+3: Anatomía
+4: Taxonomía
+correcta: 2
+dato: La ecología analiza las interacciones entre los seres vivos y su entorno.
+
+pregunta: ¿Qué tipo de energía aprovecha un panel fotovoltaico?
+1: Geotérmica
+2: Solar
+3: Mareomotriz
+4: Nuclear
+correcta: 2
+dato: Las células fotovoltaicas convierten la luz solar en electricidad.
+
+
+# --- RONDA 10 ---
+ronda: 10
+pregunta: ¿Qué civilización antigua utilizó un sistema de escritura jeroglífica en el valle del Nilo?
+1: Egipcia
+2: Persa
+3: Etrusca
+4: Fenicia
+correcta: 1
+dato: Los antiguos egipcios desarrollaron un sistema de escritura jeroglífica.
+
+pregunta: ¿Qué líder militar francés fue derrotado definitivamente en Waterloo?
+1: Luis XIV
+2: Napoleón Bonaparte
+3: Carlos X
+4: Robespierre
+correcta: 2
+dato: Napoleón fue derrotado en Waterloo en junio de 1815.
+
+pregunta: ¿En qué año se produjo la llegada de Cristóbal Colón a América?
+1: 1453
+2: 1492
+3: 1501
+4: 1519
+correcta: 2
+dato: La expedición de Colón llegó al Caribe en octubre de 1492.
+
+pregunta: ¿Qué ciudad fue la capital del Imperio inca?
+1: Quito
+2: Cusco
+3: Lima
+4: La Paz
+correcta: 2
+dato: Cusco fue el centro político y religioso del Imperio inca.
+
+pregunta: ¿Qué conflicto enfrentó a Atenas y Esparta en la antigua Grecia?
+1: Guerras Médicas
+2: Guerra del Peloponeso
+3: Guerras Púnicas
+4: Guerra de Troya
+correcta: 2
+dato: La Guerra del Peloponeso se desarrolló entre 431 y 404 a. C.
+
+pregunta: ¿Qué emperador romano legalizó el cristianismo mediante el Edicto de Milán junto con Licinio?
+1: Nerón
+2: Constantino
+3: Calígula
+4: Marco Aurelio
+correcta: 2
+dato: Constantino y Licinio acordaron tolerancia religiosa en 313.
+
+pregunta: ¿Qué acontecimiento se considera el inicio simbólico de la Reforma protestante?
+1: Concilio de Nicea
+2: Publicación de las 95 tesis
+3: Caída de Roma
+4: Cisma de Oriente
+correcta: 2
+dato: Martín Lutero difundió sus 95 tesis en 1517.
+
+pregunta: ¿Qué imperio construyó una extensa red de caminos en los Andes?
+1: Azteca
+2: Inca
+3: Maya
+4: Persa
+correcta: 2
+dato: El Qhapaq Ñan conectaba distintas regiones del Imperio inca.
+
+pregunta: ¿Qué país fue gobernado por los zares hasta la revolución de 1917?
+1: España
+2: Rusia
+3: Austria
+4: Suecia
+correcta: 2
+dato: La Revolución rusa de 1917 puso fin al régimen zarista.
+
+pregunta: ¿Qué reina británica dio nombre a una extensa época del siglo XIX?
+1: Isabel I
+2: Victoria
+3: Ana
+4: María I
+correcta: 2
+dato: La era victoriana corresponde al reinado de la reina Victoria, de 1837 a 1901.
+
+pregunta: ¿Qué tratado puso fin a la guerra entre México y Estados Unidos en 1848?
+1: Tratado de Guadalupe Hidalgo
+2: Tratado de Tordesillas
+3: Tratado de París
+4: Tratado de Córdoba
+correcta: 1
+dato: El tratado estableció la cesión de amplios territorios mexicanos a Estados Unidos.
+
+pregunta: ¿Qué líder sudafricano fue conocido por su oposición al apartheid y recibió el Nobel de la Paz en 1984?
+1: Nelson Mandela
+2: Desmond Tutu
+3: Thabo Mbeki
+4: Oliver Tambo
+correcta: 2
+dato: Desmond Tutu recibió el Nobel de la Paz en 1984 por su lucha contra el apartheid.
+
+pregunta: ¿Qué pueblo antiguo fundó Cartago, en el norte de África?
+1: Griegos
+2: Fenicios
+3: Celtas
+4: Etruscos
+correcta: 2
+dato: Cartago fue fundada por colonos fenicios procedentes de Tiro.
+
+pregunta: ¿Qué revolución comenzó en Haití en 1791 y condujo a su independencia?
+1: Revolución de los Esclavizados
+2: Revolución de los Claveles
+3: Revolución Gloriosa
+4: Revolución de Mayo
+correcta: 1
+dato: La revolución haitiana fue una rebelión antiesclavista que culminó en la independencia de 1804.
+
+pregunta: ¿Quién fue el primer ser humano en viajar al espacio?
+1: Neil Armstrong
+2: Yuri Gagarin
+3: Alan Shepard
+4: John Glenn
+correcta: 2
+dato: Yuri Gagarin realizó el vuelo Vostok 1 el 12 de abril de 1961.
+
+pregunta: ¿Qué antigua ruta comercial conectaba China con regiones del Mediterráneo?
+1: Ruta del Ámbar
+2: Ruta de la Seda
+3: Camino Real
+4: Ruta del Incienso exclusivamente
+correcta: 2
+dato: La Ruta de la Seda conectó redes comerciales de Asia y Europa.
+
+pregunta: ¿Qué país fue conocido antiguamente como Persia?
+1: Irán
+2: Irak
+3: Armenia
+4: Afganistán
+correcta: 1
+dato: El nombre oficial internacional pasó a ser Irán en 1935.
+
+pregunta: ¿Qué acontecimiento de 1969 marcó un hito en la exploración espacial?
+1: Primer satélite artificial
+2: Primer alunizaje tripulado
+3: Primer vuelo del transbordador
+4: Lanzamiento del Hubble
+correcta: 2
+dato: La misión Apollo 11 llevó a los primeros humanos a la superficie lunar.
+
+pregunta: ¿Qué dinastía francesa fue derrocada durante la Revolución de 1789?
+1: Capetos
+2: Borbones
+3: Plantagenet
+4: Habsburgo
+correcta: 2
+dato: Luis XVI pertenecía a la casa de Borbón.
+
+pregunta: ¿Qué general cartaginés cruzó los Alpes con elefantes para combatir a Roma?
+1: Escipión
+2: Aníbal
+3: Julio César
+4: Pirro
+correcta: 2
+dato: Aníbal dirigió una célebre campaña contra Roma durante la segunda guerra púnica.
+
+pregunta: ¿Qué país declaró su independencia de Portugal en 1822?
+1: Angola
+2: Brasil
+3: Mozambique
+4: Cabo Verde
+correcta: 2
+dato: Brasil proclamó su independencia el 7 de septiembre de 1822.
+
+pregunta: ¿Qué conferencia de 1884-1885 reguló el reparto colonial europeo de África?
+1: Conferencia de Yalta
+2: Conferencia de Berlín
+3: Congreso de Viena
+4: Conferencia de Bandung
+correcta: 2
+dato: La Conferencia de Berlín estableció reglas para la expansión colonial europea en África.
+
+pregunta: ¿Qué civilización construyó las líneas de geoglifos en el desierto peruano?
+1: Nazca
+2: Moche
+3: Chavín
+4: Paracas
+correcta: 1
+dato: Las líneas de Nazca fueron trazadas en el sur del actual Perú.
+
+pregunta: ¿Qué ciudad fue la capital del Imperio bizantino?
+1: Roma
+2: Constantinopla
+3: Alejandría
+4: Antioquía
+correcta: 2
+dato: Constantinopla fue la capital del Imperio bizantino durante más de mil años.
+
+pregunta: ¿Qué acuerdo de 1998 contribuyó al proceso de paz en Irlanda del Norte?
+1: Acuerdo de Viernes Santo
+2: Tratado de Utrecht
+3: Acuerdo de Dayton
+4: Pacto de Varsovia
+correcta: 1
+dato: El Acuerdo de Viernes Santo estableció un marco político para compartir el poder.

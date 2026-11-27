@@ -1,0 +1,30 @@
+TRIVIA EN VIVO — versión 1.2.0
+
+INICIAR EN MAC
+1. Descomprime la carpeta.
+2. Abre Terminal y entra a la carpeta del proyecto.
+3. Ejecuta: bash iniciar.sh
+   La primera vez instala las dependencias; después solo inicia el servidor.
+
+PANTALLAS
+- Juego: http://localhost:3000
+- Panel de control: http://localhost:3000/control.html
+
+TIKTOK LIVE
+- El servidor inicia SIN conectarse a TikTok.
+- Abre el panel y pulsa "Conectar a TikTok" cuando quieras.
+- Puedes escribir el usuario en el panel (con o sin @).
+- Usa "Desconectar" para cerrar la conexión.
+
+CONTROLES ORIGINALES
+Se conservan Detener, Play, Saltar, Simular 10, Simular entrada y Simular 5 entradas.
+
+PREGUNTAS
+Edita preguntas.txt; se recargan automáticamente.
+
+CONFIGURACIÓN
+- Usuario predeterminado: fran.tardencilla (también se puede cambiar desde el panel).
+- Tiempo por pregunta: SEGUNDOS=20 node server.js
+- Modo de prueba sin TikTok: SIN_TIKTOK=1 node server.js
+
+Para detener el servidor: Ctrl + C en la ventana de Terminal.
