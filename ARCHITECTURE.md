@@ -5,7 +5,8 @@ Scope: Phase 1 inspection only. No application code, question data, frontend, or
 
 ## Project inventory
 
-- `server.js`: 490-line Node.js entry point. Initializes Express, HTTP, Socket.IO, global game state, question parsing, game flow, TikTok integration, simulator controls, and startup.
+- `server.js`: 492-line Node.js entry point. Initializes Express, HTTP, Socket.IO, global game state, question parsing, game flow, TikTok integration, simulator controls, and startup. Environment values and the question-bank path are imported from the config module.
+- `src/config/index.js`: Owns environment-variable reads, defaults, and the root question-file path. `server.js` imports these values.
 - `public/index.html`: 616-line player display. CSS and browser JavaScript are embedded in the HTML; it renders questions, timer, response counts, answer reveal, leaderboard, pause screen, round podium, sound, confetti, and welcome notifications.
 - `public/control.html`: 73-line operator panel. Embedded browser JavaScript emits game and TikTok control commands and listens for control/TikTok status.
 - `preguntas.txt`: 2,028-line plain-text question bank, currently using numeric option keys `1`–`4` and numeric `correcta:` values. Existing question content is left as-is.
@@ -13,9 +14,9 @@ Scope: Phase 1 inspection only. No application code, question data, frontend, or
 - `iniciar.sh` and `INICIAR.command`: macOS startup helpers. The shell script checks for Node, runs `npm install` if `node_modules` is missing, opens the game and control panel in a browser, then runs `node server.js`.
 - `LEEME.txt`: Spanish setup and usage notes, including local URLs, TikTok connection instructions, simulator controls, question editing, and environment examples.
 - `AGENTS.md`: Project-specific collaboration, data format, and change workflow instructions.
-- No `src/`, test suite, environment example, README.md, Docker, database, or cloud deployment configuration is present.
+- No extracted game/question modules, environment example, README.md, Docker, database, or cloud deployment configuration is present. A built-in `node:test` simulator integration test was added during Phase 2.
 
-The repository is currently on branch `main`. At inspection time, `AGENTS.md` has a pre-existing uncommitted modification from the earlier numeric-answer task. The other inspected application files are not reported modified by Git. Therefore Phase 2 should first review that change and establish a clean, recoverable baseline before any refactoring.
+At the initial Phase 1 inspection, the repository was on `main` and had the earlier numeric-answer `AGENTS.md` modification. Phase 2 preserved that documentation, established branch `architecture-refactor`, committed the architecture and baseline docs, and added the simulator regression test before application refactoring.
 
 ## Current architecture and responsibilities
 
@@ -23,9 +24,9 @@ The application is a single-process modularity level of zero: one CommonJS entry
 
 ### Startup and configuration
 
-`server.js` creates an Express app, wraps it in an HTTP server, attaches Socket.IO, serves `public/`, adds `GET /estado`, and begins listening. Once listening, it calls `siguiente()` and leaves TikTok disconnected until an operator connects from the control panel.
+`server.js` imports configuration from `src/config/index.js`, creates an Express app, wraps it in an HTTP server, attaches Socket.IO, serves `public/`, adds `GET /estado`, and begins listening. Once listening, it calls `siguiente()` and leaves TikTok disconnected until an operator connects from the control panel.
 
-Current configuration read from the environment:
+Current configuration read from the environment by `src/config/index.js`:
 
 | Variable | Current behavior |
 | --- | --- |
@@ -35,7 +36,7 @@ Current configuration read from the environment:
 | `TIKTOK_USER` | Default TikTok username; defaults to `fran.tardencilla`; a panel request can select another username. |
 | `SIN_TIKTOK` | When set to `1`, connection attempts report test mode and do not create a TikTok connection. |
 
-`PAUSA_REVELAR` is currently a fixed 10,000 ms constant and the leaderboard limit is a fixed 20. The question file path is derived from `__dirname` and fixed to root `preguntas.txt`; it is not configurable. Local launch is `npm start` or `node server.js`; on macOS, `bash iniciar.sh` / `INICIAR.command` also opens browsers.
+`PAUSA_REVELAR` is currently a fixed 10,000 ms constant and the leaderboard limit is a fixed 20. The question file path is derived from the config module location and remains fixed to root `preguntas.txt`; it is not configurable. Local launch is `npm start` or `node server.js`; on macOS, `bash iniciar.sh` / `INICIAR.command` also opens browsers.
 
 ### Game state, question loading, and rules
 
@@ -94,14 +95,14 @@ The integration uses the existing `tiktok-live-connector`, loaded with dynamic `
 4. The parser silently skips malformed blocks (with a warning) and the game retries when no valid questions remain. Stricter validation or a new error path could change behavior.
 5. The code depends on real time and `setTimeout`, making deterministic progression tests difficult until time/scheduling can be controlled without changing production timing semantics.
 6. TikTok is not connected in ordinary startup, but live connection lifecycle behavior is external and needs separate manual regression coverage.
-7. There is no current automated baseline, and the worktree has an uncommitted `AGENTS.md` change; Phase 2 must preserve and review the intended state before creating its clean baseline branch/commit.
+7. Automated coverage currently consists of one simulator integration test. It does not yet characterize every pause phase, round transition, malformed/duplicate/late chat vote, or live TikTok lifecycle.
 
-## Proposed migration plan (for approval before Phase 2)
+## Incremental migration plan
 
 Keep a single Node process and the existing local launch commands. Migrate in small steps, retaining the existing Socket.IO contract, question data, UI, TikTok package, scoring, timing, and game rules:
 
-1. **Baseline (Phase 2):** Review and preserve the current `AGENTS.md` change; establish a clean Git baseline on a dedicated migration branch after that state is agreed. Check the existing app in `SIN_TIKTOK=1` mode and record current manual scenarios. Add focused automated tests around pure rules/parser behavior where practical, without changing the runtime behavior. Record manual checks for browser rendering, event compatibility, timers, and live TikTok.
-2. **Configuration:** Extract environment/default values and paths into a small configuration module while retaining current defaults and names. Keep `PORT` and root question file behavior unchanged unless separately approved.
+1. **Baseline (Phase 2, completed):** Preserved the reviewed `AGENTS.md` change, created a migration branch and documentation commit, and added a simulator regression test plus manual regression checklist in `BASELINE.md`.
+2. **Configuration (Phase 3, completed):** Extracted environment/default values and the root question path into `src/config/index.js`, preserving current names and behavior.
 3. **Questions:** Move parsing/loading/validation behind a `QuestionRepository` or similarly small module. Preserve current numeric text format, content, grouping order, invalid-block behavior, and reload timing.
 4. **Scoring and ranking:** Extract pure scoring and ranking helpers. Preserve the current point formula, reset points, participant identity handling, sort order, and limits.
 5. **Game engine:** Move state and transitions into an instance that receives configuration and collaborators instead of importing Express, Socket.IO, or TikTok. Keep one instance for the current application. Inject scheduling only if tests need it and production ordering remains identical.
@@ -109,9 +110,9 @@ Keep a single Node process and the existing local launch commands. Migrate in sm
 7. **Socket manager and server composition:** Move Socket.IO registration/emission wiring out of game rules, then leave `server.js` responsible for dependency construction, routes, startup, and shutdown. Maintain all event names/payloads and initial state behavior.
 8. **Cloud-readiness follow-up:** Add configurable data paths, graceful shutdown, and a liveness endpoint only with a compatibility-preserving design. Keep this a single deployable process and do not add external infrastructure.
 
-After each approved step, run automated tests and local smoke/manual checks before proceeding. Do not perform these migration steps until Phase 2 is approved.
+After each approved step, run automated tests and local smoke/manual checks before proceeding to another module extraction.
 
-## Phase 2 baseline scenarios to characterize
+## Baseline scenarios not yet covered automatically
 
 - Startup with the current question bank and startup with TikTok disabled.
 - Initial question and all four numeric choices render; one numeric vote is accepted per participant.
@@ -124,3 +125,9 @@ After each approved step, run automated tests and local smoke/manual checks befo
 - TikTok remains disconnected at startup and the existing simulator covers vote/welcome activity without connecting.
 
 The `/estado` response and the exact event payloads above should also be captured as compatibility fixtures or documented assertions if tests are added.
+
+## Migration progress
+
+- Phase 2 baseline: completed and committed as `13c6ee9`.
+- Phase 3 configuration extraction: completed in the working tree. Environment settings/defaults and the root question-file path now live in `src/config/index.js`; `server.js` consumes the exported values. No game rules, timing calculations, event contracts, frontend files, TikTok code, or question data changed. The 20-second default and `SEGUNDOS` override are preserved.
+- Next planned extraction: question loading/validation. Do not proceed without explicit user direction for the next phase step.

@@ -1,14 +1,16 @@
 // Trivia en vivo para TikTok LIVE. Uso: node server.js   (o doble clic en INICIAR.command)
 const express = require('express'), http = require('http'), path = require('path'), fs = require('fs');
 const { Server } = require('socket.io');
-
-const USUARIO_PREDETERMINADO = (process.env.TIKTOK_USER || 'fran.tardencilla').replace(/^@/, '');
-const SEGUNDOS = +process.env.SEGUNDOS || 20;
-const PAUSA_REVELAR = 10000;
-const PAUSA_FIN_RONDA = +process.env.PAUSA_FIN_RONDA || 11000;
-const PUERTO = process.env.PORT || 3000;
-const ARCHIVO = path.join(__dirname, 'preguntas.txt');
-const TOP_LIMIT = 20;
+const {
+  USUARIO_PREDETERMINADO,
+  SEGUNDOS,
+  PAUSA_REVELAR,
+  PAUSA_FIN_RONDA,
+  PUERTO,
+  ARCHIVO,
+  TOP_LIMIT,
+  SIN_TIKTOK
+} = require('./src/config');
 
 const app = express();
 const server = http.createServer(app);
@@ -25,7 +27,7 @@ app.get('/estado', (_q, r) => r.json({
   jugadores: ranking.size
 }));
 
-let tiktok = process.env.SIN_TIKTOK === '1' ? 'Modo prueba (sin TikTok)' : 'Sin conectar';
+let tiktok = SIN_TIKTOK ? 'Modo prueba (sin TikTok)' : 'Sin conectar';
 let tiktokConnection = null;
 let tiktokConnecting = false;
 let tiktokUsername = USUARIO_PREDETERMINADO;
@@ -387,7 +389,7 @@ function extraerUsuario(d) {
 }
 
 async function conectarTikTok(usuarioSolicitado) {
-  if (process.env.SIN_TIKTOK === '1') {
+  if (SIN_TIKTOK) {
     tiktok = 'Modo prueba (TikTok desactivado por SIN_TIKTOK=1)';
     emitirEstadoTikTok();
     return;

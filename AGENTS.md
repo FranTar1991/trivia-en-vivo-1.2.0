@@ -47,6 +47,10 @@ changes.
     -   Contains the TikTok connection/event integration and a
         simulator/test-control path. Treat those as separate concerns
         when editing.
+-   `src/config/index.js`
+    -   Owns environment-variable reads and application defaults, plus
+        the root `preguntas.txt` path. Keep existing variable names and
+        defaults compatible with local startup.
 -   `public/index.html` (or the actual HTML entry file in the project)
     -   Browser game display and client-side behavior.
     -   Shows the title, instructions, question, countdown, four answer
@@ -195,3 +199,8 @@ in this file.
   simulated vote counts, reveal correctness, and ranking score bounds.
   `BASELINE.md` records observed behavior and manual scenarios still
   needed. No application behavior or runtime dependency changed.
+- 2026-11-27: Extracted the existing environment settings, defaults, and
+  question-file path into `src/config/index.js`; `server.js` now consumes
+  those values. The default question duration remains 20 seconds and
+  `SEGUNDOS` continues to override it for all questions. The simulator
+  regression and syntax checks passed; no runtime dependency changed.
