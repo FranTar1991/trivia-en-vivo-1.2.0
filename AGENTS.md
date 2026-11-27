@@ -40,14 +40,12 @@ changes.
 -   `server.js`
     -   Node.js server using Express, HTTP, and Socket.IO.
     -   Serves static frontend files from the `public` directory.
-    -   Reloads questions from `preguntas.txt` through
-        `QuestionRepository` whenever `siguiente()` advances.
-    -   Owns the game state, question timing, answer validation,
-        pause/resume behavior, and server-to-browser Socket.IO events.
-        Scoring and leaderboard updates are delegated to their services.
-    -   Contains the TikTok connection/event integration and a
-        simulator/test-control path. Treat those as separate concerns
-        when editing.
+    -   Initializes `GameEngine`, forwards engine events over Socket.IO,
+        and owns TikTok integration and simulator controls.
+-   `src/game/GameEngine.js`
+    -   Owns one game's question progression, state, timers, responses,
+        pause/resume, reveal, and round transitions. It emits through an
+        injected callback and does not depend on Socket.IO.
 -   `src/config/index.js`
     -   Owns environment-variable reads and application defaults, plus
         the root `preguntas.txt` path. Keep existing variable names and
@@ -232,3 +230,8 @@ in this file.
   100-point base, remaining-time bonus and rounding, top-20 order,
   player updates, and round-reset behavior. Added focused service tests;
   no dependencies or game rules changed.
+- 2026-11-27: Extracted game state and progression into an independently
+  instantiable `GameEngine`. The server now forwards its events through
+  an injected callback while retaining TikTok integration and simulator
+  controls. No frontend, question data, dependencies, or game rules were
+  intentionally changed. Manual regression is pending user review.
