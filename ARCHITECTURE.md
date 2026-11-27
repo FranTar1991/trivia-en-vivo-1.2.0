@@ -5,9 +5,11 @@ Scope: Phase 1 inspection only. No application code, question data, frontend, or
 
 ## Project inventory
 
-- `server.js`: 470-line Node.js entry point. Initializes Express, HTTP, Socket.IO, global game state, game flow, TikTok integration, simulator controls, and startup. It reloads questions through `QuestionRepository` whenever the game advances. Environment values are imported from the config module.
+- `server.js`: Node.js entry point. Initializes Express, HTTP, Socket.IO, global game state, game flow, TikTok integration, simulator controls, and startup. It reloads questions through `QuestionRepository` whenever the game advances and delegates score/ranking operations to services. Environment values are imported from the config module.
 - `src/config/index.js`: Owns environment-variable reads, defaults, and the root question-file path. `server.js` imports these values.
 - `src/questions/QuestionRepository.js`: Reads and parses the configured question file, groups valid questions by round, and preserves the existing warning/error behavior.
+- `src/scoring/ScoringService.js`: Calculates points for correct answers using the existing remaining-time formula.
+- `src/ranking/RankingService.js`: Owns an instance-local player map, score updates, top-list retrieval, and clearing.
 - `public/index.html`: 616-line player display. CSS and browser JavaScript are embedded in the HTML; it renders questions, timer, response counts, answer reveal, leaderboard, pause screen, round podium, sound, confetti, and welcome notifications.
 - `public/control.html`: 73-line operator panel. Embedded browser JavaScript emits game and TikTok control commands and listens for control/TikTok status.
 - `preguntas.txt`: 2,028-line plain-text question bank, currently using numeric option keys `1`–`4` and numeric `correcta:` values. Existing question content is left as-is.
@@ -15,7 +17,7 @@ Scope: Phase 1 inspection only. No application code, question data, frontend, or
 - `iniciar.sh` and `INICIAR.command`: macOS startup helpers. The shell script checks for Node, runs `npm install` if `node_modules` is missing, opens the game and control panel in a browser, then runs `node server.js`.
 - `LEEME.txt`: Spanish setup and usage notes, including local URLs, TikTok connection instructions, simulator controls, question editing, and environment examples.
 - `AGENTS.md`: Project-specific collaboration, data format, and change workflow instructions.
-- No extracted game-engine/scoring modules, environment example, README.md, Docker, database, or cloud deployment configuration is present. Built-in `node:test` coverage includes simulator integration and question repository tests.
+- No extracted game engine, environment example, README.md, Docker, database, or cloud deployment configuration is present. Built-in `node:test` coverage includes simulator integration and question, scoring, and ranking tests.
 
 At the initial Phase 1 inspection, the repository was on `main` and had the earlier numeric-answer `AGENTS.md` modification. Phase 2 preserved that documentation, established branch `architecture-refactor`, committed the architecture and baseline docs, and added the simulator regression test before application refactoring.
 
@@ -41,13 +43,13 @@ Current configuration read from the environment by `src/config/index.js`:
 
 ### Game state, question loading, and rules
 
-The module-level variables in `server.js` hold all live state: question rounds and indexes, phase, active question, deadline, timer handle, responses, pending pause action, latest reveal and podium, TikTok connection/status, and leaderboard. This works for one game in one process, but couples independent sessions and prevents multiple server instances from sharing state.
+Module-level variables in `server.js` hold the active game's question rounds and indexes, phase, question deadline, timer handle, responses, pending pause action, latest reveal and podium, and TikTok connection/status. The leaderboard is owned by a `RankingService` instance. The application still runs one game per process, while each ranking service instance owns independent player data.
 
 `QuestionRepository.load()` synchronously reads the root `preguntas.txt` path supplied by `src/config/index.js`, splits on blank lines, parses `ronda`, `pregunta`, numeric options `1`–`4`, `correcta`, and `dato`, and ignores incomplete question blocks with the existing warning. The current file has 250 question blocks (1,000 options). Rounds are returned in first-seen order, with questions kept in their original order within each round. `siguiente()` calls the repository on each advance, so edits can be picked up on a later question; there is no filesystem watcher. Missing-file errors propagate to the existing catch-and-retry behavior in `siguiente()`.
 
 The game phases are represented by string values such as `espera`, `pregunta`, `revelar`, `fin_ronda`, and `pausa`. The server owns timing and progression through `setTimeout`: it presents a question, reveals after `SEGUNDOS`, advances after a fixed reveal interval, and transitions between rounds after `PAUSA_FIN_RONDA`. If no valid questions load, it retries after five seconds. The operator can pause, resume, or skip. Pause/resume stores remaining question time or a pending transition, then schedules continuation.
 
-`responder()` accepts one numeric chat response per participant for the active question. It scores an answer using remaining time (`100` base plus up to `100` speed points), stores the response, and emits a throttled response count. Correct answers update an in-memory ranking during reveal. Ranking is reset at round transitions; the top three appear in the round podium. TikTok participant identifiers are used as ranking keys, with generated identifiers for anonymous messages.
+`responder()` accepts one numeric chat response per participant for the active question. `ScoringService` preserves the existing formula for correct answers: 100 base points plus up to 100 speed points based on remaining time, rounded with `Math.round`; incorrect answers score zero. The response is stored and a throttled response count is emitted. Correct answers update the instance-local leaderboard during reveal. `RankingService` preserves participant ids, name updates, descending point order, and the top-20 limit. Ranking is cleared at round transitions; the top three appear in the round podium. TikTok participant identifiers are used as ranking keys, with generated identifiers for anonymous messages.
 
 ### HTTP, Socket.IO, and frontend contracts
 
@@ -96,7 +98,7 @@ The integration uses the existing `tiktok-live-connector`, loaded with dynamic `
 4. The parser silently skips malformed blocks (with a warning) and the game retries when no valid questions remain. Stricter validation or a new error path could change behavior.
 5. The code depends on real time and `setTimeout`, making deterministic progression tests difficult until time/scheduling can be controlled without changing production timing semantics.
 6. TikTok is not connected in ordinary startup, but live connection lifecycle behavior is external and needs separate manual regression coverage.
-7. Automated coverage includes a simulator integration test and focused repository tests, including a full-bank comparison with the pre-extraction parser. It does not yet characterize every pause phase, round transition, malformed/duplicate/late chat vote, or live TikTok lifecycle.
+7. Automated coverage includes simulator integration plus focused question, scoring, and ranking tests. Repository tests compare all current questions against the pre-extraction parser. Coverage does not yet characterize every pause phase, round transition, malformed/duplicate/late chat vote, or live TikTok lifecycle.
 
 ## Incremental migration plan
 
@@ -105,7 +107,7 @@ Keep a single Node process and the existing local launch commands. Migrate in sm
 1. **Baseline (Phase 2, completed):** Preserved the reviewed `AGENTS.md` change, created a migration branch and documentation commit, and added a simulator regression test plus manual regression checklist in `BASELINE.md`.
 2. **Configuration (Phase 3, completed):** Extracted environment/default values and the root question path into `src/config/index.js`, preserving current names and behavior.
 3. **Questions (Phase 4, completed):** Moved parsing/loading behind `QuestionRepository`. Preserved current numeric text format, content, grouping order, invalid-block warning behavior, missing-file errors, and reload timing.
-4. **Scoring and ranking:** Extract pure scoring and ranking helpers. Preserve the current point formula, reset points, participant identity handling, sort order, and limits.
+4. **Scoring and ranking (Phase 5, completed):** Extracted point calculation and per-instance leaderboard state. Preserved the current point formula, round reset, participant identity handling, sort order, and limits.
 5. **Game engine:** Move state and transitions into an instance that receives configuration and collaborators instead of importing Express, Socket.IO, or TikTok. Keep one instance for the current application. Inject scheduling only if tests need it and production ordering remains identical.
 6. **TikTok adapter:** Move the existing connection, event listeners, and payload-to-application mapping without changing library options or connection lifecycle. The adapter should deliver application-level chat/member events to the game/application layer.
 7. **Socket manager and server composition:** Move Socket.IO registration/emission wiring out of game rules, then leave `server.js` responsible for dependency construction, routes, startup, and shutdown. Maintain all event names/payloads and initial state behavior.
@@ -131,5 +133,6 @@ The `/estado` response and the exact event payloads above should also be capture
 
 - Phase 2 baseline: completed and committed as `13c6ee9`.
 - Phase 3 configuration extraction: completed and committed as `db5d1f4`. Environment settings/defaults and the root question-file path now live in `src/config/index.js`; the 20-second default and `SEGUNDOS` override are preserved.
-- Phase 4 question repository extraction: completed in the working tree. `QuestionRepository.load()` now owns question-file reading and parsing. It retains numeric option keys, question content, grouping and ordering, warning/error behavior, and reload-on-advance timing. Focused repository tests and the full-bank equivalence test pass.
-- Next planned extraction: scoring and ranking services. Do not proceed without explicit user direction for the next phase step.
+- Phase 4 question repository extraction: completed and committed as `d384a30`. `QuestionRepository.load()` owns question-file reading and parsing and retains numeric option keys, content, grouping/order, warning/error behavior, and reload-on-advance timing.
+- Phase 5 scoring and ranking extraction: completed in the working tree. `ScoringService` and instance-local `RankingService` preserve score calculations and leaderboard behavior. Focused service tests and simulator regression pass.
+- Next planned extraction: TikTok adapter. Do not proceed without explicit user direction for the next phase step.

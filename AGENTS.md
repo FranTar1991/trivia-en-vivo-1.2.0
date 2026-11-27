@@ -43,8 +43,8 @@ changes.
     -   Reloads questions from `preguntas.txt` through
         `QuestionRepository` whenever `siguiente()` advances.
     -   Owns the game state, question timing, answer validation,
-        scoring, ranking, pause/resume behavior, and server-to-browser
-        Socket.IO events.
+        pause/resume behavior, and server-to-browser Socket.IO events.
+        Scoring and leaderboard updates are delegated to their services.
     -   Contains the TikTok connection/event integration and a
         simulator/test-control path. Treat those as separate concerns
         when editing.
@@ -55,6 +55,12 @@ changes.
 -   `src/questions/QuestionRepository.js`
     -   Reads and parses the numeric question-bank format and groups
         valid questions by round. Preserve parser behavior and warnings.
+-   `src/scoring/ScoringService.js`
+    -   Calculates the existing correct-answer score from remaining
+        time. Incorrect answers receive zero points.
+-   `src/ranking/RankingService.js`
+    -   Owns one instance's player map, score updates, sorted top list,
+        and clear operation. Keep ranking instances independent.
 -   `public/index.html` (or the actual HTML entry file in the project)
     -   Browser game display and client-side behavior.
     -   Shows the title, instructions, question, countdown, four answer
@@ -163,10 +169,13 @@ letter keys or translation layers.
 6.  Run the focused question parser tests with
     `node --test tests/question_repository.test.js` when question loading
     or parsing changes.
-7.  Run the simulator regression check with
+7.  Run scoring/ranking tests with
+    `node --test tests/scoring_ranking.test.js` when those services
+    change.
+8.  Run the simulator regression check with
     `node --test tests/simulator.test.js` when changes touch game flow or
     voting.
-8.  Report the exact files changed, tests run, and any limitations.
+9.  Report the exact files changed, tests run, and any limitations.
 
 The current simulator regression baseline and remaining manual checks
 are documented in `BASELINE.md`.
@@ -218,3 +227,8 @@ in this file.
   and reload-on-advance behavior. Added focused parser tests and a full
   question-bank comparison against the previous parser; repository and
   simulator tests passed. No game logic or question data changed.
+- 2026-11-27: Extracted score calculation and per-instance leaderboard
+  state into `ScoringService` and `RankingService`. Preserved the
+  100-point base, remaining-time bonus and rounding, top-20 order,
+  player updates, and round-reset behavior. Added focused service tests;
+  no dependencies or game rules changed.

@@ -2,6 +2,8 @@
 const express = require('express'), http = require('http'), path = require('path');
 const { Server } = require('socket.io');
 const QuestionRepository = require('./src/questions/QuestionRepository');
+const ScoringService = require('./src/scoring/ScoringService');
+const RankingService = require('./src/ranking/RankingService');
 const {
   USUARIO_PREDETERMINADO,
   SEGUNDOS,
@@ -14,6 +16,8 @@ const {
 } = require('./src/config');
 
 const questionRepository = new QuestionRepository(ARCHIVO);
+const scoringService = new ScoringService();
+const rankingService = new RankingService(TOP_LIMIT);
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
@@ -26,7 +30,7 @@ app.get('/estado', (_q, r) => r.json({
   pausado: fase === 'pausa',
   ronda: rondas.length ? rondaIdx + 1 : 0,
   totalRondas: rondas.length,
-  jugadores: ranking.size
+  jugadores: rankingService.size
 }));
 
 let tiktok = SIN_TIKTOK ? 'Modo prueba (sin TikTok)' : 'Sin conectar';
@@ -47,10 +51,7 @@ let timer = null;
 let ultimo = null;
 let ultimoPodio = null;
 let ultimoConteo = 0;
-const ranking = new Map();
-
 const preguntasActuales = () => (rondas.length && rondaIdx >= 0 ? rondas[rondaIdx % rondas.length] : []);
-const top = (limit = TOP_LIMIT) => [...ranking.values()].sort((a, b) => b.puntos - a.puntos).slice(0, limit);
 
 const pubQ = () => {
   const lista = preguntasActuales();
@@ -155,7 +156,7 @@ function siguiente({ reiniciarPuntajes = false, avanzarRonda = false } = {}) {
   accionPendiente = null;
 
   if (reiniciarPuntajes) {
-    ranking.clear();
+    rankingService.clear();
     ultimo = null;
     ultimoPodio = null;
     io.emit('ranking', []);
@@ -201,7 +202,7 @@ function finRonda() {
   restanteMs = 0;
   accionPendiente = null;
 
-  const podio = top(3);
+  const podio = rankingService.getTop(3);
   const rondaActualNum = rondaIdx + 1;
   const totalRondas = rondas.length;
   const siguienteRondaNum = ((rondaIdx + 1) % totalRondas) + 1;
@@ -231,15 +232,11 @@ function revelar() {
     if (r.op !== actual.correcta) continue;
     aciertos++;
 
-    const actualJugador = ranking.get(id) || { id, nombre: r.nombre, puntos: 0, aciertos: 0 };
-    actualJugador.nombre = r.nombre;
-    actualJugador.puntos += r.pts;
-    actualJugador.aciertos += 1;
-    ranking.set(id, actualJugador);
+    rankingService.recordCorrectAnswer(id, r.nombre, r.pts);
   }
 
   const lista = preguntasActuales();
-  const leaderboard = top(TOP_LIMIT);
+  const leaderboard = rankingService.getTop();
   const esUltima = lista.length > 0 && idx >= lista.length - 1;
   ultimo = {
     correcta: actual.correcta,
@@ -267,12 +264,16 @@ function responder(id, nombre, texto) {
 const m = String(texto || '').trim().match(/^(?:opci[oó]n\s*)?([1-4])\s*[).:!]?$/i);
 if (!m) return;
 
-  const rapidez = Math.max(0, Math.min(1, (endsAt - Date.now()) / (SEGUNDOS * 1000)));
-  const pts = 100 + Math.round(100 * rapidez);
 const op = m[1];
+  const restanteMs = endsAt - Date.now();
+  const duracionMs = SEGUNDOS * 1000;
+  const pts = scoringService.calculatePoints(op === actual.correcta, restanteMs, duracionMs);
+  const ptsSiAcierta = op === actual.correcta
+    ? pts
+    : scoringService.calculatePoints(true, restanteMs, duracionMs);
 
   respuestas.set(id, { op, nombre, pts });
-  console.log(`[VOTO] ${nombre} (${id}) -> opción ${op} (+${pts} pts si acierta)`);
+  console.log(`[VOTO] ${nombre} (${id}) -> opción ${op} (+${ptsSiAcierta} pts si acierta)`);
 
   if (Date.now() - ultimoConteo > 600) {
     ultimoConteo = Date.now();
@@ -287,7 +288,7 @@ io.on('connection', s => {
     pregunta: pubQ(),
     reveal: ultimo,
     podio: ultimoPodio,
-    ranking: top(TOP_LIMIT),
+    ranking: rankingService.getTop(),
     n: respuestas.size
   });
   emitirEstadoControl();
