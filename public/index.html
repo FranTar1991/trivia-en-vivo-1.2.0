@@ -225,11 +225,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07050f;font-family:'P
  50%{box-shadow:0 0 calc(var(--u)*3) rgba(255,175,105,.88)}
 }
 
-#rank .n{flex:none;width:calc(var(--u)*3.8);text-align:center;font-weight:800;font-size:calc(var(--u)*3.1)}
-#rank .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
-#rank b{flex:none;color:var(--gold);font-weight:800;font-size:calc(var(--u)*3.05);text-shadow:0 0 calc(var(--u)*.9) rgba(255,200,61,.35)}
-#rank li.top2 b{color:#e8f1ff}
-#rank li.top3 b{color:#ffc18e}
+#rank .rank-avatar{position:relative;flex:none;width:calc(var(--u)*9.5);height:calc(var(--u)*9.5);border-radius:50%;box-shadow:none}
+#rank .rank-avatar .champion-avatar-inner{width:100%;height:100%;border:0}
+#rank li.top1 .rank-avatar{box-shadow:0 0 0 calc(var(--u)*.55) #ffd859,0 0 calc(var(--u)*2) rgba(255,201,72,.48)}
+#rank li.top2 .rank-avatar{box-shadow:0 0 0 calc(var(--u)*.55) #dfe7f5,0 0 calc(var(--u)*1.6) rgba(196,220,255,.42)}
+#rank li.top3 .rank-avatar{box-shadow:0 0 0 calc(var(--u)*.55) #d9844f,0 0 calc(var(--u)*1.6) rgba(255,155,80,.38)}
+#rank .rank-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*.25)}
+#rank .rank-movement{flex:none;width:calc(var(--u)*3.3);margin-left:auto;text-align:center;font-size:calc(var(--u)*3.5);font-weight:900;line-height:1;color:#a8a0b7}
+#rank .rank-movement.up{color:#34d399}
+#rank .rank-movement.down{color:#fb7185}
+#rank .rank-movement.neutral{color:#a8a0b7}
+#rank .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+#rank .rank-points{color:var(--gold);font-weight:800;font-size:calc(var(--u)*2.65);line-height:1.1;text-shadow:0 0 calc(var(--u)*.7) rgba(255,200,61,.3)}
+#rank li.top2 .rank-points{color:#e8f1ff}
+#rank li.top3 .rank-points{color:#ffc18e}
 #rank .vacio{justify-content:center;text-align:center;opacity:.8;padding:calc(var(--u)*3) calc(var(--u)*1);background:none;font-size:calc(var(--u)*3)}
 
 /* ---- Barra inferior de ayuda ---- */
@@ -365,7 +374,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07050f;font-family:'P
 
   <div id="lb">
    <h3>🏆 Ranking en vivo</h3>
-   <div id="rank-scroll"><ol id="rank"></ol></div>
+   <div id="rank-scroll"><ol id="rank"></ol>
+    <template id="rank-player-template"><li>
+     <div class="rank-avatar"><div class="champion-avatar-inner">
+      <div class="champion-avatar-fallback" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="42" r="23" fill="#d4ad56"/><path d="M18 116c3-27 20-42 42-42s39 15 42 42" fill="#a77a22"/><path d="M28 111c4-20 15-30 32-30s28 10 32 30" fill="#e9cc79" opacity=".55"/></svg></div>
+      <img class="champion-avatar" alt="Retrato del participante">
+     </div></div>
+     <div class="rank-info"><span class="nm"></span><span class="rank-points"></span></div>
+     <span class="rank-movement neutral" role="img" aria-label="Nueva entrada">→</span>
+    </li></template>
+   </div>
   </div>
  </div>
 
@@ -656,26 +674,67 @@ function ocultarCampeonesSet(){
 
 // ---- pantalla ----
 const socket=io();let off=0,cur=null,loop=null,last=-1,pausado=false;
+let previousRankPositions=new Map(),previousRankOrder=[];
 
 function ranking(r){
  const ul=$('rank');
- ul.innerHTML='';
- if(!r||!r.length){
-  ul.innerHTML='<li class="vacio">Sé el primero en responder bien 😎</li>';
+ const list=Array.isArray(r)?r.slice(0,25):[];
+ if(!list.length){
+  if(previousRankOrder.length||!ul.querySelector('.vacio')){
+   ul.replaceChildren();
+   const empty=document.createElement('li');empty.className='vacio';empty.textContent='Sé el primero en responder bien 😎';ul.appendChild(empty);
+  }
+  previousRankPositions.clear();previousRankOrder=[];
   syncRankScroll();
   return;
  }
- r.slice(0,25).forEach((j,i)=>{
-  const li=document.createElement('li');
-  if(i===0)li.className='top1';
-  else if(i===1)li.className='top2';
-  else if(i===2)li.className='top3';
-  li.innerHTML='<span class="n"></span><span class="nm"></span><b></b>';
-  li.children[0].textContent=['🥇','🥈','🥉'][i]||(i+1);
-  li.children[1].textContent=j.nombre;
-  li.children[2].textContent=j.puntos;
-  ul.appendChild(li);
+ const keys=list.map((player,index)=>player.id!=null?String(player.id):`name:${player.nombre||'participante'}:${index}`);
+ const orderUnchanged=keys.length===previousRankOrder.length&&keys.every((key,index)=>key===previousRankOrder[index]);
+ const existing=new Map([...ul.querySelectorAll('li[data-player-key]')].map(item=>[item.dataset.playerKey,item]));
+ const nextPositions=new Map();
+ const orderedItems=[];
+ list.forEach((player,index)=>{
+  const key=keys[index],position=index+1,oldPosition=previousRankPositions.get(key);
+  let li=existing.get(key);
+  if(li)existing.delete(key);
+  else li=$('rank-player-template').content.firstElementChild.cloneNode(true);
+
+  li.dataset.playerKey=key;
+  li.classList.remove('top1','top2','top3');
+  if(position===1)li.classList.add('top1');
+  else if(position===2)li.classList.add('top2');
+  else if(position===3)li.classList.add('top3');
+  li.querySelector('.nm').textContent=player.nombre||'Invitado';
+  li.querySelector('.rank-points').textContent=`${player.puntos} pts`;
+
+  const indicator=li.querySelector('.rank-movement');
+  let movement,description;
+  if(oldPosition==null){movement='neutral';description=`Nueva entrada en la posición ${position}`}
+  else if(oldPosition>position){movement='up';description=`Subió de la posición ${oldPosition} a la ${position}`}
+  else if(oldPosition<position){movement='down';description=`Bajó de la posición ${oldPosition} a la ${position}`}
+  else if(orderUnchanged&&li.dataset.movement){movement=li.dataset.movement;description=li.dataset.movementDescription}
+  else{movement='neutral';description=`Mantuvo la posición ${position}`}
+  indicator.className=`rank-movement ${movement}`;
+  indicator.textContent=movement==='up'?'↑':movement==='down'?'↓':'→';
+  indicator.setAttribute('aria-label',description);
+  li.dataset.movement=movement;
+  li.dataset.movementDescription=description;
+
+  const avatarUrl=typeof player.avatar==='string'?player.avatar.trim():'';
+  if(li.dataset.avatarUrl!==avatarUrl){
+   const avatar=li.querySelector('.champion-avatar');
+   const fallback=li.querySelector('.champion-avatar-fallback');
+   mostrarAvatarJugador(player,avatar,fallback);
+   li.dataset.avatarUrl=avatarUrl;
+  }
+  nextPositions.set(key,position);
+  orderedItems.push(li);
  });
+
+ existing.forEach(item=>item.remove());
+ if(!orderUnchanged)orderedItems.forEach(item=>ul.appendChild(item));
+ previousRankPositions=nextPositions;
+ previousRankOrder=keys;
  requestAnimationFrame(syncRankScroll);
 }
 

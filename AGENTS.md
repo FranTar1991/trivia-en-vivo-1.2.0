@@ -117,11 +117,13 @@ changes.
 -   `public/index.html` (or the actual HTML entry file in the project)
     -   Browser game display and client-side behavior.
     -   Shows the title, instructions, question, countdown, four answer
-        cards, response counts, facts, leaderboard, round podiums with
-        gold/silver/bronze player avatars, and the Spanish set champion
-        celebration with portrait fallback and co-champions displayed
-        side by side. Long podium and champion names are truncated with
-        an ellipsis.
+        cards, response counts, facts, a live leaderboard with equal-size
+        circular avatars, top-three colored avatar rings, stacked names
+        and points, and right-aligned rank movement indicators. It also
+        shows round podiums with gold/silver/
+        bronze player avatars, and the Spanish set champion celebration
+        with portrait fallback and co-champions displayed side by side.
+        Long podium and champion names are truncated with an ellipsis.
     -   Receives game state/events from the server through Socket.IO.
 -   `public/control.html`
     -   Operator panel for simulator/game controls and TikTok connection.
@@ -358,3 +360,10 @@ in this file.
   champion screen's shared image loading and fallback behavior. First,
   second, and third place use slightly different avatar sizes and gold,
   silver, and bronze rings. The podium structure and animations remain.
+- 2026-11-27: Updated the live leaderboard to show every listed player's
+  equal-size circular avatar with fallback, gold/silver/bronze avatar
+  rings for the top three, and no visible rank numbers. Names and points
+  are stacked between the avatar and a right-aligned movement arrow.
+  Arrows remain keyed to stable player IDs; existing rows are reused when
+  rankings update so unchanged positions do not reset their indicator or
+  reload the same avatar.
