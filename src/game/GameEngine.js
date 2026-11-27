@@ -99,6 +99,11 @@ class GameEngine {
     this.siguiente();
   }
 
+  stop() {
+    clearTimeout(this.timer);
+    this.timer = null;
+  }
+
   pausar() {
     if (this.fase === 'pausa') return;
     clearTimeout(this.timer);

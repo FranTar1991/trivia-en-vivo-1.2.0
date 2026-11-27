@@ -77,8 +77,14 @@ changes.
         connection operations are injected from `server.js`.
 -   `src/game/GameEngine.js`
     -   Owns one game's question progression, state, timers, responses,
-        pause/resume, reveal, and round transitions. It emits through an
-        injected callback and does not depend on Socket.IO.
+        pause/resume, reveal, and round transitions. `stop()` clears its
+        active timer for process shutdown. It emits through an injected
+        callback and does not depend on Socket.IO.
+-   `server.js` operational behavior
+    -   Exposes `GET /health` while preserving the existing `GET /estado`
+        response. Starts the game once after listening, reports startup
+        and listen errors, and handles `SIGINT`/`SIGTERM` by stopping the
+        game timer and closing TikTok, Socket.IO, and HTTP resources.
 -   `src/config/index.js`
     -   Owns environment-variable reads and application defaults, plus
         the root `preguntas.txt` path. Keep existing variable names and
@@ -273,3 +279,8 @@ in this file.
   `src/realtime/SocketManager.js`. TikTok operations remain in
   `server.js` and are passed as callbacks. Existing event names and
   payloads are retained; manual simulator regression is pending.
+- 2026-11-27: Added `/health` and guarded `SIGINT`/`SIGTERM` shutdown.
+  Shutdown stops the GameEngine timer and closes TikTok, Socket.IO, and
+  HTTP resources; startup/listen failures are reported with a nonzero
+  exit status. `/estado` and normal gameplay contracts are preserved.
+  No dependency or deployment setup was added.

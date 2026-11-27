@@ -27,7 +27,7 @@ The application is a single-process modularity level of zero: one CommonJS entry
 
 ### Startup and configuration
 
-`server.js` imports configuration from `src/config/index.js`, creates an Express app, wraps it in an HTTP server, attaches Socket.IO, serves `public/`, adds `GET /estado`, and begins listening. Once listening, it calls `siguiente()` and leaves TikTok disconnected until an operator connects from the control panel.
+`server.js` imports configuration from `src/config/index.js`, creates an Express app, wraps it in an HTTP server, attaches Socket.IO, serves `public/`, exposes `GET /health` and `GET /estado`, and begins listening. Once listening, it starts the game once and leaves TikTok disconnected until an operator connects from the control panel. Startup errors are logged, and listen errors (including an occupied port) set a failing process exit code.
 
 Current configuration read from the environment by `src/config/index.js`:
 
@@ -53,7 +53,7 @@ The game phases are represented by string values such as `espera`, `pregunta`, `
 
 ### HTTP, Socket.IO, and frontend contracts
 
-HTTP serves `public/` and exposes `GET /estado`, whose JSON contains TikTok status/user, phase, pause state, current round, total rounds, and player count. This is an application status snapshot rather than a dedicated lightweight liveness endpoint.
+HTTP serves `public/`. `GET /health` returns `{ "status": "ok" }` as a lightweight process liveness response. `GET /estado` remains the application status snapshot containing TikTok status/user, phase, pause state, current round, total rounds, and player count.
 
 The current Socket.IO contract (names and payload shapes should be treated as compatibility requirements during refactoring):
 
@@ -84,11 +84,11 @@ The integration uses the existing `tiktok-live-connector`, loaded with dynamic `
 - Runtime dependencies are Express, Socket.IO, and the existing TikTok connector. The browser Socket.IO client is served by Socket.IO at `/socket.io/socket.io.js`; there are no frontend build dependencies.
 - The server uses `process.env.PORT`, and filesystem paths use `__dirname`; there is no machine-specific absolute project path in the runtime server.
 - Runtime data and session state are process-local/in-memory. Restarts lose the leaderboard and game progress.
-- No graceful shutdown handlers are present for HTTP, timers, or TikTok.
-- There is no dedicated health route, structured logger, test runner, or automated regression suite.
+- `SIGINT` and `SIGTERM` trigger guarded graceful shutdown: the game timer is stopped, TikTok disconnect is attempted, and Socket.IO closes its clients and the HTTP server. Shutdown errors are logged and set a nonzero exit code.
+- There is no structured logger. Built-in `node:test` coverage handles simulator and extracted-service regressions.
 - Multiple Node processes would each run an unrelated game and in-memory ranking. Socket.IO's default in-process adapter is used.
 - `tiktok-live-connector` is declared as `latest`, which can make installs change over time despite the lockfile; dependency update policy should be decided before deployment.
-- The actual host is macOS-oriented in its convenience launch script. The server itself is headless-capable, but Linux operation has not yet been verified.
+- The convenience launch script is macOS-oriented. The Node.js server itself uses portable Node, Express, Socket.IO, and `__dirname` paths; Linux hosting has not been verified.
 
 ## Main architectural risks to manage
 
@@ -111,7 +111,7 @@ Keep a single Node process and the existing local launch commands. Migrate in sm
 5. **Game engine:** Move state and transitions into an instance that receives configuration and collaborators instead of importing Express, Socket.IO, or TikTok. Keep one instance for the current application. Inject scheduling only if tests need it and production ordering remains identical.
 6. **TikTok adapter:** Move the existing connection, event listeners, and payload-to-application mapping without changing library options or connection lifecycle. The adapter should deliver application-level chat/member events to the game/application layer.
 7. **Socket manager and server composition:** Move Socket.IO registration/emission wiring out of game rules, then leave `server.js` responsible for dependency construction, routes, startup, and shutdown. Maintain all event names/payloads and initial state behavior.
-8. **Cloud-readiness follow-up:** Add configurable data paths, graceful shutdown, and a liveness endpoint only with a compatibility-preserving design. Keep this a single deployable process and do not add external infrastructure.
+8. **Cloud-readiness and reliable shutdown (completed):** Added the `/health` liveness endpoint, startup error reporting, and graceful `SIGINT`/`SIGTERM` cleanup of the game timer, TikTok connection, Socket.IO clients, and HTTP server. Kept the existing `/estado` payload and single-process application model.
 
 After each approved step, run automated tests and local smoke/manual checks before proceeding to another module extraction.
 
@@ -135,4 +135,4 @@ The `/estado` response and the exact event payloads above should also be capture
 - Phase 3 configuration extraction: completed and committed as `db5d1f4`. Environment settings/defaults and the root question-file path now live in `src/config/index.js`; the 20-second default and `SEGUNDOS` override are preserved.
 - Phase 4 question repository extraction: completed and committed as `d384a30`. `QuestionRepository.load()` owns question-file reading and parsing and retains numeric option keys, content, grouping/order, warning/error behavior, and reload-on-advance timing.
 - Phase 5 scoring and ranking extraction: completed in the working tree. `ScoringService` and instance-local `RankingService` preserve score calculations and leaderboard behavior. Focused service tests and simulator regression pass.
-- Next planned extraction: TikTok adapter. Do not proceed without explicit user direction for the next phase step.
+- Phase 8 cloud readiness: implemented in the working tree. Added `/health`, guarded shutdown, `GameEngine.stop()`, and startup/listen error handling. Focused simulator, route, port-conflict, and signal checks passed; changes are not committed.

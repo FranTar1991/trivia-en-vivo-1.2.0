@@ -21,6 +21,7 @@ const gameEngine = new GameEngine({ emit: (event, payload) => io.emit(event, pay
 const responder = (id, nombre, texto) => gameEngine.responder(id, nombre, texto);
 
 app.use(express.static(path.join(__dirname, 'public')));
+app.get('/health', (_q, r) => r.json({ status: 'ok' }));
 app.get('/estado', (_q, r) => r.json({
   tiktok,
   tiktokUsuario: tiktokUsername,
@@ -147,16 +148,19 @@ async function desconectarTikTok() {
   const c = tiktokConnection;
   tiktokConnection = null;
   tiktokConnecting = false;
+  let disconnectError = null;
   if (c) {
     try {
       if (typeof c.disconnect === 'function') await c.disconnect();
     } catch (e) {
       console.error('[TIKTOK] Error al desconectar:', e.message || e);
+      disconnectError = e;
     }
   }
   tiktok = 'Desconectado';
   console.log('[TIKTOK] Desconectado manualmente desde el panel.');
   emitirEstadoTikTok();
+  return disconnectError;
 }
 
 const socketManager = new SocketManager(io, gameEngine, {
@@ -166,9 +170,66 @@ const socketManager = new SocketManager(io, gameEngine, {
 });
 socketManager.start();
 
+let shuttingDown = false;
+let gameStarted = false;
+
+function cerrarSocketIO() {
+  return new Promise((resolve, reject) => {
+    io.close(error => error ? reject(error) : resolve());
+  });
+}
+
+async function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`[SHUTDOWN] Recibida ${signal}; cerrando recursos...`);
+
+  // Socket.IO also stops the HTTP server from accepting new connections.
+  const socketClose = cerrarSocketIO();
+  gameEngine.stop();
+
+  let shutdownError = null;
+  try {
+    if (await desconectarTikTok()) shutdownError = new Error('TikTok connection did not close cleanly');
+  } catch (error) {
+    shutdownError = error;
+    console.error('[SHUTDOWN] Error al cerrar TikTok:', error.message || error);
+  }
+
+  try {
+    await socketClose;
+  } catch (error) {
+    shutdownError = shutdownError || error;
+    console.error('[SHUTDOWN] Error al cerrar HTTP/Socket.IO:', error.message || error);
+  }
+
+  if (shutdownError) {
+    console.error('[SHUTDOWN] El cierre terminó con errores.');
+    process.exitCode = 1;
+  } else {
+    console.log('[SHUTDOWN] Servidor cerrado correctamente.');
+  }
+}
+
+process.once('SIGINT', () => { void shutdown('SIGINT'); });
+process.once('SIGTERM', () => { void shutdown('SIGTERM'); });
+
+server.on('error', error => {
+  console.error('[SERVER] No se pudo iniciar o mantener el servidor:', error.message || error);
+  process.exitCode = 1;
+  void shutdown('server error');
+});
+
 server.listen(PUERTO, () => {
   console.log(`\nTRIVIA EN VIVO\n  Pantalla: http://localhost:${PUERTO}\n  Panel:    http://localhost:${PUERTO}/control.html\n`);
-  gameEngine.start();
-  // TikTok permanece desconectado hasta que el usuario pulse Conectar en el panel.
-  emitirEstadoTikTok();
+  if (gameStarted) return;
+  gameStarted = true;
+  try {
+    gameEngine.start();
+    // TikTok permanece desconectado hasta que el usuario pulse Conectar en el panel.
+    emitirEstadoTikTok();
+  } catch (error) {
+    console.error('[SERVER] Error al inicializar la trivia:', error.stack || error);
+    void shutdown('startup error');
+  }
 });
