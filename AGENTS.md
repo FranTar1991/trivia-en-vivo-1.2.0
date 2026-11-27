@@ -40,7 +40,8 @@ changes.
 -   `server.js`
     -   Node.js server using Express, HTTP, and Socket.IO.
     -   Serves static frontend files from the `public` directory.
-    -   Loads `preguntas.txt`.
+    -   Reloads questions from `preguntas.txt` through
+        `QuestionRepository` whenever `siguiente()` advances.
     -   Owns the game state, question timing, answer validation,
         scoring, ranking, pause/resume behavior, and server-to-browser
         Socket.IO events.
@@ -51,13 +52,16 @@ changes.
     -   Owns environment-variable reads and application defaults, plus
         the root `preguntas.txt` path. Keep existing variable names and
         defaults compatible with local startup.
+-   `src/questions/QuestionRepository.js`
+    -   Reads and parses the numeric question-bank format and groups
+        valid questions by round. Preserve parser behavior and warnings.
 -   `public/index.html` (or the actual HTML entry file in the project)
     -   Browser game display and client-side behavior.
     -   Shows the title, instructions, question, countdown, four answer
         cards, response counts, facts, and leaderboard.
     -   Receives game state/events from the server through Socket.IO.
 -   `preguntas.txt`
-    -   Question bank read by `server.js`.
+    -   Question bank read by `QuestionRepository`.
     -   Keep the parser-compatible format described below.
 -   Other project files
     -   Inspect `package.json`, startup scripts, CSS/assets, and any
@@ -156,9 +160,13 @@ letter keys or translation layers.
     -   correct answer/reveal and scoring work;
     -   timer and pause/resume work;
     -   leaderboard updates.
-6.  Run the simulator regression check with `node --test
-    tests/simulator.test.js` when changes touch game flow or voting.
-7.  Report the exact files changed, tests run, and any limitations.
+6.  Run the focused question parser tests with
+    `node --test tests/question_repository.test.js` when question loading
+    or parsing changes.
+7.  Run the simulator regression check with
+    `node --test tests/simulator.test.js` when changes touch game flow or
+    voting.
+8.  Report the exact files changed, tests run, and any limitations.
 
 The current simulator regression baseline and remaining manual checks
 are documented in `BASELINE.md`.
@@ -204,3 +212,9 @@ in this file.
   those values. The default question duration remains 20 seconds and
   `SEGUNDOS` continues to override it for all questions. The simulator
   regression and syntax checks passed; no runtime dependency changed.
+- 2026-11-27: Extracted question loading into
+  `src/questions/QuestionRepository.js`. It preserves the active numeric
+  `1`--`4` format, grouping/order, parser warnings, missing-file errors,
+  and reload-on-advance behavior. Added focused parser tests and a full
+  question-bank comparison against the previous parser; repository and
+  simulator tests passed. No game logic or question data changed.

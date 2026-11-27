@@ -1,6 +1,7 @@
 // Trivia en vivo para TikTok LIVE. Uso: node server.js   (o doble clic en INICIAR.command)
-const express = require('express'), http = require('http'), path = require('path'), fs = require('fs');
+const express = require('express'), http = require('http'), path = require('path');
 const { Server } = require('socket.io');
+const QuestionRepository = require('./src/questions/QuestionRepository');
 const {
   USUARIO_PREDETERMINADO,
   SEGUNDOS,
@@ -12,6 +13,7 @@ const {
   SIN_TIKTOK
 } = require('./src/config');
 
+const questionRepository = new QuestionRepository(ARCHIVO);
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
@@ -46,30 +48,6 @@ let ultimo = null;
 let ultimoPodio = null;
 let ultimoConteo = 0;
 const ranking = new Map();
-
-function cargarRondas() {
-  const grupos = new Map();
-  for (const bloque of fs.readFileSync(ARCHIVO, 'utf8').replace(/\r/g, '').split(/\n\s*\n/)) {
-    const q = { ronda: '1', opciones: {} };
-    for (const l of bloque.split('\n')) {
-      const t = l.trim();
-      let m;
-      if (!t || t.startsWith('#')) continue;
-      if ((m = t.match(/^ronda\s*:\s*(.+)$/i))) q.ronda = m[1].trim();
-      else if ((m = t.match(/^pregunta\s*:\s*(.+)$/i))) q.texto = m[1];
-      else if ((m = t.match(/^correcta\s*:\s*([1-4])/))) q.correcta = m[1];
-      else if ((m = t.match(/^dato\s*:\s*(.+)$/i))) q.dato = m[1].trim();
-      else if ((m = t.match(/^([1-4])\s*[:).]\s*(.+)$/))) q.opciones[m[1]] = m[2];
-    }
-    if (q.texto && q.correcta && '1234'.split('').every(k => q.opciones[k])) {
-      if (!grupos.has(q.ronda)) grupos.set(q.ronda, []);
-      grupos.get(q.ronda).push(q);
-    } else if (q.texto) {
-      console.warn('[AVISO] Pregunta incompleta (revisa el formato):', q.texto);
-    }
-  }
-  return [...grupos.values()];
-}
 
 const preguntasActuales = () => (rondas.length && rondaIdx >= 0 ? rondas[rondaIdx % rondas.length] : []);
 const top = (limit = TOP_LIMIT) => [...ranking.values()].sort((a, b) => b.puntos - a.puntos).slice(0, limit);
@@ -183,7 +161,7 @@ function siguiente({ reiniciarPuntajes = false, avanzarRonda = false } = {}) {
     io.emit('ranking', []);
   }
   try {
-    rondas = cargarRondas();
+    rondas = questionRepository.load();
   } catch (e) {
     console.error('No pude leer preguntas.txt:', e.message);
   }

@@ -1,0 +1,150 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { test } = require('node:test');
+const QuestionRepository = require('../src/questions/QuestionRepository');
+const { ARCHIVO } = require('../src/config');
+
+function repositoryFor(t, content) {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'trivia-questions-'));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const filePath = path.join(directory, 'preguntas.txt');
+  fs.writeFileSync(filePath, content);
+  return new QuestionRepository(filePath);
+}
+
+function previousParser(content) {
+  const grupos = new Map();
+  for (const bloque of content.replace(/\r/g, '').split(/\n\s*\n/)) {
+    const q = { ronda: '1', opciones: {} };
+    for (const l of bloque.split('\n')) {
+      const t = l.trim();
+      let m;
+      if (!t || t.startsWith('#')) continue;
+      if ((m = t.match(/^ronda\s*:\s*(.+)$/i))) q.ronda = m[1].trim();
+      else if ((m = t.match(/^pregunta\s*:\s*(.+)$/i))) q.texto = m[1];
+      else if ((m = t.match(/^correcta\s*:\s*([1-4])/))) q.correcta = m[1];
+      else if ((m = t.match(/^dato\s*:\s*(.+)$/i))) q.dato = m[1].trim();
+      else if ((m = t.match(/^([1-4])\s*[:).]\s*(.+)$/))) q.opciones[m[1]] = m[2];
+    }
+    if (q.texto && q.correcta && '1234'.split('').every(k => q.opciones[k])) {
+      if (!grupos.has(q.ronda)) grupos.set(q.ronda, []);
+      grupos.get(q.ronda).push(q);
+    } else if (q.texto) {
+      console.warn('[AVISO] Pregunta incompleta (revisa el formato):', q.texto);
+    }
+  }
+  return [...grupos.values()];
+}
+
+test('loads a valid numeric-format question with all fields', t => {
+  const repository = repositoryFor(t, [
+    'ronda: 3',
+    'pregunta: ¿Cuál opción es correcta?',
+    '1: Primera',
+    '2: Segunda',
+    '3: Tercera',
+    '4: Cuarta',
+    'correcta: 2',
+    'dato: Una explicación.'
+  ].join('\n'));
+
+  assert.deepEqual(repository.load(), [[{
+    ronda: '3',
+    opciones: { 1: 'Primera', 2: 'Segunda', 3: 'Tercera', 4: 'Cuarta' },
+    texto: '¿Cuál opción es correcta?',
+    correcta: '2',
+    dato: 'Una explicación.'
+  }]]);
+});
+
+test('groups multiple rounds in first-seen order and preserves question order within each round', t => {
+  const repository = repositoryFor(t, [
+    'ronda: 2\npregunta: R2 primera\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1',
+    'ronda: 1\npregunta: R1 primera\n1: A\n2: B\n3: C\n4: D\ncorrecta: 2',
+    'ronda: 2\npregunta: R2 segunda\n1: A\n2: B\n3: C\n4: D\ncorrecta: 3',
+    'ronda: 1\npregunta: R1 segunda\n1: A\n2: B\n3: C\n4: D\ncorrecta: 4'
+  ].join('\n\n'));
+
+  const rounds = repository.load();
+  assert.deepEqual(rounds.map(round => round.map(question => question.texto)), [
+    ['R2 primera', 'R2 segunda'],
+    ['R1 primera', 'R1 segunda']
+  ]);
+});
+
+test('ignores comment lines and keeps numeric option identifiers', t => {
+  const repository = repositoryFor(t, [
+    '# Bank heading',
+    'ronda: 1',
+    '# Question note',
+    'pregunta: Pregunta de prueba',
+    '1: Uno',
+    '2: Dos',
+    '3: Tres',
+    '4: Cuatro',
+    'correcta: 4'
+  ].join('\n'));
+
+  const [[question]] = repository.load();
+  assert.deepEqual(Object.keys(question.opciones), ['1', '2', '3', '4']);
+  assert.equal(question.correcta, '4');
+});
+
+test('warns with the existing message and excludes incomplete questions', t => {
+  const repository = repositoryFor(t, [
+    'ronda: 1\npregunta: Válida\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1',
+    'ronda: 1\npregunta: Incompleta\n1: A\n2: B\n3: C\ncorrecta: 2'
+  ].join('\n\n'));
+  const warnings = [];
+  const originalWarn = console.warn;
+  console.warn = (...args) => warnings.push(args);
+  let rounds;
+  try {
+    rounds = repository.load();
+  } finally {
+    console.warn = originalWarn;
+  }
+
+  assert.deepEqual(rounds.map(round => round.map(question => question.texto)), [['Válida']]);
+  assert.deepEqual(warnings, [['[AVISO] Pregunta incompleta (revisa el formato):', 'Incompleta']]);
+});
+
+test('returns no rounds for an empty or wholly invalid file', t => {
+  const empty = repositoryFor(t, '');
+  const invalid = repositoryFor(t, 'ronda: 1\npregunta: Sin opciones\ncorrecta: 1');
+  assert.deepEqual(empty.load(), []);
+
+  const originalWarn = console.warn;
+  console.warn = () => {};
+  try {
+    assert.deepEqual(invalid.load(), []);
+  } finally {
+    console.warn = originalWarn;
+  }
+});
+
+test('preserves the filesystem error for a missing question file', t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'trivia-missing-'));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const repository = new QuestionRepository(path.join(directory, 'missing.txt'));
+  assert.throws(() => repository.load(), { code: 'ENOENT' });
+});
+
+test('matches the previous parser output for the complete current question bank', () => {
+  const content = fs.readFileSync(ARCHIVO, 'utf8');
+  const originalWarn = console.warn;
+  const warnings = [];
+  console.warn = (...args) => warnings.push(args);
+  let rounds;
+  try {
+    rounds = new QuestionRepository().load();
+  } finally {
+    console.warn = originalWarn;
+  }
+
+  assert.deepEqual(rounds, previousParser(content));
+  assert.deepEqual(warnings, []);
+  assert.equal(rounds.flat().length, 250);
+});
