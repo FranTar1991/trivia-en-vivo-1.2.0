@@ -2,6 +2,7 @@
 const express = require('express'), http = require('http'), path = require('path');
 const { Server } = require('socket.io');
 const GameEngine = require('./src/game/GameEngine');
+const SocketManager = require('./src/realtime/SocketManager');
 const {
   USUARIO_PREDETERMINADO,
   PUERTO,
@@ -27,56 +28,16 @@ app.get('/estado', (_q, r) => r.json({
 }));
 
 function emitirEstadoTikTok() {
-  io.emit('estado_tiktok', {
-    estado: tiktok, usuario: tiktokUsername,
-    conectando: tiktokConnecting,
-    conectado: !!tiktokConnection && !tiktokConnecting && /^Conectado/.test(tiktok)
-  });
+  io.emit('estado_tiktok', obtenerEstadoTikTok());
 }
 
-io.on('connection', s => {
-  s.emit('estado', gameEngine.getInitialState());
-  gameEngine.emitirEstadoControl();
-  s.emit('estado_tiktok', {
+function obtenerEstadoTikTok() {
+  return {
     estado: tiktok, usuario: tiktokUsername,
     conectando: tiktokConnecting,
     conectado: !!tiktokConnection && !tiktokConnecting && /^Conectado/.test(tiktok)
-  });
-
-  s.on('pausar', () => gameEngine.pausar());
-  s.on('reanudar', () => gameEngine.reanudar());
-
-  s.on('ctl', c => {
-    if (!c || !c.accion) return;
-    if (c.accion === 'tiktok_conectar') conectarTikTok(c.usuario);
-    if (c.accion === 'tiktok_desconectar') desconectarTikTok();
-    if (c.accion === 'pausar' || c.accion === 'detener') gameEngine.pausar();
-    if (c.accion === 'reanudar' || c.accion === 'play') gameEngine.reanudar();
-    if (c.accion === 'toggle_pausa') gameEngine.togglePausa();
-    if (c.accion === 'saltar') gameEngine.saltar();
-    if (c.accion === 'simular') {
-      const cantidad = Math.max(1, Math.min(50, +(c.n || 10)));
-      for (let i = 0; i < cantidad; i++) {
-        const num = 1 + Math.floor(Math.random() * 40);
-responder(`sim_${i}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, `Prueba${num}`, String(1 + Math.floor(Math.random() * 4)));      }
-    }
-    if (c.accion === 'bienvenida') {
-      const nombres = [
-        'CarlosM', 'Valeria_23', 'MateoGT', 'SofiaReyes', 'DiegoNica',
-        'Camila_ok', 'Andres99', 'Lucia_V', 'KevinP', 'Fernanda_m',
-        'Jafet_CR', 'Mariana_sv', 'Sebas_07', 'AlejandraL', 'Bryan_t'
-      ];
-      const cantidad = Math.max(1, Math.min(20, +(c.n || 1)));
-      for (let i = 0; i < cantidad; i++) {
-        const base = nombres[Math.floor(Math.random() * nombres.length)];
-        const sufijo = Math.random() < 0.5 ? '' : Math.floor(10 + Math.random() * 89);
-        const nombre = `${base}${sufijo}`;
-        console.log('[SIMULAR ENTRADA]', nombre);
-        io.emit('bienvenida', { nombre });
-      }
-    }
-  });
-});
+  };
+}
 
 function extraerUsuario(d) {
   const fuentes = [d && d.user, d && d.sender, d && d.commenter, d].filter(Boolean);
@@ -197,6 +158,13 @@ async function desconectarTikTok() {
   console.log('[TIKTOK] Desconectado manualmente desde el panel.');
   emitirEstadoTikTok();
 }
+
+const socketManager = new SocketManager(io, gameEngine, {
+  getTikTokState: obtenerEstadoTikTok,
+  connectTikTok: conectarTikTok,
+  disconnectTikTok: desconectarTikTok
+});
+socketManager.start();
 
 server.listen(PUERTO, () => {
   console.log(`\nTRIVIA EN VIVO\n  Pantalla: http://localhost:${PUERTO}\n  Panel:    http://localhost:${PUERTO}/control.html\n`);

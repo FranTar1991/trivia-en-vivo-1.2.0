@@ -70,8 +70,11 @@ changes.
 -   `server.js`
     -   Node.js server using Express, HTTP, and Socket.IO.
     -   Serves static frontend files from the `public` directory.
-    -   Initializes `GameEngine`, forwards engine events over Socket.IO,
-        and owns TikTok integration and simulator controls.
+    -   Composes `GameEngine` and `SocketManager`; owns TikTok integration.
+-   `src/realtime/SocketManager.js`
+    -   Registers Socket.IO connections and browser controls, forwards
+        game state, and preserves the existing simulator commands. TikTok
+        connection operations are injected from `server.js`.
 -   `src/game/GameEngine.js`
     -   Owns one game's question progression, state, timers, responses,
         pause/resume, reveal, and round transitions. It emits through an
@@ -265,3 +268,8 @@ in this file.
   an injected callback while retaining TikTok integration and simulator
   controls. No frontend, question data, dependencies, or game rules were
   intentionally changed. Manual regression is pending user review.
+- 2026-11-27: Moved Socket.IO connection registration, browser control
+  routing, initial state delivery, and simulator controls into
+  `src/realtime/SocketManager.js`. TikTok operations remain in
+  `server.js` and are passed as callbacks. Existing event names and
+  payloads are retained; manual simulator regression is pending.
