@@ -1,4 +1,4 @@
-tema: General
+tema: Geografia
 
 ronda: 1
 pregunta: ¿Cuánto es 2 + 2?
@@ -8,3 +8,14 @@ pregunta: ¿Cuánto es 2 + 2?
 4: 6
 correcta: 2
 dato: Al sumar dos y dos obtenemos cuatro.
+
+tema: General
+
+ronda: 1
+pregunta: ¿Qué color se obtiene al mezclar azul y amarillo?
+1: Verde
+2: Morado
+3: Naranja
+4: Rojo
+correcta: 1
+dato: Al mezclar azul y amarillo se obtiene verde.

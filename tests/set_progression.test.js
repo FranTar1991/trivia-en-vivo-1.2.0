@@ -75,6 +75,37 @@ test('manual mode preserves set results until one guarded next-set start', async
   assert.equal(engine.iniciarSiguienteSetManual(), false, 'repeated starts cannot start the same set twice');
 });
 
+test('skipping reveals the answer briefly then advances without waiting for the question clock', async t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'trivia-skip-'));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const firstPath = path.join(directory, 'preguntas.txt');
+  fs.writeFileSync(firstPath, `${bank('Pregunta uno')}\n\n${bank('Pregunta dos')}`);
+
+  const events = [];
+  const engine = new GameEngine({
+    emit: (name, payload) => events.push({ name, payload, at: Date.now() }),
+    questionRepository: new QuestionRepository(firstPath),
+    segundos: 60,
+    pausaRevelar: 10000,
+    pausaFinRonda: 2
+  });
+  t.after(() => engine.stop());
+  engine.start();
+  assert.equal(engine.actual.texto, 'Pregunta uno');
+
+  engine.saltar();
+  const reveal = await waitFor(events, 'revelar');
+  assert.equal(reveal.correcta, '1');
+  assert.equal(engine.fase, 'revelar');
+  const revealAt = events.find(event => event.name === 'revelar').at;
+  await waitFor(events, 'pregunta', payload => payload.n === 2, 5000);
+  const nextQuestionAt = events.find(event => event.name === 'pregunta' && event.payload.n === 2).at;
+
+  assert.ok(nextQuestionAt - revealAt >= 1000, 'the answer remains visible briefly');
+  assert.ok(nextQuestionAt - revealAt < 5000, 'the next question starts before the normal reveal delay expires');
+  assert.equal(engine.actual.texto, 'Pregunta dos');
+});
+
 test('automatic mode starts only the next sequential file and keeps the mode active', async t => {
   const { engine, events } = createEngine(t);
   engine.setModoSiguienteSet('automatico');

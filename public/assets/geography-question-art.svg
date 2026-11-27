@@ -1,0 +1,17 @@
+<svg viewBox="0 0 540 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="444" cy="84" r="52" stroke="#FDE047" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle cx="444" cy="84" r="34" stroke="#F59E0B" stroke-width="1.5"/>
+  <line x1="444" y1="24" x2="444" y2="144" stroke="#FDE047" stroke-width="1.5"/>
+  <line x1="384" y1="84" x2="504" y2="84" stroke="#FDE047" stroke-width="1.5"/>
+  <polygon points="444,44 451,84 444,124 437,84" fill="#FDE047" opacity="0.75"/>
+
+  <g transform="translate(24, 108)">
+    <polygon points="10,210 135,58 260,210" fill="rgba(166, 101, 52, 0.42)" stroke="#FDE047" stroke-width="2"/>
+    <polygon points="135,58 188,210 135,210" fill="rgba(110, 62, 27, 0.58)"/>
+    <polygon points="135,58 118,96 135,90 152,96" fill="rgba(255, 251, 235, 0.55)"/>
+    <polygon points="155,210 250,92 345,210" fill="rgba(180, 110, 52, 0.46)" stroke="#FDE047" stroke-width="2"/>
+    <polygon points="250,92 296,210 250,210" fill="rgba(92, 48, 18, 0.62)"/>
+    <polygon points="250,92 234,126 250,121 266,126" fill="rgba(255, 251, 235, 0.55)"/>
+    <path d="M180 212 Q196 186 178 166 Q162 146 188 126" stroke="#FDE047" stroke-width="2.2" stroke-dasharray="5 4" fill="none"/>
+  </g>
+</svg>

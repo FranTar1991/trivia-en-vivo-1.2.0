@@ -135,6 +135,12 @@ changes.
         pills, crown-topped metallic title, magenta instruction strip,
         question and answer column with a trophy pedestal, and a separate
         live ranking panel. Keep the title as plain configurable text.
+    -   The overlay currently applies the category badge and existing
+        category tint while keeping game content dynamic. Future visual
+        themes should use separate HTML templates based on user-supplied
+        designs. `historia.html` is the History reference; keep its
+        presentation separate from question text and do not copy sample
+        data. Use the existing overlay as the General fallback.
     -   The countdown circle overlaps the question panel slightly; keep
         its existing elapsed-time ring behavior. Answer cards use layered
         shading, panel corners stay rounded, and a small trophy extends
@@ -164,16 +170,26 @@ changes.
 
 Question banks are plain text. Each file begins with one bank-level
 `tema:` field, followed by a blank line and question blocks separated by
-blank lines. Allowed theme values are `General`, `History`, `Geography`,
-`Science and technology`, `World records`, `Famous people`,
-`Countries and capitals`, `Weird facts`, and `Mathematics`. If `tema:` is omitted or
-unrecognized, the parser uses `General`; arbitrary theme names are not
-automatically accepted. To add a theme, add its canonical value to the
-`TEMAS` map in `src/questions/QuestionRepository.js`, then add its
-localized badge label and question-panel tint in `public/index.html`'s
-`pintar()` theme mapping and `#qbox[data-tema]` styles. Add parser coverage
-for each new supported value. The theme is sent with each question and
-affects only the question panel/category badge on the main game screen;
+blank lines. Individual question blocks may also include a `tema:` line
+to override the bank-level theme for that specific question. Allowed theme
+values are `General`, `History` (`Historia`), `Geography` (`Geografía` /
+`Geografia`), `Science and technology` (`Ciencia y tecnología`),
+`World records` (`Récords mundiales`), `Famous people` (`Personajes famosos`),
+`Countries and capitals` (`Países y capitales`), `Weird facts`
+(`Datos curiosos`), `Mathematics` (`Matemáticas`), and `Football`
+(`Fútbol` / `Futbol` / `Soccer`). Theme parsing is
+always case-insensitive, accent-insensitive, and whitespace-normalized,
+accepting both English and Spanish variations for every theme; if `tema:`
+is omitted or unrecognized, the parser falls back to `General` (arbitrary
+theme names are not automatically accepted). To add any future theme, add
+its normalized English and Spanish keys mapped to its canonical value in
+`TEMAS` in `src/questions/QuestionRepository.js`, add its localized badge
+label, question-panel tint, and any `body[data-tema]` stage/artwork assets
+in `public/index.html`'s `pintar()` theme mapping and styles, and add
+parser coverage in `tests/question_repository.test.js`. The canonical
+theme is sent with each question and affects only the main game display
+(question panel/badge and any theme-specific stage backdrop, question-card
+art, and pedestal monument, such as `Geography`'s brown mountain theme);
 podium, pause, and champion screens stay unchanged. A file using the
 default theme begins like this:
 
@@ -192,7 +208,7 @@ dato: Explicación breve que se muestra después de revelar la respuesta.
 
 Important details: - `ronda` groups questions into rounds. - `pregunta`
 is the question text. - Options are keyed as `1`, `2`, `3`, and `4`.
-- `tema` applies to every question in its file. - `correcta` stores the correct option number. - `dato` is
+- A bank-level `tema` applies to every question in its file unless overridden by a `tema:` line inside an individual question block. - `correcta` stores the correct option number. - `dato` is
 the explanatory fact shown after the answer is revealed. - Each question
 must have all four options and a valid correct answer. - Preserve
 Spanish wording and accents where present. - Do not add new fields such
@@ -226,6 +242,13 @@ letter keys or translation layers.
     countdown reflects server timing data; changing only the HTML
     countdown display is not sufficient to change the actual question
     duration.
+-   Skipping an active question reveals its correct answer briefly, then
+    advances to the next question without waiting for the question timer.
+    A skipped final question still follows the normal round/set transition.
+-   Next-set progression defaults to manual. After the set champion screen
+    finishes, the operator must press “Iniciar siguiente set” unless
+    automatic mode is selected. Files are resolved sequentially:
+    `preguntas.txt`, `preguntas2.txt`, `preguntas3.txt`, and so on.
 -   Restart the Node server after changing server-side configuration or
     logic.
 -   Refresh/reload the browser or OBS browser source after changing
@@ -301,6 +324,20 @@ commands; - tests performed; - known limitations or unresolved issues.
 
 Do not store credentials, access tokens, private keys, or other secrets
 in this file.
+
+## Future visual-theme structure
+
+- Keep one HTML template per supplied visual theme; the existing overlay
+  remains the General template and fallback.
+- Bind shared live values through named placeholders or stable element
+  hooks for title, question, numeric answers, timer, avatars, and ranking.
+- Keep Socket.IO connection and game-state rendering in a shared client
+  runtime so themes provide presentation without copying game behavior.
+- Select the presentation using the active question's canonical `tema`.
+  Preserve the existing parser and question format unless explicitly
+  asked to extend them.
+- Add a theme only after its HTML reference is supplied and reviewed. Do
+  not invent replacement artwork or copy sample questions/player data.
 
 ## Change log
 
@@ -424,6 +461,38 @@ in this file.
   Repositioned the title laurels toward the banner edges and reduced the
   ranking laurels to fit beside the heading; raised the ranking trophy
   above the frame. No game logic changed.
+- 2026-11-27: Added a History visual theme based on the supplied
+  `historia.html`: warm sepia architecture, a Cinzel-style dynamic title,
+  classical column/hourglass ornaments, bronze panels, question-mark
+  watermarks, and a chalice podium. Theme assets are local SVGs; sample questions
+  and player data from the reference were not copied. Gameplay, question
+  data, and other themes remain unchanged. The question repository tests
+  passed (13/13), simulator regression passed (1/1), inline JavaScript and
+  History SVG syntax checks passed, and `git diff --check` passed. The
+  simulator test required local loopback access; no live History question
+  was loaded for a manual visual check.
+- 2026-11-27: Corrected a later legacy question-panel selector that was
+  overriding the History bronze treatment with the former burgundy palette.
+  The active History question panel now keeps its sepia/bronze styling.
+  Inline JavaScript parsing and `git diff --check` passed. The current
+  `preguntas2.txt` still labels a non-history sample question as `Historia`;
+  question data was left untouched.
+- 2026-11-27: Brought the History overlay closer to the supplied HTML by
+  matching its narrower centered title banner and flanking ornaments,
+  removing the invented question-card illustration in favor of the
+  reference's question-mark watermarks, and clearing Geography question
+  artwork when History is active. The History question bank tag and visual
+  theme remain separate from question text; no question data changed.
+  Inline JavaScript parsing, History SVG checks, and `git diff --check`
+  passed. The current live browser screen is the champion screen, so it
+  does not provide a manual check of an active History question.
+- 2026-11-27: At the user's request, rolled back the dedicated History
+  CSS and SVG implementation while retaining History as a supported
+  question category and keeping the supplied `historia.html` as its
+  design reference. The agreed direction is one HTML presentation per
+  supplied theme, with shared placeholders and a shared client runtime;
+  the current overlay remains the General fallback. No question data or
+  game behavior was changed as part of this rollback.
 - 2026-11-27: Added bank-level `tema:` metadata for the eight supported
   trivia categories. `QuestionRepository` attaches the canonical theme
   to each parsed question; GameEngine includes it in the existing
@@ -441,3 +510,31 @@ in this file.
   Added it to the parser theme coverage and this supported-theme list.
   All 11 question repository tests, syntax checks, and `git diff --check`
   passed.
+- 2026-11-27: Updated question skip behavior to reveal the answer for
+  1.5 seconds before advancing, instead of using the normal full reveal
+  pause. The numbered bank loader resolves `preguntas2.txt`; the active
+  workflow remains manual by default and requires the operator to start
+  the next set after the champion screen unless automatic mode is enabled.
+  Question repository (13 tests), set progression (6 tests), and simulator
+  regression passed. Syntax checks and `git diff --check` passed.
+- 2026-11-27: Added the History visual theme from the supplied
+  `historia.html` reference using local SVG ornaments and backdrop. The
+  live title, question, options, timer, avatars, and leaderboard remain
+  dynamic; game mechanics and question-bank contents are unchanged.
+- 2026-11-27: Adapted the `Geography` visual theme from `geography.html`
+  on branch `geography-theme`. Added standalone SVG assets in
+  `public/assets/` (`geography-mountains-backdrop.svg`,
+  `geography-question-art.svg`, `geography-trophy-pedestal.svg`), wired
+  `public/index.html` to apply the brown mountain stage backdrop, warm
+  volumetric rays/floor glow, question-card mountain/compass art, and
+  golden mountain massif pedestal whenever `tema` is `Geography` (and
+  revert for other themes), and updated `QuestionRepository.js` so
+  `tema:` also works inside individual question blocks to override the
+  bank-level theme per question.
+- 2026-11-27: Updated `QuestionRepository.js` (`normalizarTema` and
+  `TEMAS`) and `AGENTS.md` so all themes—current and future—support
+  case-insensitive, accent-insensitive, whitespace-normalized matching for
+  both English and Spanish equivalents (e.g., `Geografía`/`Geografia`/
+  `GEOGRAPHY`, `Historia`, `Matemáticas`), and documented per-question
+  `tema:` overrides across all themes. `tests/question_repository.test.js`
+  (13/13) and `git diff --check` passed.

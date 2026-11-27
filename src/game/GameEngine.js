@@ -454,7 +454,7 @@ class GameEngine {
     if (this.fase === 'set_completado') return;
     const lista = this.preguntasActuales();
     if (this.fase === 'pausa') this.reanudar();
-    else if (this.fase === 'pregunta') this.revelar();
+    else if (this.fase === 'pregunta') this.revelar({ saltar: true });
     else if (this.fase === 'revelar' && lista.length > 0 && this.idx >= lista.length - 1) this.finRonda();
     else if (this.fase === 'fin_ronda') this.avanzarDespuesDeRonda();
     else this.siguiente();
@@ -537,7 +537,7 @@ class GameEngine {
     this.timer = setTimeout(() => this.avanzarDespuesDeRonda(), this.PAUSA_FIN_RONDA);
   }
 
-  revelar() {
+  revelar({ saltar = false } = {}) {
     if (this.fase !== 'pregunta') return;
     clearTimeout(this.timer);
     this.fase = 'revelar';
@@ -568,10 +568,11 @@ class GameEngine {
     this.emitirEstadoControl();
     console.log('[RANKING]', leaderboard.map((j, i) => `${i + 1}. ${j.nombre}: ${j.puntos} pts (${j.aciertos} aciertos)`).join(' | ') || 'Sin puntos aún');
 
+    const esperaRevelado = saltar ? Math.min(this.PAUSA_REVELAR, 1500) : this.PAUSA_REVELAR;
     this.timer = setTimeout(() => {
       if (esUltima) this.finRonda();
       else this.siguiente();
-    }, this.PAUSA_REVELAR);
+    }, esperaRevelado);
   }
 
   responder(id, nombre, texto, avatar) {

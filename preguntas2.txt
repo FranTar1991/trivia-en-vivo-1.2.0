@@ -1,4 +1,4 @@
-tema: General
+tema: Historia
 
 ronda: 1
 pregunta: ¿Qué color se obtiene al mezclar azul y amarillo?
@@ -8,6 +8,8 @@ pregunta: ¿Qué color se obtiene al mezclar azul y amarillo?
 4: Rojo
 correcta: 1
 dato: Al mezclar azul y amarillo se obtiene verde.
+
+tema: General
 
 ronda: 2
 pregunta: ¿Cuántos lados tiene un cuadrado?

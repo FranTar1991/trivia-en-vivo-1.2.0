@@ -1,0 +1,98 @@
+<svg viewBox="0 0 640 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="ftPedestalAura" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#ffe066" stop-opacity="0.58"/>
+      <stop offset="48%" stop-color="#ffd24a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffd24a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ftGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff3b0"/>
+      <stop offset="45%" stop-color="#ffd24a"/>
+      <stop offset="100%" stop-color="#b97a0a"/>
+    </linearGradient>
+    <radialGradient id="ftBallGrad" cx=".35" cy=".3">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b9c2bd"/>
+    </radialGradient>
+    <clipPath id="ftBallClip">
+      <circle cx="50" cy="50" r="48"/>
+    </clipPath>
+    <filter id="ftCupGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#ffd24a" flood-opacity="0.65"/>
+    </filter>
+    <filter id="ftBallShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.85"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="320" cy="185" rx="235" ry="135" fill="url(#ftPedestalAura)"/>
+  <ellipse cx="320" cy="364" rx="292" ry="22" fill="#3dff7a" opacity="0.2"/>
+
+  <!-- Tiered emerald & gold stadium pedestal -->
+  <ellipse cx="320" cy="340" rx="255" ry="24" fill="#071f0e" stroke="url(#ftGold)" stroke-width="5"/>
+  <ellipse cx="320" cy="322" rx="194" ry="19" fill="#0d3a1b" stroke="url(#ftGold)" stroke-width="4.2"/>
+  <ellipse cx="320" cy="306" rx="132" ry="14" fill="#145a2a" stroke="#fff3b0" stroke-width="3.2"/>
+  <ellipse cx="320" cy="343" rx="242" ry="9" fill="none" stroke="#3dff7a" stroke-width="3.2" opacity="0.82"/>
+
+  <!-- Left golden laurel wreath -->
+  <g transform="translate(88, 125) scale(1.75)">
+    <path d="M34 96C10 82 6 40 34 4" fill="none" stroke="#b97a0a" stroke-width="2.4"/>
+    <g fill="url(#ftGold)">
+      <ellipse cx="30" cy="90" rx="5" ry="11" transform="rotate(-50 30 90)"/>
+      <ellipse cx="19" cy="76" rx="5" ry="11" transform="rotate(-32 19 76)"/>
+      <ellipse cx="13" cy="60" rx="5" ry="11" transform="rotate(-12 13 60)"/>
+      <ellipse cx="12" cy="44" rx="5" ry="11" transform="rotate(8 12 44)"/>
+      <ellipse cx="17" cy="29" rx="5" ry="11" transform="rotate(28 17 29)"/>
+      <ellipse cx="26" cy="16" rx="5" ry="11" transform="rotate(48 26 16)"/>
+      <ellipse cx="38" cy="82" rx="4" ry="9" transform="rotate(30 38 82)"/>
+      <ellipse cx="29" cy="66" rx="4" ry="9" transform="rotate(48 29 66)"/>
+      <ellipse cx="25" cy="50" rx="4" ry="9" transform="rotate(68 25 50)"/>
+      <ellipse cx="29" cy="34" rx="4" ry="9" transform="rotate(88 29 34)"/>
+    </g>
+  </g>
+
+  <!-- Right golden laurel wreath -->
+  <g transform="translate(552, 125) scale(-1.75, 1.75)">
+    <path d="M34 96C10 82 6 40 34 4" fill="none" stroke="#b97a0a" stroke-width="2.4"/>
+    <g fill="url(#ftGold)">
+      <ellipse cx="30" cy="90" rx="5" ry="11" transform="rotate(-50 30 90)"/>
+      <ellipse cx="19" cy="76" rx="5" ry="11" transform="rotate(-32 19 76)"/>
+      <ellipse cx="13" cy="60" rx="5" ry="11" transform="rotate(-12 13 60)"/>
+      <ellipse cx="12" cy="44" rx="5" ry="11" transform="rotate(8 12 44)"/>
+      <ellipse cx="17" cy="29" rx="5" ry="11" transform="rotate(28 17 29)"/>
+      <ellipse cx="26" cy="16" rx="5" ry="11" transform="rotate(48 26 16)"/>
+      <ellipse cx="38" cy="82" rx="4" ry="9" transform="rotate(30 38 82)"/>
+      <ellipse cx="29" cy="66" rx="4" ry="9" transform="rotate(48 29 66)"/>
+      <ellipse cx="25" cy="50" rx="4" ry="9" transform="rotate(68 25 50)"/>
+      <ellipse cx="29" cy="34" rx="4" ry="9" transform="rotate(88 29 34)"/>
+    </g>
+  </g>
+
+  <!-- Championship trophy cup -->
+  <g transform="translate(215, 34) scale(2.1)" filter="url(#ftCupGlow)">
+    <path d="M24 20C-2 20 0 58 30 62M76 20C102 20 100 58 70 62" fill="none" stroke="url(#ftGold)" stroke-width="7"/>
+    <path d="M22 8H78V44C78 68 64 82 50 85C36 82 22 68 22 44Z" fill="url(#ftGold)" stroke="#9a6406" stroke-width="2"/>
+    <path d="M32 16V44C32 60 40 70 48 75" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/>
+    <rect x="44" y="84" width="12" height="22" fill="url(#ftGold)"/>
+    <rect x="30" y="104" width="40" height="11" rx="3" fill="url(#ftGold)"/>
+    <rect x="22" y="115" width="56" height="13" rx="3" fill="#a56d08"/>
+    <rect x="22" y="115" width="56" height="5" rx="2" fill="#ffe08a"/>
+    <polygon points="50,20 54,31 66,31 56,38 60,49 50,42 40,49 44,38 34,31 46,31" fill="#8a5a05" opacity=".55"/>
+  </g>
+
+  <!-- Classic soccer ball beside the podium -->
+  <g transform="translate(425, 248) scale(0.95)" filter="url(#ftBallShadow)">
+    <circle cx="50" cy="50" r="48" fill="url(#ftBallGrad)" stroke="#222222" stroke-width="2"/>
+    <g clip-path="url(#ftBallClip)" fill="#151515">
+      <polygon points="50,36 63.3,45.7 58.2,61.3 41.8,61.3 36.7,45.7"/>
+      <g id="ftBallPetal">
+        <polygon points="50,-4 66,6 60,22 40,22 34,6"/>
+        <path d="M50 36V22" stroke="#151515" stroke-width="2.2"/>
+      </g>
+      <use href="#ftBallPetal" transform="rotate(72 50 50)"/>
+      <use href="#ftBallPetal" transform="rotate(144 50 50)"/>
+      <use href="#ftBallPetal" transform="rotate(216 50 50)"/>
+      <use href="#ftBallPetal" transform="rotate(288 50 50)"/>
+    </g>
+  </g>
+</svg>

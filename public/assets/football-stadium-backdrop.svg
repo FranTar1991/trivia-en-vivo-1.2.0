@@ -1,0 +1,42 @@
+<svg viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="pitchTurfGrad" cx="50%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#0f6b2c"/>
+      <stop offset="45%" stop-color="#07391a"/>
+      <stop offset="100%" stop-color="#021208"/>
+    </radialGradient>
+    <linearGradient id="floodlightBeam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffad2" stop-opacity="0.46"/>
+      <stop offset="75%" stop-color="#fffad2" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="stadiumVignette" cx="50%" cy="50%" r="70%">
+      <stop offset="45%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.75"/>
+    </radialGradient>
+    <filter id="beamBlur" x="-15%" y="-10%" width="130%" height="120%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <pattern id="mownStripes" width="194.4" height="1920" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="97.2" height="1920" fill="#ffffff" fill-opacity="0.045"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="1920" fill="url(#pitchTurfGrad)"/>
+  <rect x="0" y="0" width="1080" height="1920" fill="url(#mownStripes)"/>
+
+  <g fill="none" stroke="#ffffff" stroke-width="5.5" opacity="0.13">
+    <rect x="43" y="65" width="994" height="1790"/>
+    <line x1="43" y1="960" x2="1037" y2="960"/>
+    <circle cx="540" cy="960" r="173"/>
+    <circle cx="540" cy="960" r="9" fill="#ffffff"/>
+    <rect x="281" y="65" width="518" height="237"/>
+    <rect x="281" y="1618" width="518" height="237"/>
+  </g>
+
+  <g filter="url(#beamBlur)">
+    <polygon points="166,-86 287,-86 605,1102 -151,1102" transform="rotate(14 227 508)" fill="url(#floodlightBeam)"/>
+    <polygon points="793,-86 914,-86 1231,1102 475,1102" transform="rotate(-14 853 508)" fill="url(#floodlightBeam)"/>
+  </g>
+
+  <rect x="0" y="0" width="1080" height="1920" fill="url(#stadiumVignette)"/>
+</svg>
