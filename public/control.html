@@ -13,6 +13,13 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #btn-play{background:#22c55e;color:#081b0e}
 .sub-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sec{background:#2c1f50;color:#fff;font-size:14px;padding:11px 12px}
+.game-settings{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,200,61,.25)}
+.game-settings h2{font-size:17px;color:#ffc83d;margin:0 0 10px}
+.game-settings label{display:flex;flex-direction:column;gap:6px;color:#cfc4ff;font-size:13px;margin-bottom:12px}
+.game-settings input,.game-settings select{width:100%;min-width:0;border:1px solid #59467d;border-radius:10px;background:#100b1e;color:#fff;padding:12px;font-size:15px}
+.title-entry{display:flex;align-items:center;gap:8px}
+.title-count{min-width:42px;color:#aaa0c5;text-align:right;font-size:12px}
+.settings-note{color:#aaa0c5;font-size:12px;margin:-5px 0 12px}
 .simulator{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,200,61,.25)}
 .simulator h2{font-size:17px;color:#ffc83d;margin:0 0 10px}
 .simulator-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -52,6 +59,24 @@ button:disabled{opacity:.4;cursor:not-allowed}
   <button class="sec" onclick="socket.emit('ctl',{accion:'bienvenida',n:1})">👋 Simular entrada</button>
   <button class="sec" onclick="socket.emit('ctl',{accion:'bienvenida',n:5})">👥 Simular 5 entradas</button>
  </div>
+ <section class="game-settings">
+  <h2>Configuración del juego</h2>
+  <label for="game-title">Título del juego
+   <span class="title-entry">
+    <input id="game-title" type="text" maxlength="35" value="Quién es el más inteligente" autocomplete="off" oninput="actualizarTituloJuego()">
+    <span id="title-count" class="title-count" aria-live="polite">27/35</span>
+   </span>
+  </label>
+  <p class="settings-note">El título cambia en pantalla al escribir.</p>
+  <label for="question-duration">Duración de cada pregunta
+   <select id="question-duration" onchange="actualizarDuracionPregunta(this.value)">
+    <option value="15">15 segundos</option>
+    <option value="20" selected>20 segundos</option>
+    <option value="25">25 segundos</option>
+    <option value="30">30 segundos</option>
+   </select>
+  </label>
+ </section>
  <section class="simulator">
   <h2>Voto de prueba</h2>
   <div class="simulator-row">
@@ -129,6 +154,39 @@ function reiniciarJuego(){
  if(!window.confirm('¿Reiniciar toda la partida desde el Set 1? Se borrarán los puntos y campeonatos actuales.'))return;
  socket.emit('ctl',{accion:'reiniciar_juego'});
 }
+function actualizarContadorTitulo(){
+ const input=$('game-title'),length=Array.from(input.value).length;
+ $('title-count').textContent=`${length}/35`;
+}
+function actualizarTituloJuego(){
+ const input=$('game-title');
+ actualizarContadorTitulo();
+ socket.emit('ctl',{accion:'actualizar_titulo',titulo:input.value});
+}
+function actualizarDuracionPregunta(segundos){
+ socket.emit('ctl',{accion:'actualizar_duracion',segundos:Number(segundos)});
+}
+function sincronizarConfiguracionJuego(datos){
+ if(typeof datos.tituloJuego==='string'){
+  const input=$('game-title');
+  if(document.activeElement!==input&&input.value!==datos.tituloJuego)input.value=datos.tituloJuego;
+  actualizarContadorTitulo();
+ }
+ if(datos.segundosPregunta==null)return;
+ const select=$('question-duration'),seconds=String(datos.segundosPregunta);
+ const custom=select.querySelector('[data-configured-duration]');
+ if(['15','20','25','30'].includes(seconds)){
+  if(custom)custom.remove();
+ }else{
+  const option=custom||document.createElement('option');
+  option.dataset.configuredDuration='true';
+  option.value=seconds;
+  option.textContent=`${seconds} segundos (configuración actual)`;
+  option.disabled=true;
+  if(!custom)select.insertBefore(option,select.firstChild);
+ }
+ select.value=seconds;
+}
 socket.on('estado_tiktok',d=>{
  $('tiktok-st').textContent=d.estado || 'Sin conectar';
  if(d.usuario) $('tiktok-user').value=d.usuario;
@@ -136,6 +194,7 @@ socket.on('estado_tiktok',d=>{
  $('btn-disconnect').disabled=!d.conectando && !d.conectado;
 });
 socket.on('estado_control',d=>{
+ sincronizarConfiguracionJuego(d);
  $('btn-stop').disabled=!!d.pausado;
  $('btn-play').disabled=!d.pausado;
  const rTxt=d.totalRondas?`Ronda ${d.ronda}/${d.totalRondas}`:'Sin rondas';

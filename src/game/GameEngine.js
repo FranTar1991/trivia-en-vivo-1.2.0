@@ -3,7 +3,9 @@ const {
   SEGUNDOS,
   PAUSA_REVELAR,
   PAUSA_FIN_RONDA,
-  TOP_LIMIT
+  TOP_LIMIT,
+  TITULO_JUEGO_PREDETERMINADO,
+  DURACIONES_PREGUNTA
 } = require('../config');
 const path = require('node:path');
 const QuestionRepository = require('../questions/QuestionRepository');
@@ -18,13 +20,15 @@ class GameEngine {
     pausaRevelar = PAUSA_REVELAR,
     pausaFinRonda = PAUSA_FIN_RONDA,
     topLimit = TOP_LIMIT,
-    setNumber = 1
+    setNumber = 1,
+    tituloJuego = TITULO_JUEGO_PREDETERMINADO
   } = {}) {
     this.emit = emit;
     this.questionRepository = questionRepository;
     this.scoringService = new ScoringService();
     this.rankingService = new RankingService(topLimit);
     this.SEGUNDOS = segundos;
+    this.tituloJuego = tituloJuego;
     this.PAUSA_REVELAR = pausaRevelar;
     this.PAUSA_FIN_RONDA = pausaFinRonda;
     this.setNumber = setNumber;
@@ -72,8 +76,17 @@ class GameEngine {
       podio: this.ultimoPodio,
       resultadoSet: this.resultadoSet,
       celebracionTerminada: this.celebracionTerminada,
+      configuracion: this.getConfiguracionJuego(),
       ranking: this.rankingService.getTop(),
       n: this.respuestas.size
+    };
+  }
+
+  getConfiguracionJuego() {
+    return {
+      tituloJuego: this.tituloJuego,
+      segundosPregunta: this.SEGUNDOS,
+      duracionesPregunta: DURACIONES_PREGUNTA
     };
   }
 
@@ -112,8 +125,48 @@ class GameEngine {
       siguienteSetDisponible: this.siguienteSetDisponible,
       mensajeSet: this.mensajeSet,
       resultadoSet: this.resultadoSet,
-      celebracionTerminada: this.celebracionTerminada
+      celebracionTerminada: this.celebracionTerminada,
+      ...this.getConfiguracionJuego()
     });
+  }
+
+  actualizarTituloJuego(titulo) {
+    if (typeof titulo !== 'string') return false;
+    this.tituloJuego = Array.from(titulo).slice(0, 35).join('');
+    this.emit('configuracion_juego', this.getConfiguracionJuego());
+    this.emitirEstadoControl();
+    return true;
+  }
+
+  actualizarDuracionPregunta(segundos) {
+    const duracion = Number(segundos);
+    if (!DURACIONES_PREGUNTA.includes(duracion)) return false;
+
+    const cambio = duracion !== this.SEGUNDOS;
+    this.SEGUNDOS = duracion;
+
+    if (cambio && this.fase === 'pregunta') {
+      clearTimeout(this.timer);
+      this.endsAt = Date.now() + duracion * 1000;
+      this.timer = setTimeout(() => this.revelar(), duracion * 1000);
+      this.emit('reanudar_pregunta', {
+        endsAt: this.endsAt,
+        ahora: Date.now(),
+        segundos: duracion
+      });
+    } else if (cambio && this.fase === 'pausa' && this.faseAntesPausa === 'pregunta') {
+      this.restanteMs = duracion * 1000;
+      this.endsAt = Date.now() + this.restanteMs;
+      this.emit('reanudar_pregunta', {
+        endsAt: this.endsAt,
+        ahora: Date.now(),
+        segundos: duracion
+      });
+    }
+
+    this.emit('configuracion_juego', this.getConfiguracionJuego());
+    this.emitirEstadoControl();
+    return true;
   }
 
   esUltimaRonda() {
@@ -361,7 +414,11 @@ class GameEngine {
       const espera = this.restanteMs > 0 ? this.restanteMs : this.SEGUNDOS * 1000;
       this.endsAt = Date.now() + espera;
       this.restanteMs = 0;
-      this.emit('reanudar_pregunta', { endsAt: this.endsAt, ahora: Date.now() });
+      this.emit('reanudar_pregunta', {
+        endsAt: this.endsAt,
+        ahora: Date.now(),
+        segundos: this.SEGUNDOS
+      });
       this.emit('pausa', { pausado: false });
       this.timer = setTimeout(() => this.revelar(), espera);
     } else if (anterior === 'revelar') {

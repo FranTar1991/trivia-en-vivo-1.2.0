@@ -25,18 +25,24 @@ test('control commands update next-set mode and request manual progression', () 
     setModoSiguienteSet: mode => calls.push(['mode', mode]),
     iniciarSiguienteSetManual: () => calls.push(['start-next-set']),
     finalizarCelebracionSet: () => calls.push(['celebration-finished']),
-    reiniciarJuego: () => calls.push(['reset-game'])
+    reiniciarJuego: () => calls.push(['reset-game']),
+    actualizarTituloJuego: title => calls.push(['title', title]),
+    actualizarDuracionPregunta: seconds => calls.push(['duration', seconds])
   });
 
   manager.handleControl({ accion: 'modo_siguiente_set', modo: 'automatico' });
   manager.handleControl({ accion: 'iniciar_siguiente_set' });
   manager.handleControl({ accion: 'set_celebracion_finalizada' });
   manager.handleControl({ accion: 'reiniciar_juego' });
+  manager.handleControl({ accion: 'actualizar_titulo', titulo: 'Trivia nueva' });
+  manager.handleControl({ accion: 'actualizar_duracion', segundos: 30 });
 
   assert.deepEqual(calls, [
     ['mode', 'automatico'],
     ['start-next-set'],
     ['celebration-finished'],
-    ['reset-game']
+    ['reset-game'],
+    ['title', 'Trivia nueva'],
+    ['duration', 30]
   ]);
 });

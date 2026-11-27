@@ -35,6 +35,8 @@ class SocketManager {
     if (command.accion === 'iniciar_siguiente_set') this.gameEngine.iniciarSiguienteSetManual();
     if (command.accion === 'set_celebracion_finalizada') this.gameEngine.finalizarCelebracionSet();
     if (command.accion === 'reiniciar_juego') this.gameEngine.reiniciarJuego();
+    if (command.accion === 'actualizar_titulo') this.gameEngine.actualizarTituloJuego(command.titulo);
+    if (command.accion === 'actualizar_duracion') this.gameEngine.actualizarDuracionPregunta(command.segundos);
     if (command.accion === 'bienvenida') this.simularBienvenida(command.n);
   }
 

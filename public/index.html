@@ -346,7 +346,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07050f;font-family:'P
 
 <div id="wrap">
  <div id="top"><span id="tag">TRIVIA EN VIVO</span><span id="num"></span></div>
- <div id="hook"><h1 id="hook-title">⚡ ¿QUIÉN ES EL MÁS INTELIGENTE? ⚡</h1></div>
+ <div id="hook"><h1 id="hook-title">⚡ ¿Quién es el más inteligente? ⚡</h1></div>
 <div id="help">💬 ESCRIBE <u>1</u>, <u>2</u>, <u>3</u> O <u>4</u> EN EL CHAT PARA RESPONDER</div>
  <div id="main">
   <div id="left">
@@ -712,6 +712,12 @@ async function pregunta(p,anim=true){
  iniciarReloj(p);
 }
 
+function aplicarConfiguracionJuego(configuracion){
+ if(!configuracion||typeof configuracion.tituloJuego!=='string')return;
+ const titulo=configuracion.tituloJuego;
+ $('hook-title').textContent=titulo?`⚡ ¿${titulo}? ⚡`:'⚡';
+}
+
 function revelar(v){
  if(v.dato){$('fact').textContent='💡 '+v.dato;$('fact').classList.add('show')}
  else{$('fact').classList.remove('show');$('fact').textContent=''}
@@ -735,11 +741,14 @@ function aplicarPausa(estadoPausa){
 socket.on('reanudar_pregunta',d=>{
  if(!cur||!d)return;
  off=d.ahora-Date.now();
- cur={...cur,endsAt:d.endsAt,ahora:d.ahora};
+ cur={...cur,endsAt:d.endsAt,ahora:d.ahora,segundos:d.segundos||cur.segundos};
  iniciarReloj(cur);
+ if(pausado){$('t').textContent=cur.segundos;$('ring').style.strokeDashoffset=0}
 });
+socket.on('configuracion_juego',aplicarConfiguracionJuego);
 socket.on('pausa',d=>aplicarPausa(d&&d.pausado));
 socket.on('estado',s=>{
+ aplicarConfiguracionJuego(s.configuracion);
  ranking(s.ranking);
  if(s.fase==='fin_ronda'&&s.podio){mostrarPodio(s.podio);aplicarPausa(!!s.pausado);return}
  if(s.fase==='set_completado'&&s.resultadoSet){mostrarCampeonesSet(s.resultadoSet,!!s.celebracionTerminada);return}

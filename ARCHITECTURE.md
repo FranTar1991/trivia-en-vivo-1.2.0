@@ -6,12 +6,12 @@ Scope: Current architecture and approved migration work.
 ## Project inventory
 
 - `server.js`: Node.js entry point. Initializes Express, HTTP, and Socket.IO; composes `GameEngine` and `SocketManager`; owns TikTok integration and startup/shutdown. Environment values are imported from the config module.
-- `src/config/index.js`: Owns environment-variable reads, defaults, and the root question-file path. `server.js` imports these values.
+- `src/config/index.js`: Owns environment-variable reads, defaults, the default game title, supported runtime question durations, and the root question-file path.
 - `src/questions/QuestionRepository.js`: Reads and parses numbered question banks (`preguntas.txt`, `preguntas2.txt`, etc.), groups valid questions by round, and preserves the existing warning/error behavior.
 - `src/scoring/ScoringService.js`: Calculates points for correct answers using the existing remaining-time formula.
 - `src/ranking/RankingService.js`: Owns an instance-local player map, score updates, top-list retrieval, and clearing.
 - `public/index.html`: Phone-first portrait player display with embedded CSS/JavaScript. It renders questions, timer, response counts, answer reveal, leaderboard, pause screen, round podium, Spanish set champion ceremony, sound, confetti, and welcome notifications.
-- `public/control.html`: Operator panel with embedded browser JavaScript for game/TikTok controls, manual test-player votes, and automatic/manual next-set controls.
+- `public/control.html`: Operator panel with embedded browser JavaScript for game/TikTok controls, manual test-player votes, automatic/manual next-set controls, and live game-title/question-duration settings.
 - `preguntas.txt`, `preguntas2.txt`, and `preguntas3.txt`: Small numeric-format test banks. Each has two rounds with one question per round and options `1`–`4`.
 - `package.json` / `package-lock.json`: CommonJS package with `npm start` (`node server.js`); dependencies are Express 4, Socket.IO 4, and `tiktok-live-connector` (declared as `latest`).
 - `iniciar.sh` and `INICIAR.command`: macOS startup helpers. The shell script checks for Node, runs `npm install` if `node_modules` is missing, opens the game and control panel in a browser, then runs `node server.js`.
@@ -41,9 +41,11 @@ Current configuration read from the environment by `src/config/index.js`:
 
 `PAUSA_REVELAR` is currently a fixed 10,000 ms constant and the leaderboard limit is a fixed 20. The question file path is derived from the config module location and remains fixed to root `preguntas.txt`; it is not configurable. Local launch is `npm start` or `node server.js`; on macOS, `bash iniciar.sh` / `INICIAR.command` also opens browsers.
 
+The control panel can change the game title during runtime (default “Quién es el más inteligente”, maximum 35 characters) and select a question duration of 15, 20, 25, or 30 seconds. The active question gets a fresh countdown when its duration changes. New questions use the selected duration. The startup `SEGUNDOS` setting remains supported; when it uses a value outside the selector choices, the control panel shows that current value until an allowed duration is selected.
+
 ### Game state, question loading, and rules
 
-The `GameEngine` instance owns the active game's question rounds and indexes, phase, question deadline, timer handle, responses, pending pause action, latest reveal and podium, championship tally, and completed-set result. The operator can reset the full game from the control panel; the engine reloads Set 1, clears rankings and championship state, returns next-set mode to manual, and starts the first question. TikTok connection/status remains in `server.js` and is not changed by a game reset. The application still runs one game per process, while each engine and ranking service instance owns independent game/ranking data.
+The `GameEngine` instance owns the active game's question rounds and indexes, phase, question deadline, timer handle, responses, pending pause action, latest reveal and podium, championship tally, completed-set result, game title, and runtime question duration. A runtime duration change resets the active question deadline and server timer; subsequent questions use the selected duration. The operator can reset the full game from the control panel; the engine reloads Set 1, clears rankings and championship state, returns next-set mode to manual, and starts the first question. TikTok connection/status remains in `server.js` and is not changed by a game reset. The application still runs one game per process, while each engine and ranking service instance owns independent game/ranking data.
 
 `QuestionRepository.load(setNumber)` synchronously reads the root `preguntas.txt` for set 1 and `preguntasN.txt` for later sets, splits on blank lines, parses `ronda`, `pregunta`, numeric options `1`–`4`, `correcta`, and `dato`, and ignores incomplete question blocks with the existing warning. The three current test banks each have two rounds with one question per round. Rounds are returned in first-seen order, with questions kept in their original order within each round. The engine reloads the selected set on each question advance, so edits can be picked up later; there is no filesystem watcher. Missing-file errors propagate to the existing catch-and-retry behavior in `siguiente()`.
 
@@ -60,14 +62,15 @@ The current Socket.IO contract (names and payload shapes should be treated as co
 | Direction | Event | Current payload / purpose |
 | --- | --- | --- |
 | Browser → server | `pausar`, `reanudar` | No payload; direct game controls. |
-| Browser → server | `ctl` | `{ accion, ... }`; handles pause/resume/toggle, skip, random simulation, manual numeric votes for two stable test players, welcome simulation, TikTok connect/disconnect, automatic/manual next-set mode, manual next-set start, and champion-ceremony completion. |
+| Browser → server | `ctl` | `{ accion, ... }`; handles pause/resume/toggle, skip, random simulation, manual numeric votes for two stable test players, live title/duration settings, game reset, welcome simulation, TikTok connect/disconnect, automatic/manual next-set mode, manual next-set start, and champion-ceremony completion. |
 | Server → browser | `estado` | Initial snapshot: phase/pause, question, reveal, podium, ranking, and response count. |
 | Server → browser | `pregunta` | Public question fields including round/index, text, numeric options, duration, deadline, and server time. |
 | Server → browser | `revelar` | Correct numeric option, fact, numeric-keyed answer counts, response total, correct count, ranking, and last-question flag. |
 | Server → browser | `conteo` | Number of responses received. |
 | Server → browser | `ranking` | Array of leaderboard entries, optionally including a profile image URL. |
 | Server → browser | `pausa` | Pause flag plus remaining time / prior phase when pausing. |
-| Server → browser | `reanudar_pregunta` | Updated deadline and server time. |
+| Server → browser | `reanudar_pregunta` | Updated deadline, server time, and current duration. |
+| Server → browser | `configuracion_juego` | Current game title and question duration for immediate overlay updates. |
 | Server → browser | `fin_ronda` | Podium, current/next round, round count, and intermission duration. |
 | Server → browser | `set_completado` | Set number, round count, co-champions, maximum round victories, and the set victory table. |
 | Server → browser | `estado_control` | Phase/pause and round fields for operator controls. |

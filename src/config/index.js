@@ -8,6 +8,8 @@ const PUERTO = process.env.PORT || 3000;
 const ARCHIVO = path.join(__dirname, '..', '..', 'preguntas.txt');
 const TOP_LIMIT = 20;
 const SIN_TIKTOK = process.env.SIN_TIKTOK === '1';
+const TITULO_JUEGO_PREDETERMINADO = 'Quién es el más inteligente';
+const DURACIONES_PREGUNTA = Object.freeze([15, 20, 25, 30]);
 
 module.exports = {
   USUARIO_PREDETERMINADO,
@@ -17,5 +19,7 @@ module.exports = {
   PUERTO,
   ARCHIVO,
   TOP_LIMIT,
-  SIN_TIKTOK
+  SIN_TIKTOK,
+  TITULO_JUEGO_PREDETERMINADO,
+  DURACIONES_PREGUNTA
 };

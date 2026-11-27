@@ -125,6 +125,8 @@ test('test mode starts, pauses and resumes, then scores simulated numeric votes'
   const tiktok = await waitForEvent('estado_tiktok');
   assert.equal(initial.pausado, false);
   assert.ok(initial.pregunta, 'the game should start with a question');
+  assert.equal(initial.configuracion.tituloJuego, 'Quién es el más inteligente');
+  assert.equal(initial.configuracion.segundosPregunta, 4);
   assert.deepEqual(Object.keys(initial.pregunta.opciones), ['1', '2', '3', '4']);
   assert.equal(initial.pregunta.segundos, 4);
   assert.match(tiktok.estado, /Modo prueba/);
@@ -141,7 +143,18 @@ test('test mode starts, pauses and resumes, then scores simulated numeric votes'
   await waitForEvent('reanudar_pregunta');
   await waitForEvent('pausa', payload => payload.pausado === false);
 
+  sendEvent('ctl', { accion: 'actualizar_titulo', titulo: 'Reto relámpago' });
+  const titleUpdate = await waitForEvent('configuracion_juego', data => data.tituloJuego === 'Reto relámpago');
+  assert.equal(titleUpdate.tituloJuego, 'Reto relámpago');
+
+  sendEvent('ctl', { accion: 'actualizar_duracion', segundos: 30 });
+  const timerUpdate = await waitForEvent('reanudar_pregunta', data => data.segundos === 30);
+  assert.equal(timerUpdate.segundos, 30);
+  assert.ok(timerUpdate.endsAt - Date.now() > 29_000);
+
   sendEvent('ctl', { accion: 'simular', n: 50 });
+  await new Promise(resolve => setTimeout(resolve, 250));
+  sendEvent('ctl', { accion: 'saltar' });
   const reveal = await waitForEvent('revelar', () => true, 6000);
   assert.equal(reveal.total, 50);
   assert.deepEqual(Object.keys(reveal.conteos), ['1', '2', '3', '4']);

@@ -86,10 +86,13 @@ changes.
 -   `src/game/GameEngine.js`
     -   Owns one game's question progression, state, timers, responses,
         pause/resume, reveal, round transitions, set championships, and
-        next-set progression. It waits for the client champion ceremony
-        before proceeding and can reset all game state to Set 1. `stop()`
-        clears its active timer for process shutdown. It emits through an
-        injected callback and does not depend on Socket.IO.
+        next-set progression. It owns the live game title and question
+        duration settings, broadcasts changes to clients, and resets the
+        active question timer when its duration changes. It waits for the
+        client champion ceremony before proceeding and can reset all game
+        state to Set 1. `stop()` clears its active timer for process
+        shutdown. It emits through an injected callback and does not depend
+        on Socket.IO.
 -   `server.js` operational behavior
     -   Exposes `GET /health` while preserving the existing `GET /estado`
         response. Starts the game once after listening, reports startup
@@ -97,7 +100,8 @@ changes.
         game timer and closing TikTok, Socket.IO, and HTTP resources.
 -   `src/config/index.js`
     -   Owns environment-variable reads and application defaults, plus
-        the root `preguntas.txt` path. Keep existing variable names and
+        the default game title, allowed runtime question durations, and
+        root `preguntas.txt` path. Keep existing variable names and
         defaults compatible with local startup.
 -   `src/questions/QuestionRepository.js`
     -   Reads and parses numbered question banks (`preguntas.txt`,
@@ -118,6 +122,10 @@ changes.
         displayed side by side. Long podium and champion names are
         truncated with an ellipsis.
     -   Receives game state/events from the server through Socket.IO.
+-   `public/control.html`
+    -   Operator panel for simulator/game controls and TikTok connection.
+        Includes the live game-title input (35 characters maximum) and
+        question-duration selector (15, 20, 25, or 30 seconds).
 -   `preguntas.txt`
     -   Question bank read by `QuestionRepository`.
     -   Keep the parser-compatible format described below.
@@ -175,10 +183,9 @@ letter keys or translation layers.
 
 -   The server controls the question duration and publishes the duration
     with each question.
--   The supplied server snapshots show `SEGUNDOS` configured from the
-    environment with a default of either 15 or 20 seconds. The snapshots
-    conflict; inspect the current `server.js` to establish the active
-    value.
+-   `SEGUNDOS` defaults to 20 seconds and remains an environment
+    override. The control panel supports runtime durations of 15, 20, 25,
+    or 30 seconds and updates the active question timer without a restart.
 -   The question timer is started and managed server-side. The frontend
     countdown reflects server timing data; changing only the HTML
     countdown display is not sufficient to change the actual question
@@ -242,8 +249,9 @@ are documented in `BASELINE.md`.
 -   Numeric-only answer handling has been migrated across the active
     HTML, server, simulator, and question bank. The numeric bank format
     above is now required.
--   Verify the active default question duration (15 vs. 20 seconds); the
-    supplied snapshots disagree.
+-   The current default question duration is 20 seconds; `SEGUNDOS` can
+    override it at startup. The control panel can change runtime duration
+    to 15, 20, 25, or 30 seconds without restarting the server.
 -   Confirm the exact startup command and static-file directory from the
     current `package.json` and project structure.
 -   Establish a durable question-history file if the user wants reliable
@@ -339,3 +347,9 @@ in this file.
   run and restart the first question of Set 1. It resets points, responses,
   round/set champion records, and next-set mode to manual; TikTok connection
   remains available. Added focused engine and control-routing tests.
+- 2026-11-27: Added live game-title and question-duration controls. The
+  title defaults to “Quién es el más inteligente” and is limited to 35
+  characters. Runtime durations are 15, 20, 25, and 30 seconds; changing
+  an active question resets its countdown. Settings synchronize through
+  the engine to the player overlay and simulator without restarting.
+  Focused setting tests and the simulator integration check passed.
