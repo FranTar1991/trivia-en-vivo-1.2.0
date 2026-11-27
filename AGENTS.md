@@ -152,7 +152,12 @@ letter keys or translation layers.
     -   correct answer/reveal and scoring work;
     -   timer and pause/resume work;
     -   leaderboard updates.
-6.  Report the exact files changed, tests run, and any limitations.
+6.  Run the simulator regression check with `node --test
+    tests/simulator.test.js` when changes touch game flow or voting.
+7.  Report the exact files changed, tests run, and any limitations.
+
+The current simulator regression baseline and remaining manual checks
+are documented in `BASELINE.md`.
 
 ## Current known follow-up checks
 
@@ -185,3 +190,8 @@ in this file.
   blocks have four numeric options and a numeric correct answer; searched
   active project files for remaining letter-key formats. Full live UI
   and TikTok chat behavior were not exercised.
+- 2026-11-27: Added a built-in `node:test` Socket.IO simulator regression
+  covering startup, numeric options, test mode, question pause/resume,
+  simulated vote counts, reveal correctness, and ranking score bounds.
+  `BASELINE.md` records observed behavior and manual scenarios still
+  needed. No application behavior or runtime dependency changed.
