@@ -117,10 +117,11 @@ changes.
 -   `public/index.html` (or the actual HTML entry file in the project)
     -   Browser game display and client-side behavior.
     -   Shows the title, instructions, question, countdown, four answer
-        cards, response counts, facts, leaderboard, and the Spanish set
-        champion celebration with portrait fallback and co-champions
-        displayed side by side. Long podium and champion names are
-        truncated with an ellipsis.
+        cards, response counts, facts, leaderboard, round podiums with
+        gold/silver/bronze player avatars, and the Spanish set champion
+        celebration with portrait fallback and co-champions displayed
+        side by side. Long podium and champion names are truncated with
+        an ellipsis.
     -   Receives game state/events from the server through Socket.IO.
 -   `public/control.html`
     -   Operator panel for simulator/game controls and TikTok connection.
@@ -353,3 +354,7 @@ in this file.
   an active question resets its countdown. Settings synchronize through
   the engine to the player overlay and simulator without restarting.
   Focused setting tests and the simulator integration check passed.
+- 2026-11-27: Added TikTok profile avatars to each round podium, using the
+  champion screen's shared image loading and fallback behavior. First,
+  second, and third place use slightly different avatar sizes and gold,
+  silver, and bronze rings. The podium structure and animations remain.

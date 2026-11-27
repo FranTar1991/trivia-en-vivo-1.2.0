@@ -274,6 +274,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07050f;font-family:'P
 .spot.p1 .trophy{font-size:calc(var(--u)*11.5);filter:drop-shadow(0 0 calc(var(--u)*3.5) rgba(255,200,61,.9))}
 .spot .who{width:100%;padding:calc(var(--u)*1.1) calc(var(--u)*1.2);border-radius:calc(var(--u)*1.8);background:rgba(255,255,255,.1);border:calc(var(--u)*.25) solid rgba(255,255,255,.22);margin-bottom:calc(var(--u)*1.2)}
 .spot.p1 .who{background:linear-gradient(160deg,rgba(255,200,61,.28),rgba(255,255,255,.08));border-color:var(--gold);box-shadow:0 0 calc(var(--u)*3.5) rgba(255,200,61,.35)}
+.podium-avatar{width:calc(var(--u)*14);aspect-ratio:1;margin:0 auto calc(var(--u)*1.2);padding:calc(var(--u)*.65);border-radius:50%;box-shadow:0 0 calc(var(--u)*2.2) rgba(0,0,0,.45)}
+.spot.p1 .podium-avatar{width:calc(var(--u)*17);background:linear-gradient(145deg,#fff1a8,#d9aa3f 35%,#8b5a0d 65%,#fff0a8);box-shadow:0 0 calc(var(--u)*3) rgba(255,201,72,.58)}
+.spot.p2 .podium-avatar{background:linear-gradient(145deg,#fff,#dfe7f5 38%,#8795ad 70%,#f7f9ff)}
+.spot.p3 .podium-avatar{background:linear-gradient(145deg,#ffd1a2,#d9844f 38%,#8c431d 70%,#f6b77e)}
+.podium-avatar .champion-avatar-inner{border-color:rgba(255,255,255,.7);border-width:calc(var(--u)*.45)}
 .spot .name{font-weight:800;font-size:calc(var(--u)*3.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spot.p1 .name{font-size:calc(var(--u)*4.6);color:#fff}
 .spot .pts{font-family:'Bebas Neue',Impact,sans-serif;font-size:calc(var(--u)*4.4);letter-spacing:.06em;color:var(--gold);margin-top:calc(var(--u)*.2)}
@@ -384,17 +389,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07050f;font-family:'P
  <div id="stage">
   <div class="spot p2" id="spot-2">
    <div class="trophy">🥈</div>
-   <div class="who"><div class="name">—</div><div class="pts">0 pts</div></div>
+   <div class="who"><div class="podium-avatar" hidden><div class="champion-avatar-inner"><div class="champion-avatar-fallback" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="42" r="23" fill="#d4ad56"/><path d="M18 116c3-27 20-42 42-42s39 15 42 42" fill="#a77a22"/><path d="M28 111c4-20 15-30 32-30s28 10 32 30" fill="#e9cc79" opacity=".55"/></svg></div><img class="champion-avatar" alt="Retrato del participante"></div></div><div class="name">—</div><div class="pts">0 pts</div></div>
    <div class="step"><span>2</span></div>
   </div>
   <div class="spot p1" id="spot-1">
    <div class="trophy">🏆</div>
-   <div class="who"><div class="name">—</div><div class="pts">0 pts</div></div>
+   <div class="who"><div class="podium-avatar" hidden><div class="champion-avatar-inner"><div class="champion-avatar-fallback" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="42" r="23" fill="#d4ad56"/><path d="M18 116c3-27 20-42 42-42s39 15 42 42" fill="#a77a22"/><path d="M28 111c4-20 15-30 32-30s28 10 32 30" fill="#e9cc79" opacity=".55"/></svg></div><img class="champion-avatar" alt="Retrato del participante"></div></div><div class="name">—</div><div class="pts">0 pts</div></div>
    <div class="step"><span>1</span></div>
   </div>
   <div class="spot p3" id="spot-3">
    <div class="trophy">🥉</div>
-   <div class="who"><div class="name">—</div><div class="pts">0 pts</div></div>
+   <div class="who"><div class="podium-avatar" hidden><div class="champion-avatar-inner"><div class="champion-avatar-fallback" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="42" r="23" fill="#d4ad56"/><path d="M18 116c3-27 20-42 42-42s39 15 42 42" fill="#a77a22"/><path d="M28 111c4-20 15-30 32-30s28 10 32 30" fill="#e9cc79" opacity=".55"/></svg></div><img class="champion-avatar" alt="Retrato del participante"></div></div><div class="name">—</div><div class="pts">0 pts</div></div>
    <div class="step"><span>3</span></div>
   </div>
  </div>
@@ -538,6 +543,9 @@ function setSpot(elId,jugador){
  const name=jugador?(jugador.nombre||'Jugador'):'Sin jugador';
  el.querySelector('.name').textContent=Array.from(name).length>14?Array.from(name).slice(0,13).join('')+'…':name;
  el.querySelector('.pts').textContent=jugador?(jugador.puntos+' pts'):'0 pts';
+ const avatarWrap=el.querySelector('.podium-avatar');
+ avatarWrap.hidden=!jugador;
+ mostrarAvatarJugador(jugador,avatarWrap.querySelector('.champion-avatar'),avatarWrap.querySelector('.champion-avatar-fallback'));
 }
 function mostrarPodio(data){
  const list=(data&&data.podio)||[];
@@ -583,9 +591,9 @@ function crearConfetiCampeon(){
   layer.appendChild(piece);
  }
 }
-function mostrarAvatarCampeon(card,jugador){
- const image=card.querySelector('.champion-avatar'),fallback=card.querySelector('.champion-avatar-fallback');
+function mostrarAvatarJugador(jugador,image,fallback){
  image.onload=null;image.onerror=null;image.removeAttribute('src');image.style.display='none';fallback.style.display='grid';
+ image.alt=`Retrato de ${jugador&&jugador.nombre?jugador.nombre:'participante'}`;
  const value=jugador&&typeof jugador.avatar==='string'?jugador.avatar.trim():'';
  if(!value)return;
  let url;
@@ -595,6 +603,9 @@ function mostrarAvatarCampeon(card,jugador){
  image.onload=()=>{if(image.dataset.requested===requested){fallback.style.display='none';image.style.display='block'}};
  image.onerror=()=>{if(image.dataset.requested===requested){image.style.display='none';fallback.style.display='grid'}};
  image.dataset.requested=requested;image.src=requested;
+}
+function mostrarAvatarCampeon(card,jugador){
+ mostrarAvatarJugador(jugador,card.querySelector('.champion-avatar'),card.querySelector('.champion-avatar-fallback'));
 }
 function mostrarCampeones(jugadores){
  const container=$('champion-players'),template=$('champion-player-template');

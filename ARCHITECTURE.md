@@ -10,7 +10,7 @@ Scope: Current architecture and approved migration work.
 - `src/questions/QuestionRepository.js`: Reads and parses numbered question banks (`preguntas.txt`, `preguntas2.txt`, etc.), groups valid questions by round, and preserves the existing warning/error behavior.
 - `src/scoring/ScoringService.js`: Calculates points for correct answers using the existing remaining-time formula.
 - `src/ranking/RankingService.js`: Owns an instance-local player map, score updates, top-list retrieval, and clearing.
-- `public/index.html`: Phone-first portrait player display with embedded CSS/JavaScript. It renders questions, timer, response counts, answer reveal, leaderboard, pause screen, round podium, Spanish set champion ceremony, sound, confetti, and welcome notifications.
+- `public/index.html`: Phone-first portrait player display with embedded CSS/JavaScript. It renders questions, timer, response counts, answer reveal, leaderboard, pause screen, round podiums with profile avatars and fallbacks, Spanish set champion ceremony, sound, confetti, and welcome notifications.
 - `public/control.html`: Operator panel with embedded browser JavaScript for game/TikTok controls, manual test-player votes, automatic/manual next-set controls, and live game-title/question-duration settings.
 - `preguntas.txt`, `preguntas2.txt`, and `preguntas3.txt`: Small numeric-format test banks. Each has two rounds with one question per round and options `1`–`4`.
 - `package.json` / `package-lock.json`: CommonJS package with `npm start` (`node server.js`); dependencies are Express 4, Socket.IO 4, and `tiktok-live-connector` (declared as `latest`).
