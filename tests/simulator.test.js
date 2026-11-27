@@ -127,6 +127,7 @@ test('test mode starts, pauses and resumes, then scores simulated numeric votes'
   assert.ok(initial.pregunta, 'the game should start with a question');
   assert.equal(initial.configuracion.tituloJuego, 'Quién es el más inteligente');
   assert.equal(initial.configuracion.segundosPregunta, 4);
+  assert.equal(initial.pregunta.tema, 'General');
   assert.deepEqual(Object.keys(initial.pregunta.opciones), ['1', '2', '3', '4']);
   assert.equal(initial.pregunta.segundos, 4);
   assert.match(tiktok.estado, /Modo prueba/);

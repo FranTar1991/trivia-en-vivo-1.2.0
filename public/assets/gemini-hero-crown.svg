@@ -1,0 +1,71 @@
+<svg class="hero-crown-svg" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="crownGoldMain" x1="130" y1="10" x2="130" y2="140" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF9C4"/>
+              <stop offset="28%" stop-color="#FFD54F"/>
+              <stop offset="65%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#92400E"/>
+            </linearGradient>
+            <linearGradient id="crownGoldDark" x1="130" y1="20" x2="130" y2="135" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FBBF24"/>
+              <stop offset="50%" stop-color="#B45309"/>
+              <stop offset="100%" stop-color="#451A03"/>
+            </linearGradient>
+            <linearGradient id="crownBandGrad" x1="40" y1="115" x2="220" y2="115" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#92400E"/>
+              <stop offset="22%" stop-color="#FCD34D"/>
+              <stop offset="50%" stop-color="#FFFBEB"/>
+              <stop offset="78%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#78350F"/>
+            </linearGradient>
+            <radialGradient id="gemSapphire" cx="50%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#A5B4FC"/>
+              <stop offset="45%" stop-color="#3730A3"/>
+              <stop offset="100%" stop-color="#0F172A"/>
+            </radialGradient>
+            <radialGradient id="orbGlow" cx="40%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="45%" stop-color="#FDE047"/>
+              <stop offset="100%" stop-color="#D97706"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Back Inner Crown Shadow -->
+          <path d="M55 112 L42 54 L88 86 L130 34 L172 86 L218 54 L205 112 Z" fill="#3B1A04"/>
+
+          <!-- Left Outer Spire -->
+          <path d="M54 114 L26 42 L74 88 Z" fill="url(#crownGoldDark)" stroke="#FEF08A" stroke-width="1.5"/>
+          <path d="M54 114 L26 42 L56 96 Z" fill="url(#crownGoldMain)"/>
+
+          <!-- Right Outer Spire -->
+          <path d="M206 114 L234 42 L186 88 Z" fill="url(#crownGoldDark)" stroke="#FEF08A" stroke-width="1.5"/>
+          <path d="M206 114 L234 42 L204 96 Z" fill="url(#crownGoldMain)"/>
+
+          <!-- Left Inner Spire -->
+          <path d="M72 114 L78 28 L108 86 Z" fill="url(#crownGoldDark)" stroke="#FEF08A" stroke-width="1.5"/>
+          <path d="M72 114 L78 28 L92 92 Z" fill="url(#crownGoldMain)"/>
+
+          <!-- Right Inner Spire -->
+          <path d="M188 114 L182 28 L152 86 Z" fill="url(#crownGoldDark)" stroke="#FEF08A" stroke-width="1.5"/>
+          <path d="M188 114 L182 28 L168 92 Z" fill="url(#crownGoldMain)"/>
+
+          <!-- Center Tall Royal Spire -->
+          <path d="M96 114 L130 16 L164 114 Z" fill="url(#crownGoldDark)" stroke="#FFFBEB" stroke-width="2"/>
+          <path d="M96 114 L130 16 L130 114 Z" fill="url(#crownGoldMain)"/>
+
+          <!-- Crown Tip Pearls / Orbs -->
+          <circle cx="25" cy="39" r="7" fill="url(#orbGlow)"/>
+          <circle cx="78" cy="24" r="8" fill="url(#orbGlow)"/>
+          <circle cx="130" cy="12" r="10" fill="url(#orbGlow)"/>
+          <circle cx="182" cy="24" r="8" fill="url(#orbGlow)"/>
+          <circle cx="235" cy="39" r="7" fill="url(#orbGlow)"/>
+
+          <!-- Crown Base Rim & Band -->
+          <path d="M48 112 C95 104, 165 104, 212 112 L206 134 C162 126, 98 126, 54 134 Z" fill="url(#crownBandGrad)" stroke="#FEF9C3" stroke-width="1.8"/>
+          <path d="M52 132 C98 125, 162 125, 208 132 L205 140 C162 133, 98 133, 55 140 Z" fill="#78350F"/>
+
+          <!-- Diamond Jewels set in Crown Band -->
+          <polygon points="130,111 138,121 130,131 122,121" fill="url(#gemSapphire)" stroke="#FEF08A" stroke-width="1.5"/>
+          <polygon points="86,113 92,121 86,129 80,121" fill="url(#gemSapphire)" stroke="#FEF08A" stroke-width="1.2"/>
+          <polygon points="174,113 180,121 174,129 168,121" fill="url(#gemSapphire)" stroke="#FEF08A" stroke-width="1.2"/>
+        </svg>

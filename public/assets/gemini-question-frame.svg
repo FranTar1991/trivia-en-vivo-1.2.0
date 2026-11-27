@@ -1,0 +1,20 @@
+<svg class="question-frame-svg" viewBox="0 0 568 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="qFrameGold" x1="0" y1="0" x2="568" y2="380" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFF5B8"/>
+                  <stop offset="22%" stop-color="#F59E0B"/>
+                  <stop offset="50%" stop-color="#FDE047"/>
+                  <stop offset="78%" stop-color="#B45309"/>
+                  <stop offset="100%" stop-color="#FEF08A"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer Tech Notched Border -->
+              <path d="M42 12 H160 L176 4 H392 L408 12 H526 C546 12 560 26 560 46 V324 C560 344 546 358 526 358 H406 L390 368 H178 L162 358 H42 C22 358 8 344 8 324 V46 C8 26 22 12 42 12 Z"
+                    stroke="url(#qFrameGold)" stroke-width="3.5" fill="none"/>
+              <!-- Inner Bevel Border -->
+              <path d="M46 20 H522 C538 20 550 32 550 48 V322 C550 338 538 350 522 350 H46 C30 350 18 338 18 322 V48 C18 32 30 20 46 20 Z"
+                    stroke="rgba(253, 224, 71, 0.55)" stroke-width="2" fill="none"/>
+              <!-- Top Corner Tech Accents -->
+              <path d="M12 72 V46 C12 28 24 16 42 16 H72" stroke="#FFFBEB" stroke-width="3" stroke-linecap="round"/>
+              <path d="M556 72 V46 C556 28 544 16 526 16 H496" stroke="#FFFBEB" stroke-width="3" stroke-linecap="round"/>
+            </svg>

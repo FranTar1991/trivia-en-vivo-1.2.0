@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 100" fill="none">
+  <defs><linearGradient id="laurelLeafGold" x1="0" y1="0" x2="150" y2="180" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFF9C4"/><stop offset="40%" stop-color="#FACC15"/><stop offset="85%" stop-color="#B45309"/><stop offset="100%" stop-color="#78350F"/></linearGradient></defs>
+              <path d="M52 92 C26 84, 14 58, 16 12" stroke="url(#laurelLeafGold)" stroke-width="3" stroke-linecap="round"/>
+              <g fill="url(#laurelLeafGold)">
+                <path d="M16 14 C10 6, 12 0, 18 0 C22 6, 20 12, 16 14 Z"/>
+                <path d="M16 28 C6 22, 4 12, 10 8 C16 14, 18 22, 16 28 Z"/>
+                <path d="M17 26 C24 18, 30 16, 32 22 C28 28, 22 28, 17 26 Z"/>
+                <path d="M18 46 C6 40, 2 28, 10 22 C18 28, 20 38, 18 46 Z"/>
+                <path d="M20 44 C28 36, 34 34, 36 40 C32 46, 24 46, 20 44 Z"/>
+                <path d="M24 64 C10 60, 6 48, 14 42 C22 46, 26 56, 24 64 Z"/>
+                <path d="M26 62 C34 54, 42 52, 44 58 C38 64, 30 64, 26 62 Z"/>
+                <path d="M34 80 C18 80, 12 70, 18 62 C28 64, 34 72, 34 80 Z"/>
+                <path d="M36 78 C44 70, 50 68, 52 74 C46 80, 40 80, 36 78 Z"/>
+              </g>
+            </svg>

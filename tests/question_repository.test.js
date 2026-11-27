@@ -15,9 +15,12 @@ function repositoryFor(t, content) {
 }
 
 function previousParser(content) {
+  const themeMatch = content.match(/^\s*tema\s*:\s*(.+?)\s*$/im);
+  const tema = themeMatch?.[1].trim() || 'General';
+  content = content.replace(/^\s*tema\s*:\s*.+?\s*$/im, '');
   const grupos = new Map();
   for (const bloque of content.replace(/\r/g, '').split(/\n\s*\n/)) {
-    const q = { ronda: '1', opciones: {} };
+    const q = { ronda: '1', opciones: {}, tema };
     for (const l of bloque.split('\n')) {
       const t = l.trim();
       let m;
@@ -53,10 +56,32 @@ test('loads a valid numeric-format question with all fields', t => {
   assert.deepEqual(repository.load(), [[{
     ronda: '3',
     opciones: { 1: 'Primera', 2: 'Segunda', 3: 'Tercera', 4: 'Cuarta' },
+    tema: 'General',
     texto: '¿Cuál opción es correcta?',
     correcta: '2',
     dato: 'Una explicación.'
   }]]);
+});
+
+test('reads a bank theme and applies it to every question', t => {
+  const repository = repositoryFor(t, [
+    'tema: Geography',
+    '',
+    'ronda: 1\npregunta: Pregunta uno\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1',
+    'ronda: 1\npregunta: Pregunta dos\n1: A\n2: B\n3: C\n4: D\ncorrecta: 2'
+  ].join('\n\n'));
+
+  assert.deepEqual(repository.load()[0].map(question => question.tema), ['Geography', 'Geography']);
+});
+
+test('supports all configured theme labels and falls back to General when omitted', t => {
+  const themes = ['General', 'History', 'Geography', 'Science and technology', 'World records', 'Famous people', 'Countries and capitals', 'Weird facts', 'Mathematics'];
+  for (const theme of themes) {
+    const repository = repositoryFor(t, `tema: ${theme}\n\nronda: 1\npregunta: ${theme}\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1`);
+    assert.equal(repository.load()[0][0].tema, theme);
+  }
+  const legacy = repositoryFor(t, 'ronda: 1\npregunta: Sin tema\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1');
+  assert.equal(legacy.load()[0][0].tema, 'General');
 });
 
 test('groups multiple rounds in first-seen order and preserves question order within each round', t => {
@@ -160,16 +185,17 @@ test('matches the previous parser output for the complete current question bank'
 
   assert.deepEqual(rounds, previousParser(content));
   assert.deepEqual(warnings, []);
-  assert.equal(rounds.flat().length, 2);
+  assert.equal(rounds.flat().length, 1);
+  assert.equal(rounds.flat()[0].tema, 'General');
 });
 
-test('loads three test sets with one question in each of two rounds', () => {
+test('loads the current root and third test banks with their current round counts', () => {
   const repository = new QuestionRepository();
-  for (const setNumber of [1, 2, 3]) {
-    const rounds = repository.load(setNumber);
-    assert.deepEqual(rounds.map(round => round.length), [1, 1], `set ${setNumber}`);
-    assert.equal(rounds.flat().length, 2);
-  }
+  assert.deepEqual(repository.load(1).map(round => round.length), [1]);
+  assert.deepEqual(repository.load(3).map(round => round.length), [1, 1]);
+  assert.equal(repository.load(1)[0][0].tema, 'General');
+  assert.equal(repository.load(3)[0][0].tema, 'General');
+  assert.equal(repository.hasSet(2), false);
   assert.equal(repository.hasSet(3), true);
   assert.equal(repository.hasSet(4), false);
 });

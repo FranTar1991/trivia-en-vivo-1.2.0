@@ -2,6 +2,22 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { ARCHIVO } = require('../config');
 
+const TEMAS = new Map([
+  ['general', 'General'],
+  ['history', 'History'],
+  ['geography', 'Geography'],
+  ['science and technology', 'Science and technology'],
+  ['world records', 'World records'],
+  ['famous people', 'Famous people'],
+  ['countries and capitals', 'Countries and capitals'],
+  ['weird facts', 'Weird facts'],
+  ['mathematics', 'Mathematics']
+]);
+
+function normalizarTema(valor) {
+  return TEMAS.get(String(valor || '').trim().toLocaleLowerCase()) || 'General';
+}
+
 class QuestionRepository {
   constructor(filePath = ARCHIVO) {
     this.filePath = filePath;
@@ -10,8 +26,12 @@ class QuestionRepository {
   load(setNumber = 1) {
     const filePath = this.getSetPath(setNumber);
     const grupos = new Map();
-    for (const bloque of fs.readFileSync(filePath, 'utf8').replace(/\r/g, '').split(/\n\s*\n/)) {
-      const q = { ronda: '1', opciones: {} };
+    const contenido = fs.readFileSync(filePath, 'utf8').replace(/\r/g, '');
+    const temaMatch = contenido.match(/^\s*tema\s*:\s*(.+?)\s*$/im);
+    const tema = normalizarTema(temaMatch?.[1]);
+    const contenidoPreguntas = contenido.replace(/^\s*tema\s*:\s*.+?\s*$/im, '');
+    for (const bloque of contenidoPreguntas.split(/\n\s*\n/)) {
+      const q = { ronda: '1', opciones: {}, tema };
       for (const l of bloque.split('\n')) {
         const t = l.trim();
         let m;

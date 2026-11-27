@@ -1,3 +1,5 @@
+tema: General
+
 ronda: 1
 pregunta: ¿Qué color se obtiene al mezclar azul y amarillo?
 1: Verde

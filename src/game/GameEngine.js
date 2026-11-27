@@ -104,6 +104,7 @@ class GameEngine {
       n: this.idx + 1,
       total: lista.length,
       texto: this.actual.texto,
+      tema: this.actual.tema || 'General',
       opciones: this.actual.opciones,
       segundos: this.SEGUNDOS,
       endsAt: this.endsAt,

@@ -124,6 +124,21 @@ changes.
         bronze player avatars, and the Spanish set champion celebration
         with portrait fallback and co-champions displayed side by side.
         Long podium and champion names are truncated with an ellipsis.
+    -   The overlay uses local SVG artwork extracted from the supplied
+        Gemini broadcast reference for the trophy pedestal, laurel
+        branches, crown, question frame, and ranking ornaments, plus CSS
+        treatments based on that reference for the stage and panels.
+        Keep decorative art text-free, retain the continuously rising
+        gold particles behind the interface, and preserve the independent
+        configurable game title and 9:16 layout.
+    -   Follow the supplied Gemini broadcast reference: live/counter
+        pills, crown-topped metallic title, magenta instruction strip,
+        question and answer column with a trophy pedestal, and a separate
+        live ranking panel. Keep the title as plain configurable text.
+    -   The countdown circle overlaps the question panel slightly; keep
+        its existing elapsed-time ring behavior. Answer cards use layered
+        shading, panel corners stay rounded, and a small trophy extends
+        above the live-ranking frame.
     -   Receives game state/events from the server through Socket.IO.
 -   `public/control.html`
     -   Operator panel for simulator/game controls and TikTok connection.
@@ -136,6 +151,10 @@ changes.
     -   Local sample portrait used by test player 1 in the simulator.
         Test player 2 intentionally has no avatar and a long name for
         fallback and layout checks.
+-   `public/assets/`
+    -   Locally stored SVG artwork from the supplied Gemini reference is
+        used by the overlay. Keep decorative art text-free and do not
+        reintroduce generated substitute PNG artwork for these elements.
 -   Other project files
     -   Inspect `package.json`, startup scripts, CSS/assets, and any
         control/simulator HTML before making assumptions about
@@ -143,10 +162,24 @@ changes.
 
 ## Question-bank format
 
-The established format is plain text, with blank lines separating
-question blocks. A typical block is:
+Question banks are plain text. Each file begins with one bank-level
+`tema:` field, followed by a blank line and question blocks separated by
+blank lines. Allowed theme values are `General`, `History`, `Geography`,
+`Science and technology`, `World records`, `Famous people`,
+`Countries and capitals`, `Weird facts`, and `Mathematics`. If `tema:` is omitted or
+unrecognized, the parser uses `General`; arbitrary theme names are not
+automatically accepted. To add a theme, add its canonical value to the
+`TEMAS` map in `src/questions/QuestionRepository.js`, then add its
+localized badge label and question-panel tint in `public/index.html`'s
+`pintar()` theme mapping and `#qbox[data-tema]` styles. Add parser coverage
+for each new supported value. The theme is sent with each question and
+affects only the question panel/category badge on the main game screen;
+podium, pause, and champion screens stay unchanged. A file using the
+default theme begins like this:
 
 ``` text
+tema: General
+
 ronda: 1
 pregunta: ¿Cuál es la pregunta?
 1: Primera respuesta
@@ -159,7 +192,7 @@ dato: Explicación breve que se muestra después de revelar la respuesta.
 
 Important details: - `ronda` groups questions into rounds. - `pregunta`
 is the question text. - Options are keyed as `1`, `2`, `3`, and `4`.
-- `correcta` stores the correct option number. - `dato` is
+- `tema` applies to every question in its file. - `correcta` stores the correct option number. - `dato` is
 the explanatory fact shown after the answer is revealed. - Each question
 must have all four options and a valid correct answer. - Preserve
 Spanish wording and accents where present. - Do not add new fields such
@@ -367,3 +400,44 @@ in this file.
   Arrows remain keyed to stable player IDs; existing rows are reused when
   rankings update so unchanged positions do not reset their indicator or
   reload the same avatar.
+- 2026-11-27: Replaced previously generated decorative PNGs with artwork
+  taken from the supplied Gemini HTML reference. Local SVGs provide the
+  crown, laurels, trophy pedestal, and question/ranking ornaments; stage
+  and rounded metallic panel treatments use reference-derived CSS. The
+  gold particle canvas, dynamic title/data, and portrait-first layout
+  remain. The timer ring's visual circumference matches its new SVG;
+  countdown timing is unchanged.
+- 2026-11-27: Enlarged the countdown display and moved it partly over the
+  question frame without changing timer logic. Added dimensional shading
+  to answer cards, rounded the question/ranking panel edges, and placed a
+  small trophy above the live-ranking heading. Simulator regression passed.
+- 2026-11-27: Refined the live overlay to follow the supplied Gemini
+  broadcast reference while keeping current Socket.IO state/rendering.
+  The title banner now displays arbitrary configured title text without
+  adding question punctuation; the trophy sits below the left-column
+  answers, and the question card, enlarged timer, answer bars, cosmic
+  background, and ranking column follow the reference composition. The
+  existing 20-second default/configurable duration, live avatars, and gold
+  rising-particle animation remain in use.
+- 2026-11-27: Fixed the copied ranking SVG ornaments so each file is
+  standalone and has valid XML plus its own metallic gradient definitions.
+  Repositioned the title laurels toward the banner edges and reduced the
+  ranking laurels to fit beside the heading; raised the ranking trophy
+  above the frame. No game logic changed.
+- 2026-11-27: Added bank-level `tema:` metadata for the eight supported
+  trivia categories. `QuestionRepository` attaches the canonical theme
+  to each parsed question; GameEngine includes it in the existing
+  question payload. The main question panel shows a Spanish theme badge
+  and category-specific tint while other screens and game rules remain
+  unchanged. Current available banks are marked `General`. All 11
+  question repository tests and the simulator regression passed; syntax
+  checks for both changed server modules passed.
+- 2026-11-27: Documented how to add future question themes: extend the
+  repository's canonical theme map, the overlay badge/palette mapping, and
+  focused parser coverage. Unknown values continue to fall back to
+  `General` until explicitly supported.
+- 2026-11-27: Added `Mathematics` as a supported question-bank theme, with
+  its Spanish `MATEMÁTICAS` badge and a distinct question-panel tint.
+  Added it to the parser theme coverage and this supported-theme list.
+  All 11 question repository tests, syntax checks, and `git diff --check`
+  passed.

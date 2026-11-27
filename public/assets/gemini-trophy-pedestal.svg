@@ -1,0 +1,144 @@
+<svg class="trophy-artwork-svg" viewBox="0 0 640 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Rich 3D Metallic Gold Gradients for Championship Cup -->
+                <linearGradient id="cupBodyGold" x1="220" y1="40" x2="420" y2="230" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#92400E"/>
+                  <stop offset="18%" stop-color="#F59E0B"/>
+                  <stop offset="36%" stop-color="#FFFBEB"/>
+                  <stop offset="52%" stop-color="#FACC15"/>
+                  <stop offset="76%" stop-color="#B45309"/>
+                  <stop offset="92%" stop-color="#FDE047"/>
+                  <stop offset="100%" stop-color="#78350F"/>
+                </linearGradient>
+                <linearGradient id="cupRimGold" x1="220" y1="35" x2="420" y2="35" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#B45309"/>
+                  <stop offset="30%" stop-color="#FFFBEB"/>
+                  <stop offset="65%" stop-color="#F59E0B"/>
+                  <stop offset="100%" stop-color="#78350F"/>
+                </linearGradient>
+                <linearGradient id="cupInnerDark" x1="320" y1="28" x2="320" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#451A03"/>
+                  <stop offset="100%" stop-color="#B45309"/>
+                </linearGradient>
+                <linearGradient id="pedestalDark" x1="320" y1="270" x2="320" y2="375" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#27174A"/>
+                  <stop offset="50%" stop-color="#120926"/>
+                  <stop offset="100%" stop-color="#070312"/>
+                </linearGradient>
+                <linearGradient id="pedestalGoldRing" x1="80" y1="320" x2="560" y2="320" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#B45309"/>
+                  <stop offset="25%" stop-color="#FDE047"/>
+                  <stop offset="50%" stop-color="#FFFFFF"/>
+                  <stop offset="75%" stop-color="#F59E0B"/>
+                  <stop offset="100%" stop-color="#92400E"/>
+                </linearGradient>
+                <radialGradient id="pedestalAura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FDE047" stop-opacity="0.7"/>
+                  <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Warm Golden Halo Behind Trophy -->
+              <ellipse cx="320" cy="175" rx="220" ry="135" fill="url(#pedestalAura)"/>
+
+              <!-- ========== TIERED ILLUMINATED PEDESTAL ========== -->
+              <!-- Bottom Floor Glow -->
+              <ellipse cx="320" cy="364" rx="295" ry="22" fill="rgba(255, 195, 30, 0.35)"/>
+
+              <!-- Tier 3 (Widest Base) -->
+              <path d="M62 342 C62 326, 578 326, 578 342 L578 358 C578 376, 62 376, 62 358 Z" fill="url(#pedestalDark)"/>
+              <ellipse cx="320" cy="342" rx="258" ry="18" fill="#1C1038" stroke="url(#pedestalGoldRing)" stroke-width="4.5"/>
+              <path d="M62 356 C62 374, 578 374, 578 356" stroke="url(#pedestalGoldRing)" stroke-width="5" fill="none"/>
+
+              <!-- Tier 2 (Middle Step) -->
+              <path d="M114 316 C114 302, 526 302, 526 316 L526 334 C526 350, 114 350, 114 334 Z" fill="url(#pedestalDark)"/>
+              <ellipse cx="320" cy="316" rx="206" ry="15" fill="#231445" stroke="url(#pedestalGoldRing)" stroke-width="4"/>
+              <path d="M114 332 C114 348, 526 348, 526 332" stroke="url(#pedestalGoldRing)" stroke-width="3.5" fill="none"/>
+
+              <!-- Tier 1 (Top Step) -->
+              <path d="M168 292 C168 280, 472 280, 472 292 L472 308 C472 322, 168 322, 168 308 Z" fill="url(#pedestalDark)"/>
+              <ellipse cx="320" cy="292" rx="152" ry="12" fill="#2B1954" stroke="url(#pedestalGoldRing)" stroke-width="4"/>
+
+              <!-- ========== LEFT & RIGHT GOLDEN LAUREL WREATHS ========== -->
+              <!-- Left Wreath -->
+              <g>
+                <path d="M266 286 C192 276, 132 216, 134 86" stroke="url(#laurelLeafGold)" stroke-width="6" stroke-linecap="round"/>
+                <g fill="url(#laurelLeafGold)" stroke="#78350F" stroke-width="1.2">
+                  <path d="M134 88 C122 72, 126 56, 138 52 C148 66, 144 80, 134 88 Z"/>
+                  <path d="M134 114 C112 102, 108 82, 120 74 C134 84, 138 100, 134 114 Z"/>
+                  <path d="M136 112 C150 96, 164 90, 168 100 C160 114, 146 116, 136 112 Z"/>
+                  <path d="M138 144 C112 134, 104 112, 118 102 C134 112, 140 128, 138 144 Z"/>
+                  <path d="M140 142 C156 126, 172 120, 178 130 C168 144, 152 146, 140 142 Z"/>
+                  <path d="M148 176 C120 168, 108 146, 122 134 C140 142, 148 160, 148 176 Z"/>
+                  <path d="M150 174 C166 158, 184 152, 190 162 C180 176, 162 178, 150 174 Z"/>
+                  <path d="M166 208 C134 204, 120 182, 134 168 C154 174, 164 192, 166 208 Z"/>
+                  <path d="M168 206 C184 190, 202 184, 210 194 C198 208, 180 210, 168 206 Z"/>
+                  <path d="M192 238 C158 238, 140 218, 154 202 C176 206, 188 222, 192 238 Z"/>
+                  <path d="M194 236 C210 220, 228 214, 236 224 C224 238, 206 240, 194 236 Z"/>
+                  <path d="M226 264 C190 270, 170 254, 180 236 C204 236, 220 250, 226 264 Z"/>
+                  <path d="M228 262 C244 248, 260 244, 268 254 C256 266, 240 266, 228 262 Z"/>
+                </g>
+              </g>
+
+              <!-- Right Wreath (Mirrored) -->
+              <g transform="translate(640, 0) scale(-1, 1)">
+                <path d="M266 286 C192 276, 132 216, 134 86" stroke="url(#laurelLeafGold)" stroke-width="6" stroke-linecap="round"/>
+                <g fill="url(#laurelLeafGold)" stroke="#78350F" stroke-width="1.2">
+                  <path d="M134 88 C122 72, 126 56, 138 52 C148 66, 144 80, 134 88 Z"/>
+                  <path d="M134 114 C112 102, 108 82, 120 74 C134 84, 138 100, 134 114 Z"/>
+                  <path d="M136 112 C150 96, 164 90, 168 100 C160 114, 146 116, 136 112 Z"/>
+                  <path d="M138 144 C112 134, 104 112, 118 102 C134 112, 140 128, 138 144 Z"/>
+                  <path d="M140 142 C156 126, 172 120, 178 130 C168 144, 152 146, 140 142 Z"/>
+                  <path d="M148 176 C120 168, 108 146, 122 134 C140 142, 148 160, 148 176 Z"/>
+                  <path d="M150 174 C166 158, 184 152, 190 162 C180 176, 162 178, 150 174 Z"/>
+                  <path d="M166 208 C134 204, 120 182, 134 168 C154 174, 164 192, 166 208 Z"/>
+                  <path d="M168 206 C184 190, 202 184, 210 194 C198 208, 180 210, 168 206 Z"/>
+                  <path d="M192 238 C158 238, 140 218, 154 202 C176 206, 188 222, 192 238 Z"/>
+                  <path d="M194 236 C210 220, 228 214, 236 224 C224 238, 206 240, 194 236 Z"/>
+                  <path d="M226 264 C190 270, 170 254, 180 236 C204 236, 220 250, 226 264 Z"/>
+                  <path d="M228 262 C244 248, 260 244, 268 254 C256 266, 240 266, 228 262 Z"/>
+                </g>
+              </g>
+
+              <!-- ========== GOLDEN CHAMPIONSHIP TROPHY CUP ========== -->
+              <!-- Left Ornate Scroll Handle -->
+              <path d="M236 62 C174 54, 164 138, 248 158 L252 144 C186 128, 192 70, 238 76 Z"
+                    fill="url(#cupBodyGold)" stroke="#78350F" stroke-width="2"/>
+              <path d="M234 66 C182 60, 174 132, 248 150" stroke="#FFFBEB" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+              <!-- Right Ornate Scroll Handle -->
+              <path d="M404 62 C466 54, 476 138, 392 158 L388 144 C454 128, 448 70, 402 76 Z"
+                    fill="url(#cupBodyGold)" stroke="#78350F" stroke-width="2"/>
+              <path d="M406 66 C458 60, 466 132, 392 150" stroke="#FFFBEB" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+              <!-- Trophy Pedestal Base & Plinth -->
+              <path d="M254 274 H386 L396 290 H244 Z" fill="url(#cupBodyGold)" stroke="#78350F" stroke-width="2"/>
+              <rect x="262" y="256" width="116" height="18" rx="4" fill="url(#cupBodyGold)" stroke="#78350F" stroke-width="2"/>
+              <!-- Nameplate Plaque on Trophy Base -->
+              <rect x="282" y="261" width="76" height="9" rx="2" fill="#FFFBEB" opacity="0.75"/>
+
+              <!-- Fluted Stem & Knop -->
+              <path d="M276 256 C284 240, 304 232, 306 204 H334 C336 232, 356 240, 364 256 Z"
+                    fill="url(#cupBodyGold)" stroke="#78350F" stroke-width="2"/>
+              <ellipse cx="320" cy="204" rx="28" ry="9" fill="url(#cupRimGold)" stroke="#78350F" stroke-width="1.8"/>
+              <path d="M304 196 L308 176 H332 L336 196 Z" fill="url(#cupBodyGold)"/>
+
+              <!-- Main Chalice Bowl -->
+              <path d="M226 42 H414 C414 126, 378 176, 320 182 C262 176, 226 126, 226 42 Z"
+                    fill="url(#cupBodyGold)" stroke="#78350F" stroke-width="2.5"/>
+
+              <!-- Specular Vertical Highlight Reflection on Bowl -->
+              <path d="M268 48 H292 C292 118, 302 162, 314 176 C286 168, 268 122, 268 48 Z"
+                    fill="rgba(255, 255, 255, 0.45)"/>
+
+              <!-- Top Cup Lip / Rim -->
+              <ellipse cx="320" cy="42" rx="96" ry="12" fill="url(#cupRimGold)" stroke="#FFFBEB" stroke-width="2"/>
+              <ellipse cx="320" cy="42" rx="84" ry="7" fill="url(#cupInnerDark)"/>
+
+              <!-- Star Sparkle Glint on Trophy Rim -->
+              <g transform="translate(274, 42)">
+                <path d="M0 -18 L4 -4 L18 0 L4 4 L0 18 L-4 4 L-18 0 L-4 -4 Z" fill="#FFFFFF"/>
+                <circle cx="0" cy="0" r="6" fill="#FFFBEB"/>
+              </g>
+            </svg>

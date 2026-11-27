@@ -1,0 +1,28 @@
+<svg class="hero-laurel left" viewBox="0 0 150 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="laurelLeafGold" x1="0" y1="0" x2="150" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF9C4"/>
+              <stop offset="40%" stop-color="#FACC15"/>
+              <stop offset="85%" stop-color="#B45309"/>
+              <stop offset="100%" stop-color="#78350F"/>
+            </linearGradient>
+          </defs>
+          <!-- Curved Stem -->
+          <path d="M136 168 C78 158, 36 112, 34 22" stroke="url(#laurelLeafGold)" stroke-width="5" stroke-linecap="round"/>
+          <!-- Outer & Inner Leaves -->
+          <g fill="url(#laurelLeafGold)" stroke="#78350F" stroke-width="1">
+            <path d="M34 24 C24 12, 26 2, 36 0 C44 10, 42 20, 34 24 Z"/>
+            <path d="M34 44 C16 34, 12 20, 22 14 C32 22, 36 34, 34 44 Z"/>
+            <path d="M36 42 C46 30, 56 26, 58 34 C52 44, 42 46, 36 42 Z"/>
+            <path d="M37 68 C16 60, 8 44, 18 36 C30 44, 36 56, 37 68 Z"/>
+            <path d="M38 66 C50 52, 62 48, 66 56 C58 68, 46 70, 38 66 Z"/>
+            <path d="M44 94 C20 88, 10 72, 20 62 C34 68, 42 82, 44 94 Z"/>
+            <path d="M46 92 C58 78, 72 74, 76 82 C68 94, 54 96, 46 92 Z"/>
+            <path d="M58 118 C32 116, 18 100, 28 88 C44 92, 54 106, 58 118 Z"/>
+            <path d="M60 116 C72 102, 86 98, 92 106 C82 118, 68 120, 60 116 Z"/>
+            <path d="M78 140 C50 142, 34 128, 42 114 C60 116, 72 128, 78 140 Z"/>
+            <path d="M80 138 C92 124, 106 120, 112 128 C102 140, 88 142, 80 138 Z"/>
+            <path d="M104 156 C76 162, 58 152, 64 136 C82 136, 96 146, 104 156 Z"/>
+            <path d="M106 154 C118 142, 130 140, 136 148 C126 158, 114 158, 106 154 Z"/>
+          </g>
+        </svg>
