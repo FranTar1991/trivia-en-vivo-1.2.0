@@ -135,12 +135,13 @@ changes.
         pills, crown-topped metallic title, magenta instruction strip,
         question and answer column with a trophy pedestal, and a separate
         live ranking panel. Keep the title as plain configurable text.
-    -   The overlay currently applies the category badge and existing
-        category tint while keeping game content dynamic. Future visual
-        themes should use separate HTML templates based on user-supplied
-        designs. `historia.html` is the History reference; keep its
+    -   The active overlay currently uses only the General presentation,
+        regardless of the question bank's canonical category. Keep
+        category metadata in the question data; do not add category-specific
+        presentation until its separate HTML template is supplied and
+        reviewed. `historia.html` is a History design reference; keep its
         presentation separate from question text and do not copy sample
-        data. Use the existing overlay as the General fallback.
+        data.
     -   The countdown circle overlaps the question panel slightly; keep
         its existing elapsed-time ring behavior. Answer cards use layered
         shading, panel corners stay rounded, and a small trophy extends
@@ -183,15 +184,13 @@ accepting both English and Spanish variations for every theme; if `tema:`
 is omitted or unrecognized, the parser falls back to `General` (arbitrary
 theme names are not automatically accepted). To add any future theme, add
 its normalized English and Spanish keys mapped to its canonical value in
-`TEMAS` in `src/questions/QuestionRepository.js`, add its localized badge
-label, question-panel tint, and any `body[data-tema]` stage/artwork assets
-in `public/index.html`'s `pintar()` theme mapping and styles, and add
-parser coverage in `tests/question_repository.test.js`. The canonical
-theme is sent with each question and affects only the main game display
-(question panel/badge and any theme-specific stage backdrop, question-card
-art, and pedestal monument, such as `Geography`'s brown mountain theme);
-podium, pause, and champion screens stay unchanged. A file using the
-default theme begins like this:
+`TEMAS` in `src/questions/QuestionRepository.js` and add parser coverage
+in `tests/question_repository.test.js`. The canonical theme is sent with
+each question, but the active player overlay currently always displays the
+General presentation and ignores category metadata. Add category visuals
+only as a separate template based on a supplied and reviewed design; do not
+add them to `public/index.html`. A file using the default theme begins like
+this:
 
 ``` text
 tema: General
@@ -531,6 +530,11 @@ in this file.
   revert for other themes), and updated `QuestionRepository.js` so
   `tema:` also works inside individual question blocks to override the
   bank-level theme per question.
+- 2026-11-27: Removed Geography, History, Football, and other category
+  presentation styling from `public/index.html`. The active player overlay
+  now always shows the General design and badge, while category metadata and
+  all SVG assets remain available for future separate overlays. No game
+  behavior or question parsing changed. `git diff --check` passed.
 - 2026-11-27: Updated `QuestionRepository.js` (`normalizarTema` and
   `TEMAS`) and `AGENTS.md` so all themes—current and future—support
   case-insensitive, accent-insensitive, whitespace-normalized matching for

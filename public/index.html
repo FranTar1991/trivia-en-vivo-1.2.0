@@ -5,29 +5,12 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#03010a;font-family:'Inter','Poppins',Arial,sans-serif;color:#fff}
 #bg{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 15%,#230c5c 0%,#100530 45%,#050212 100%)}
-.bg-theme-backdrop{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;z-index:0}
 .bg-layer{position:absolute;inset:0;pointer-events:none;z-index:1}
 .volumetric-rays{background:conic-gradient(from 135deg at 12% 8%,transparent 0deg,rgba(168,85,247,.22) 18deg,rgba(236,72,153,.14) 28deg,transparent 48deg),conic-gradient(from 205deg at 88% 8%,transparent 0deg,rgba(168,85,247,.24) 16deg,rgba(99,102,241,.16) 30deg,transparent 48deg),radial-gradient(ellipse 75% 28% at 50% 11%,rgba(255,190,40,.25) 0%,rgba(168,85,247,.18) 45%,transparent 75%),radial-gradient(ellipse 65% 35% at 28% 48%,rgba(124,58,237,.24) 0%,transparent 70%),radial-gradient(ellipse 55% 45% at 75% 55%,rgba(88,28,135,.22) 0%,transparent 72%);mix-blend-mode:screen}
 .edge-flares::before,.edge-flares::after{content:"";position:absolute;top:calc(var(--u)*16.7);width:calc(var(--u)*22.2);height:calc(var(--u)*25.9);border-radius:50%;background:radial-gradient(circle,rgba(217,70,239,.55) 0%,rgba(126,34,206,.18) 45%,transparent 72%);filter:blur(calc(var(--u)*1.7))}
 .edge-flares::before{left:calc(var(--u)*-8.3)}.edge-flares::after{right:calc(var(--u)*-8.3)}
 .floor-reflection{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*26.8);z-index:2;background:radial-gradient(ellipse 46% 36% at 30% 62%,rgba(255,196,30,.48) 0%,rgba(255,140,0,.18) 42%,transparent 75%),radial-gradient(ellipse 85% 55% at 65% 75%,rgba(192,38,211,.36) 0%,rgba(79,70,229,.22) 48%,transparent 80%),linear-gradient(180deg,rgba(8,3,24,0) 0%,rgba(18,6,48,.85) 38%,rgba(12,4,34,.98) 100%);pointer-events:none}
 .floor-streaks{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*19.4);z-index:1;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--u)*4.45),rgba(232,121,249,.08) calc(var(--u)*5.2),transparent calc(var(--u)*6.1));transform:perspective(calc(var(--u)*38.9)) rotateX(62deg);transform-origin:bottom center;opacity:.75;pointer-events:none}
-body[data-tema="geography"] #bg{background:#162447}
-body[data-tema="geography"] .bg-theme-backdrop{display:block}
-body[data-tema="geography"] .edge-flares{display:none}
-body[data-tema="geography"] .volumetric-rays{background:conic-gradient(from 128deg at 6% 4%,transparent 0deg,rgba(255,224,150,.18) 12deg,rgba(245,158,11,.08) 26deg,transparent 46deg),conic-gradient(from 212deg at 94% 4%,transparent 0deg,rgba(255,224,150,.18) 12deg,rgba(245,158,11,.08) 26deg,transparent 46deg),radial-gradient(circle at 6% 4%,rgba(255,255,245,.32) 0%,rgba(251,191,36,.10) 18%,transparent 38%),radial-gradient(circle at 94% 4%,rgba(255,255,245,.32) 0%,rgba(251,191,36,.10) 18%,transparent 38%),radial-gradient(ellipse 76% 28% at 50% 11%,rgba(255,198,42,.16) 0%,rgba(180,83,9,.08) 48%,transparent 76%)}
-body[data-tema="geography"] .floor-streaks{background:repeating-linear-gradient(90deg,rgba(255,208,70,.07) 0,rgba(255,208,70,.07) calc(var(--u)*6.3),transparent calc(var(--u)*6.3),transparent calc(var(--u)*12.6));opacity:.55}
-body[data-tema="geography"] .floor-reflection{background:radial-gradient(ellipse 48% 38% at 30% 62%,rgba(255,198,45,.34) 0%,rgba(255,145,0,.10) 42%,transparent 75%),linear-gradient(180deg,rgba(7,11,20,0) 0%,rgba(7,11,20,.65) 48%,rgba(4,7,14,.90) 100%)}
-body[data-tema="football"] #bg{background:#021208}
-body[data-tema="football"] .bg-theme-backdrop{display:block}
-body[data-tema="football"] .edge-flares,body[data-tema="football"] .floor-streaks{display:none}
-body[data-tema="football"] .volumetric-rays{opacity:.35;background:radial-gradient(ellipse 75% 28% at 50% 11%,rgba(255,210,74,.22) 0%,rgba(61,255,122,.10) 45%,transparent 75%)}
-body[data-tema="football"] .floor-reflection{background:radial-gradient(ellipse 46% 36% at 30% 62%,rgba(255,210,74,.42) 0%,rgba(61,255,122,.12) 45%,transparent 75%),linear-gradient(180deg,rgba(2,18,8,0) 0%,rgba(2,18,8,.72) 60%,rgba(1,10,4,.92) 100%)}
-body[data-tema="football"] .hero-banner-box{background:linear-gradient(180deg,#0a2a14,#031208)}
-body[data-tema="football"] #help{background:linear-gradient(90deg,#06361b,#0b5a2b 50%,#06361b);box-shadow:0 0 calc(var(--u)*2.4) rgba(61,255,122,.45),inset 0 0 0 1px rgba(255,255,255,.13)}
-body[data-tema="football"] #help::before{background:linear-gradient(90deg,#3dff7a,#86efac,#22c55e) border-box}
-body[data-tema="football"] #lb{background:linear-gradient(180deg,#08220f,#03100a);box-shadow:0 calc(var(--u)*2.2) calc(var(--u)*5.6) rgba(0,0,0,.82),0 0 calc(var(--u)*3.8) rgba(255,210,74,.25),inset 0 0 calc(var(--u)*3.3) rgba(61,255,122,.14)}
-body[data-tema="football"] .ranking-header-box{background:linear-gradient(180deg,#0e3a1c,#041a0b)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:1}
 
 /* ---- Contenedor principal vertical (9:16) ---- */
@@ -93,20 +76,8 @@ body[data-tema="football"] .ranking-header-box{background:linear-gradient(180deg
  background:radial-gradient(ellipse at 50% 25%,rgba(64,28,138,.65) 0%,rgba(22,10,56,.92) 68%,rgba(14,7,38,.97) 100%);
  box-shadow:0 calc(var(--u)*1.7) calc(var(--u)*3.7) rgba(0,0,0,.8),0 0 calc(var(--u)*3) rgba(255,185,35,.25),inset 0 0 calc(var(--u)*3.7) rgba(109,40,217,.35);
 }
-#qbox[data-tema="history"]{--tema-color:#f2b84b;background:radial-gradient(ellipse at 50% 25%,rgba(113,35,45,.68),rgba(38,10,31,.94) 70%,rgba(16,6,25,.98))}
-#qbox[data-tema="geography"]{--tema-color:#ffd43b;background:radial-gradient(circle at 50% 35%,rgba(120,72,28,.55) 0%,rgba(42,24,14,.82) 56%,rgba(15,10,24,.94) 100%);box-shadow:0 calc(var(--u)*1.7) calc(var(--u)*3.7) rgba(0,0,0,.85),0 0 calc(var(--u)*2.8) rgba(245,175,25,.32),inset 0 0 calc(var(--u)*3) rgba(255,195,55,.16)}
-#qbox[data-tema="science-and-technology"]{--tema-color:#60d7ff;background:radial-gradient(ellipse at 50% 25%,rgba(23,82,151,.68),rgba(13,26,68,.94) 70%,rgba(5,8,31,.98))}
-#qbox[data-tema="world-records"]{--tema-color:#ffca66;background:radial-gradient(ellipse at 50% 25%,rgba(103,43,135,.66),rgba(37,15,75,.94) 70%,rgba(12,6,33,.98))}
-#qbox[data-tema="famous-people"]{--tema-color:#ff83bf;background:radial-gradient(ellipse at 50% 25%,rgba(126,39,101,.66),rgba(51,13,60,.94) 70%,rgba(17,5,29,.98))}
-#qbox[data-tema="countries-and-capitals"]{--tema-color:#68d7ce;background:radial-gradient(ellipse at 50% 25%,rgba(19,100,121,.66),rgba(12,34,72,.94) 70%,rgba(5,12,31,.98))}
-#qbox[data-tema="weird-facts"]{--tema-color:#d7a3ff;background:radial-gradient(ellipse at 50% 25%,rgba(105,35,151,.68),rgba(44,14,80,.94) 70%,rgba(12,5,35,.98))}
-#qbox[data-tema="mathematics"]{--tema-color:#75e8bd;background:radial-gradient(ellipse at 50% 25%,rgba(18,105,92,.66),rgba(14,43,71,.94) 70%,rgba(5,12,31,.98))}
-.question-theme{position:absolute;top:calc(var(--u)*1.8);left:calc(var(--u)*3.1);z-index:5;max-width:calc(100% - var(--u)*6.2);padding:calc(var(--u)*.45) calc(var(--u)*1.3);border:1px solid color-mix(in srgb,var(--tema-color,var(--gold)) 72%,transparent);border-radius:999px;background:rgba(8,5,21,.76);color:var(--tema-color,var(--gold));font-size:calc(var(--u)*2.3);font-weight:900;letter-spacing:.12em;line-height:1.05;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 0 calc(var(--u)*1.2) color-mix(in srgb,var(--tema-color,var(--gold)) 32%,transparent)}
 .question-top-flare{position:absolute;top:0;left:50%;width:55%;height:calc(var(--u)*1.8);transform:translateX(-50%);background:radial-gradient(ellipse at center,#fff5b8 0%,#fbbf24 28%,transparent 75%);filter:blur(calc(var(--u)*.35));pointer-events:none;z-index:2}
 .question-frame-svg{position:absolute;inset:calc(var(--u)*-.55);width:calc(100% + var(--u)*1.1);height:calc(100% + var(--u)*1.1);pointer-events:none;z-index:3;overflow:visible}
-.q-theme-art{display:none;position:absolute;inset:calc(var(--u)*.7);width:calc(100% - var(--u)*1.4);height:calc(100% - var(--u)*1.4);object-fit:cover;border-radius:calc(var(--u)*2.4);pointer-events:none;z-index:1;opacity:.42}
-#qbox[data-tema="geography"] .q-theme-art{display:block}
-#qbox[data-tema="geography"] .q-watermark{color:rgba(255,210,90,.12)}
 .q-watermark.q-wm-1{left:5%;top:15%;font-size:calc(var(--u)*22)}.q-watermark.q-wm-2{right:5%;bottom:8%;font-size:calc(var(--u)*18)}
 .q-watermark{position:absolute;font-family:'Inter',sans-serif;font-weight:900;color:rgba(167,139,250,.09);pointer-events:none;line-height:1}
 .q-wm-1{top:calc(var(--u)*2.2);right:calc(var(--u)*2.4);font-size:calc(var(--u)*12.2);transform:rotate(8deg)}
@@ -398,7 +369,7 @@ body[data-tema="football"] .ranking-header-box{background:linear-gradient(180deg
 @media(max-width:380px){.champion-players.co-champions{gap:6px}.champion-players.co-champions .champion-name{font-size:clamp(.76rem,3.5vw,1rem)}}
 @media(prefers-reduced-motion:reduce){#champion-screen::before,.champion-avatar-wrap,.champion-confetti-piece{animation-duration:30s}#champion-screen.show #champion-stage{animation-duration:.01ms}}
 </style></head><body>
-<div id="bg" aria-hidden="true"><img id="bg-theme-backdrop" class="bg-theme-backdrop" src="/assets/geography-mountains-backdrop.svg" alt=""><div class="bg-layer volumetric-rays"></div><div class="bg-layer edge-flares"></div><div class="floor-streaks"></div><div class="floor-reflection"></div></div><canvas id="fx"></canvas>
+<div id="bg" aria-hidden="true"><div class="bg-layer volumetric-rays"></div><div class="bg-layer edge-flares"></div><div class="floor-streaks"></div><div class="floor-reflection"></div></div><canvas id="fx"></canvas>
 
 <div id="wrap">
  <div id="top"><span id="tag">TRIVIA EN VIVO</span><span id="num"></span></div>
@@ -420,8 +391,6 @@ body[data-tema="football"] .ranking-header-box{background:linear-gradient(180deg
    <div id="qbox">
     <div class="question-top-flare"></div>
     <img class="question-frame-svg" src="/assets/gemini-question-frame.svg" alt="">
-    <img id="q-theme-art" class="q-theme-art" src="/assets/geography-question-art.svg" alt="">
-    <span id="question-theme" class="question-theme">GENERAL</span>
     <span class="q-watermark q-wm-1" aria-hidden="true">?</span><span class="q-watermark q-wm-2" aria-hidden="true">?</span>
     <div id="q">Preparando la trivia…</div>
    </div>
@@ -433,7 +402,7 @@ body[data-tema="football"] .ranking-header-box{background:linear-gradient(180deg
    <div id="ans"></div>
    <div id="cnt"></div>
    <div id="fact"></div>
-   <div class="trophy-pedestal-stage" aria-hidden="true"><img id="bg-trophy" class="trophy-artwork-svg" src="/assets/gemini-trophy-pedestal.svg" alt=""></div>
+   <div class="trophy-pedestal-stage" aria-hidden="true"><img class="trophy-artwork-svg" src="/assets/gemini-trophy-pedestal.svg" alt=""></div>
   </div>
 
   <div id="lb">
@@ -810,24 +779,6 @@ function ranking(r){
 function pintar(p){
  const rTxt=(p.totalRondas&&p.totalRondas>1)?`Ronda ${p.ronda}/${p.totalRondas} · `:'';
  $('num').textContent=`${rTxt}Pregunta ${p.n} de ${p.total}`;
- const temas={
-  General:['general','GENERAL'],History:['history','HISTORIA'],Geography:['geography','GEOGRAFÍA'],
-  'Science and technology':['science-and-technology','CIENCIA Y TECNOLOGÍA'],
-  'World records':['world-records','RÉCORDS MUNDIALES'],'Famous people':['famous-people','PERSONAJES FAMOSOS'],
-  'Countries and capitals':['countries-and-capitals','PAÍSES Y CAPITALES'],'Weird facts':['weird-facts','DATOS CURIOSOS'],
-  Mathematics:['mathematics','MATEMÁTICAS']
- };
- const tema=temas[p.tema]||temas.General;
- document.body.dataset.tema=tema[0];
- $('qbox').dataset.tema=tema[0];$('question-theme').textContent=tema[1];
- const assets={
-  geography:{backdrop:'/assets/geography-mountains-backdrop.svg',question:'/assets/geography-question-art.svg',pedestal:'/assets/geography-trophy-pedestal.svg'}
- };
- const art=assets[tema[0]]||{};
- const source=(id,value)=>{const image=$(id);if(image&&value&&image.getAttribute('src')!==value)image.setAttribute('src',value)};
- source('bg-theme-backdrop',art.backdrop||'/assets/geography-mountains-backdrop.svg');
- source('q-theme-art',art.question||'/assets/geography-question-art.svg');
- source('bg-trophy',art.pedestal||'/assets/gemini-trophy-pedestal.svg');
  const q=$('q');q.textContent=p.texto;
  q.style.fontSize='calc(var(--u)*'+(p.texto.length>110?3.8:p.texto.length>75?4.3:p.texto.length>50?4.7:5.25)+')';
 
