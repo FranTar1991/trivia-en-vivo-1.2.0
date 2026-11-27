@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const path = require('node:path');
 const { ARCHIVO } = require('../config');
 
 class QuestionRepository {
@@ -6,9 +7,10 @@ class QuestionRepository {
     this.filePath = filePath;
   }
 
-  load() {
+  load(setNumber = 1) {
+    const filePath = this.getSetPath(setNumber);
     const grupos = new Map();
-    for (const bloque of fs.readFileSync(this.filePath, 'utf8').replace(/\r/g, '').split(/\n\s*\n/)) {
+    for (const bloque of fs.readFileSync(filePath, 'utf8').replace(/\r/g, '').split(/\n\s*\n/)) {
       const q = { ronda: '1', opciones: {} };
       for (const l of bloque.split('\n')) {
         const t = l.trim();
@@ -28,6 +30,21 @@ class QuestionRepository {
       }
     }
     return [...grupos.values()];
+  }
+
+  getSetPath(setNumber = 1) {
+    if (!Number.isInteger(setNumber) || setNumber < 1) {
+      throw new RangeError('El número del set debe ser un entero positivo.');
+    }
+    const directory = path.dirname(this.filePath);
+    const extension = path.extname(this.filePath);
+    const baseName = path.basename(this.filePath, extension);
+    const suffix = setNumber === 1 ? '' : String(setNumber);
+    return path.join(directory, `${baseName}${suffix}${extension}`);
+  }
+
+  hasSet(setNumber = 1) {
+    return fs.existsSync(this.getSetPath(setNumber));
   }
 }
 

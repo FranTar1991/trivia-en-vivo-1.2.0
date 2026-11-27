@@ -30,7 +30,25 @@ class SocketManager {
     if (command.accion === 'toggle_pausa') this.gameEngine.togglePausa();
     if (command.accion === 'saltar') this.gameEngine.saltar();
     if (command.accion === 'simular') this.simularVotos(command.n);
+    if (command.accion === 'simular_respuesta') this.simularRespuesta(command.jugador, command.respuesta);
+    if (command.accion === 'modo_siguiente_set') this.gameEngine.setModoSiguienteSet(command.modo);
+    if (command.accion === 'iniciar_siguiente_set') this.gameEngine.iniciarSiguienteSetManual();
+    if (command.accion === 'set_celebracion_finalizada') this.gameEngine.finalizarCelebracionSet();
+    if (command.accion === 'reiniciar_juego') this.gameEngine.reiniciarJuego();
     if (command.accion === 'bienvenida') this.simularBienvenida(command.n);
+  }
+
+  simularRespuesta(jugador, respuesta) {
+    const playerNumber = String(jugador);
+    const answerNumber = String(respuesta);
+    if (!['1', '2'].includes(playerNumber) || !['1', '2', '3', '4'].includes(answerNumber)) return;
+
+    const players = {
+      1: { name: 'Jugador de prueba 1', avatar: '/test-avatar.svg' },
+      2: { name: 'Jugador de prueba con un nombre de gran longitud 2', avatar: undefined }
+    };
+    const player = players[playerNumber];
+    this.gameEngine.responder(`test_player_${playerNumber}`, player.name, answerNumber, player.avatar);
   }
 
   simularVotos(n) {

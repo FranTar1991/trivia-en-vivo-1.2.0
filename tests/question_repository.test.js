@@ -132,6 +132,20 @@ test('preserves the filesystem error for a missing question file', t => {
   assert.throws(() => repository.load(), { code: 'ENOENT' });
 });
 
+test('resolves sequential question set names without replacing the first bank', t => {
+  const repository = repositoryFor(t, 'ronda: 1\npregunta: Set uno\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1');
+  const secondPath = repository.getSetPath(2);
+  fs.writeFileSync(secondPath, 'ronda: 1\npregunta: Set dos\n1: A\n2: B\n3: C\n4: D\ncorrecta: 2');
+
+  assert.match(secondPath, /preguntas2\.txt$/);
+  assert.equal(repository.hasSet(1), true);
+  assert.equal(repository.hasSet(2), true);
+  assert.equal(repository.hasSet(3), false);
+  assert.equal(repository.load(1)[0][0].texto, 'Set uno');
+  assert.equal(repository.load(2)[0][0].texto, 'Set dos');
+  assert.throws(() => repository.load(0), RangeError);
+});
+
 test('matches the previous parser output for the complete current question bank', () => {
   const content = fs.readFileSync(ARCHIVO, 'utf8');
   const originalWarn = console.warn;
@@ -146,5 +160,16 @@ test('matches the previous parser output for the complete current question bank'
 
   assert.deepEqual(rounds, previousParser(content));
   assert.deepEqual(warnings, []);
-  assert.equal(rounds.flat().length, 250);
+  assert.equal(rounds.flat().length, 2);
+});
+
+test('loads three test sets with one question in each of two rounds', () => {
+  const repository = new QuestionRepository();
+  for (const setNumber of [1, 2, 3]) {
+    const rounds = repository.load(setNumber);
+    assert.deepEqual(rounds.map(round => round.length), [1, 1], `set ${setNumber}`);
+    assert.equal(rounds.flat().length, 2);
+  }
+  assert.equal(repository.hasSet(3), true);
+  assert.equal(repository.hasSet(4), false);
 });

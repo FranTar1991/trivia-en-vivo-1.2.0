@@ -18,7 +18,7 @@ let tiktokConnection = null;
 let tiktokConnecting = false;
 let tiktokUsername = USUARIO_PREDETERMINADO;
 const gameEngine = new GameEngine({ emit: (event, payload) => io.emit(event, payload) });
-const responder = (id, nombre, texto) => gameEngine.responder(id, nombre, texto);
+const responder = (id, nombre, texto, avatar) => gameEngine.responder(id, nombre, texto, avatar);
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/health', (_q, r) => r.json({ status: 'ok' }));
@@ -44,6 +44,7 @@ function extraerUsuario(d) {
   const fuentes = [d && d.user, d && d.sender, d && d.commenter, d].filter(Boolean);
   let id = '';
   let nombre = '';
+  let avatar = '';
 
   for (const f of fuentes) {
     if (!id && (f.userId || f.uniqueId || f.id)) {
@@ -52,6 +53,16 @@ function extraerUsuario(d) {
     if (!nombre && (f.nickname || f.uniqueId || f.name)) {
       nombre = String(f.nickname || f.uniqueId || f.name).slice(0, 24);
     }
+    const pictureCandidates = [
+      f.profilePictureUrl,
+      f.profilePictureUrls,
+      f.userDetails && f.userDetails.profilePictureUrls,
+      f.avatarThumb && f.avatarThumb.urlList && f.avatarThumb.urlList[0],
+      f.avatarThumb && f.avatarThumb.url_list && f.avatarThumb.url_list[0]
+    ];
+    const picture = pictureCandidates.map(value => Array.isArray(value) ? value[0] : value)
+      .find(value => typeof value === 'string' && /^https?:\/\//i.test(value));
+    if (!avatar && picture) avatar = picture;
   }
 
   if (!id) {
@@ -61,7 +72,7 @@ function extraerUsuario(d) {
     nombre = 'Invitado';
   }
 
-  return { id, nombre };
+  return { id, nombre, avatar: avatar || undefined };
 }
 
 async function conectarTikTok(usuarioSolicitado) {
@@ -127,7 +138,7 @@ async function conectarTikTok(usuarioSolicitado) {
         return;
       }
       console.log('[CHAT]', u.nombre, ':', comentario);
-      responder(u.id, u.nombre, comentario);
+      responder(u.id, u.nombre, comentario, u.avatar);
     });
 
     console.log('[TIKTOK] Solicitud manual: conectando a @' + usuario + '...');

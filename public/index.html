@@ -290,6 +290,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07050f;font-family:'P
 #podium.show .spot.p1 .who{animation:championGlow 1.8s 1.65s ease-in-out infinite}
 
 #podium-ftr{font-weight:700;font-size:calc(var(--u)*3.5);color:#cfc4ff;letter-spacing:.04em;text-align:center}
+.spot .name{max-width:100%;}
 
 @keyframes podiumRise{from{opacity:0;transform:translateY(calc(var(--u)*22)) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes trophyBounce{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}30%{transform:translateY(calc(var(--u)*-2.2)) rotate(-6deg) scale(1.08)}65%{transform:translateY(calc(var(--u)*-.8)) rotate(5deg) scale(1.04)}}
@@ -297,6 +298,49 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07050f;font-family:'P
 @keyframes dropIn{from{opacity:0;transform:translateY(calc(var(--u)*-4))}to{opacity:1;transform:translateY(0)}}
 @keyframes heroPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(calc(var(--u)*2))}to{opacity:1;transform:translateY(0)}}
+
+/* ---- Ceremonia de campeones del set ---- */
+#champion-screen{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;overflow:hidden;padding:clamp(18px,4vh,54px) 20px;color:#fff8df;background:radial-gradient(ellipse at 50% 34%,#3c2b08 0%,#171306 34%,#080808 72%,#030303 100%)}
+#champion-screen.show{display:flex}
+#champion-screen::before{content:"";position:absolute;inset:-20%;pointer-events:none;background:conic-gradient(from 0deg at 50% 45%,transparent 0deg,rgba(255,213,105,.045) 12deg,transparent 24deg,transparent 48deg,rgba(255,213,105,.035) 60deg,transparent 72deg);animation:championLight 24s linear infinite}
+#champion-stage{position:relative;z-index:2;width:min(100%,620px);display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:translateY(28px) scale(.96)}
+#champion-screen.show #champion-stage{animation:championEntrance 1s cubic-bezier(.18,.82,.28,1) forwards}
+#champion-kicker{color:#e7c56b;font-size:clamp(.7rem,2.6vw,1rem);font-weight:800;letter-spacing:.36em;text-transform:uppercase;text-shadow:0 0 22px rgba(255,210,103,.45)}
+#champion-title{margin:12px 0 0;font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(1.8rem,9vw,5.6rem);line-height:.9;letter-spacing:.07em;background:linear-gradient(180deg,#fff9cf 0%,#ffdf76 32%,#c58a20 68%,#fff0a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 7px 18px rgba(255,186,45,.26))}
+#champion-rule{width:min(70%,280px);height:1px;margin:16px 0 18px;background:linear-gradient(90deg,transparent,#d8ad48,transparent);box-shadow:0 0 13px rgba(255,211,99,.45)}
+.champion-players{width:100%;display:grid;grid-template-columns:1fr;gap:22px;justify-items:center}
+.champion-player{width:min(100%,420px);min-width:0;display:flex;flex-direction:column;align-items:center}
+.champion-players.co-champions{grid-template-columns:repeat(var(--champion-columns,2),minmax(0,1fr));gap:clamp(8px,3vw,24px)}
+.champion-players.co-champions .champion-player{width:100%}
+.champion-avatar-wrap{position:relative;width:clamp(150px,min(42vw,28vh),310px);aspect-ratio:1;border-radius:50%;padding:7px;background:linear-gradient(145deg,#fff1a8 0%,#d9aa3f 20%,#704711 47%,#f2d36e 71%,#8b5a0d 100%);box-shadow:0 0 0 1px rgba(255,241,180,.9),0 0 30px rgba(255,201,72,.55),0 0 92px rgba(194,132,23,.28);animation:portraitGlow 2.6s ease-in-out infinite}
+.champion-avatar-inner{width:100%;height:100%;overflow:hidden;border-radius:50%;border:2px solid rgba(255,237,172,.82);background:radial-gradient(circle at 50% 32%,#57420e,#15120a 67%,#050505)}
+.champion-avatar,.champion-avatar-fallback{display:none;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.champion-avatar-fallback{place-items:center;background:radial-gradient(circle at 50% 25%,#67501a,#201908 68%,#090909)}
+.champion-avatar-fallback svg{width:62%;height:62%;filter:drop-shadow(0 3px 12px rgba(255,204,77,.3))}
+.champion-crown{position:absolute;z-index:3;top:-17%;left:50%;width:clamp(76px,25vw,150px);height:auto;transform:translateX(-50%) rotate(11deg);filter:drop-shadow(0 7px 9px rgba(0,0,0,.8)) drop-shadow(0 0 12px rgba(255,207,83,.48));animation:crownArrival .85s .35s cubic-bezier(.2,1.5,.35,1) both}
+.champion-name{width:100%;max-width:100%;margin:25px 0 0;color:#fff8e4;font-size:clamp(1.8rem,6vw,2.8rem);font-weight:900;line-height:1.03;letter-spacing:.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 3px 22px rgba(255,203,83,.26)}
+.champion-players.co-champions .champion-avatar-wrap{width:clamp(76px,min(23vw,19vh),150px);padding:5px}
+.champion-players.co-champions .champion-crown{width:clamp(46px,13vw,82px)}
+.champion-players.co-champions .champion-name{margin-top:18px;font-size:clamp(.86rem,4vw,1.65rem)}
+.champion-players.co-champions .champion-wins{font-size:clamp(.68rem,2.5vw,.95rem);letter-spacing:.02em}
+.champion-players.many-champions .champion-avatar-wrap{width:clamp(54px,15vw,96px);padding:4px}
+.champion-players.many-champions .champion-crown{width:clamp(38px,10vw,60px)}
+.champion-players.many-champions .champion-name{margin-top:12px;font-size:clamp(.72rem,3vw,1.05rem)}
+.champion-players.many-champions .champion-wins{margin-top:6px;font-size:clamp(.62rem,2.2vw,.8rem)}
+.champion-players.many-champions .champion-index{margin-top:6px;font-size:.62rem;letter-spacing:.08em}
+.champion-wins{margin:12px 0 0;color:#e7d8a9;font-size:clamp(.95rem,3vw,1.25rem);font-weight:600;letter-spacing:.08em}
+.champion-index{min-height:1.4em;margin:12px 0 0;color:#c69d4a;font-size:.78rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+#champion-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.champion-confetti-piece{position:absolute;top:-12vh;width:8px;height:15px;border-radius:2px;background:linear-gradient(160deg,#fff3b5,#d6a537 68%,#8c5c11);box-shadow:0 0 7px rgba(255,209,93,.46);animation:championConfetti var(--fall-time) linear var(--fall-delay) infinite}
+@keyframes championEntrance{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes championSlide{from{opacity:.25;transform:translateY(17px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes crownArrival{from{opacity:0;transform:translate(-50%,-28px) rotate(26deg) scale(.72)}to{opacity:1;transform:translate(-50%,0) rotate(11deg) scale(1)}}
+@keyframes portraitGlow{50%{box-shadow:0 0 0 1px rgba(255,241,180,1),0 0 44px rgba(255,201,72,.78),0 0 115px rgba(194,132,23,.4)}}
+@keyframes championLight{to{transform:rotate(360deg)}}
+@keyframes championConfetti{to{transform:translate3d(var(--drift),115vh,0) rotate(740deg)}}
+@media(max-height:700px){#champion-screen{padding-top:12px;padding-bottom:12px}#champion-title{font-size:clamp(2.8rem,10vh,5.2rem);margin-top:7px}#champion-rule{margin:10px 0 14px}.champion-avatar-wrap{width:clamp(135px,min(36vw,25vh),230px)}.champion-name{margin-top:17px;font-size:clamp(1.7rem,6vh,2.6rem)}.champion-wins{margin-top:7px}}
+@media(max-width:380px){.champion-players.co-champions{gap:6px}.champion-players.co-champions .champion-name{font-size:clamp(.76rem,3.5vw,1rem)}}
+@media(prefers-reduced-motion:reduce){#champion-screen::before,.champion-avatar-wrap,.champion-confetti-piece{animation-duration:30s}#champion-screen.show #champion-stage{animation-duration:.01ms}}
 </style></head><body>
 <div id="bg"></div><canvas id="fx"></canvas>
 
@@ -355,6 +399,38 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07050f;font-family:'P
   </div>
  </div>
  <div id="podium-ftr">Preparando la siguiente ronda…</div>
+</div>
+
+<div id="champion-screen" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="champion-title">
+ <div id="champion-confetti" aria-hidden="true"></div>
+ <div id="champion-stage">
+  <div id="champion-kicker">Ceremonia de campeonato</div>
+  <h2 id="champion-title">¡Saluden al campeón!</h2>
+  <div id="champion-rule"></div>
+  <div id="champion-players" class="champion-players"></div>
+  <template id="champion-player-template"><div class="champion-player">
+   <div class="champion-avatar-wrap">
+   <svg class="champion-crown" viewBox="0 0 160 110" role="img" aria-label="Corona de campeón">
+    <defs>
+     <linearGradient id="crownGold" x1="0" y1="0" x2="0.2" y2="1"><stop stop-color="#fff5b8"/><stop offset=".28" stop-color="#f5d66e"/><stop offset=".62" stop-color="#be841b"/><stop offset="1" stop-color="#70430b"/></linearGradient>
+     <linearGradient id="crownBase" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe995"/><stop offset=".45" stop-color="#d19b2d"/><stop offset="1" stop-color="#74460c"/></linearGradient>
+    </defs>
+    <path d="M15 35 48 57 68 13 86 57 130 25 119 83 34 83Z" fill="url(#crownGold)" stroke="#fff0a0" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M31 80h91l-6 17H38Z" fill="url(#crownBase)" stroke="#e8c55e" stroke-width="3"/>
+    <circle cx="15" cy="31" r="8" fill="#fff1a3"/><circle cx="68" cy="12" r="8" fill="#fff1a3"/><circle cx="132" cy="22" r="8" fill="#fff1a3"/>
+    <path d="m48 59 6 21m33-22-3 22m30-31-7 31" stroke="#fff0a0" stroke-opacity=".72" stroke-width="3"/>
+   </svg>
+   <div class="champion-avatar-inner">
+    <div class="champion-avatar-fallback" aria-hidden="true">
+     <svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="42" r="23" fill="#d4ad56"/><path d="M18 116c3-27 20-42 42-42s39 15 42 42" fill="#a77a22"/><path d="M28 111c4-20 15-30 32-30s28 10 32 30" fill="#e9cc79" opacity=".55"/></svg>
+    </div>
+    <img class="champion-avatar" alt="Retrato del campeón">
+   </div>
+  </div>
+  <div class="champion-name">Campeón</div>
+  <p class="champion-wins"></p>
+  <div class="champion-index"></div>
+  </div></template>
 </div>
 
 <script src="/socket.io/socket.io.js"></script>
@@ -459,7 +535,8 @@ function lanzarConfeti(cantidad=95){
 let confettiTimer=null;
 function setSpot(elId,jugador){
  const el=$(elId);
- el.querySelector('.name').textContent=jugador?jugador.nombre:'Sin jugador';
+ const name=jugador?(jugador.nombre||'Jugador'):'Sin jugador';
+ el.querySelector('.name').textContent=Array.from(name).length>14?Array.from(name).slice(0,13).join('')+'…':name;
  el.querySelector('.pts').textContent=jugador?(jugador.puntos+' pts'):'0 pts';
 }
 function mostrarPodio(data){
@@ -488,6 +565,82 @@ function mostrarPodio(data){
 function ocultarPodio(){
  clearInterval(confettiTimer);
  $('podium').classList.remove('show');
+}
+
+// ---- ceremonia de campeones del set ----
+let championTimer=null,championAckSent=false;
+function limpiarConfetiCampeon(){ $('champion-confetti').replaceChildren(); }
+function crearConfetiCampeon(){
+ const layer=$('champion-confetti');layer.replaceChildren();
+ for(let i=0;i<62;i++){
+  const piece=document.createElement('i');piece.className='champion-confetti-piece';
+  piece.style.left=(Math.random()*100)+'%';
+  piece.style.setProperty('--fall-time',(7+Math.random()*8)+'s');
+  piece.style.setProperty('--fall-delay',(-Math.random()*12)+'s');
+  piece.style.setProperty('--drift',((Math.random()-.5)*38)+'vw');
+  piece.style.opacity=(.45+Math.random()*.55).toFixed(2);
+  piece.style.transform=`scale(${(.55+Math.random()*.8).toFixed(2)})`;
+  layer.appendChild(piece);
+ }
+}
+function mostrarAvatarCampeon(card,jugador){
+ const image=card.querySelector('.champion-avatar'),fallback=card.querySelector('.champion-avatar-fallback');
+ image.onload=null;image.onerror=null;image.removeAttribute('src');image.style.display='none';fallback.style.display='grid';
+ const value=jugador&&typeof jugador.avatar==='string'?jugador.avatar.trim():'';
+ if(!value)return;
+ let url;
+ try{url=new URL(value,window.location.href)}catch(_e){return}
+ if(url.protocol!=='http:'&&url.protocol!=='https:')return;
+ const requested=url.href;
+ image.onload=()=>{if(image.dataset.requested===requested){fallback.style.display='none';image.style.display='block'}};
+ image.onerror=()=>{if(image.dataset.requested===requested){image.style.display='none';fallback.style.display='grid'}};
+ image.dataset.requested=requested;image.src=requested;
+}
+function mostrarCampeones(jugadores){
+ const container=$('champion-players'),template=$('champion-player-template');
+ container.replaceChildren();container.classList.toggle('co-champions',jugadores.length>1);
+ container.classList.toggle('many-champions',jugadores.length>2);
+ container.style.setProperty('--champion-columns',String(Math.min(3,Math.max(1,jugadores.length))));
+ for(const [index,jugador] of jugadores.entries()){
+  const card=template.content.firstElementChild.cloneNode(true);
+  const name=jugador?(jugador.nombre||'Campeón'):'Sin participantes';
+  const nameEl=card.querySelector('.champion-name');
+  nameEl.textContent=Array.from(name).length>22?Array.from(name).slice(0,21).join('')+'…':name;
+  nameEl.title=name;
+  card.querySelector('.champion-avatar').alt=`Retrato de ${name}`;
+  card.querySelector('.champion-wins').textContent=jugador
+   ?`${jugador.victorias} ${jugador.victorias===1?'victoria':'victorias'} de ronda`
+   :'No hubo campeón en esta ocasión.';
+  card.querySelector('.champion-index').textContent=jugadores.length>1?`Co-campeón ${index+1} de ${jugadores.length}`:'';
+  const suffix=`-${index}`;
+  const crown=card.querySelector('.champion-crown');
+  crown.querySelector('#crownGold').id=`crownGold${suffix}`;
+  crown.querySelector('#crownBase').id=`crownBase${suffix}`;
+  crown.querySelectorAll('[fill="url(#crownGold)"]').forEach(node=>node.setAttribute('fill',`url(#crownGold${suffix})`));
+  crown.querySelectorAll('[fill="url(#crownBase)"]').forEach(node=>node.setAttribute('fill',`url(#crownBase${suffix})`));
+  container.appendChild(card);
+  mostrarAvatarCampeon(card,jugador);
+ }
+}
+function finalizarCelebracionSet(){
+ if(championAckSent)return;
+ championAckSent=true;
+ socket.emit('ctl',{accion:'set_celebracion_finalizada'});
+}
+function mostrarCampeonesSet(data,celebracionTerminada=false){
+ clearTimeout(championTimer);championAckSent=!!celebracionTerminada;
+ const champions=(data&&Array.isArray(data.campeones))?data.campeones:[];
+ const displayed=champions.length?champions:[null];
+ ocultarPodio();crearConfetiCampeon();
+ $('champion-screen').classList.add('show');$('champion-screen').setAttribute('aria-hidden','false');
+ $('champion-title').textContent=displayed.length>1?'¡Saluden a los campeones!':'¡Saluden al campeón!';
+ mostrarCampeones(displayed);
+ if(!celebracionTerminada)championTimer=setTimeout(finalizarCelebracionSet,8000);
+}
+function ocultarCampeonesSet(){
+ clearTimeout(championTimer);championTimer=null;championAckSent=false;
+ $('champion-screen').classList.remove('show');$('champion-screen').setAttribute('aria-hidden','true');
+ limpiarConfetiCampeon();
 }
 
 // ---- pantalla ----
@@ -551,6 +704,7 @@ function iniciarReloj(p){
 
 async function pregunta(p,anim=true){
  ocultarPodio();
+ ocultarCampeonesSet();
  if(p&&p.n===1)ranking([]);
  off=p.ahora-Date.now();cur=p;last=-1;clearInterval(loop);
  if(anim&&$('ans').children.length){play('nueva');$('qbox').className='out';[...$('ans').children].forEach((e,i)=>{e.style.animation='fuera .5s '+i*.06+'s ease-in forwards'});await sl(650)}
@@ -588,12 +742,14 @@ socket.on('pausa',d=>aplicarPausa(d&&d.pausado));
 socket.on('estado',s=>{
  ranking(s.ranking);
  if(s.fase==='fin_ronda'&&s.podio){mostrarPodio(s.podio);aplicarPausa(!!s.pausado);return}
+ if(s.fase==='set_completado'&&s.resultadoSet){mostrarCampeonesSet(s.resultadoSet,!!s.celebracionTerminada);return}
  if(s.pregunta){pregunta(s.pregunta,false);if(s.fase==='revelar'&&s.reveal)setTimeout(()=>revelar(s.reveal),300);else $('cnt').textContent=s.n?s.n+' han respondido':''}
  aplicarPausa(!!s.pausado||s.fase==='pausa');
 });
 socket.on('pregunta',p=>pregunta(p));
 socket.on('revelar',revelar);
 socket.on('fin_ronda',mostrarPodio);
+socket.on('set_completado',data=>mostrarCampeonesSet(data));
 socket.on('ranking',ranking);
 socket.on('conteo',n=>{$('cnt').textContent='👥 '+n+(n===1?' persona ha respondido':' personas han respondido')});
 let cola=[],mostrando=false;

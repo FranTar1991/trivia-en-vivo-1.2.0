@@ -7,6 +7,11 @@ Viewers answer multiple-choice questions in the LIVE chat. The game
 displays the current question, a countdown, four answer choices,
 response statistics, and a leaderboard.
 
+The complete game experience is designed primarily for phones in
+portrait orientation (9:16). Keep controls, podiums, champion screens,
+names, and question content readable and within narrow vertical screens;
+check phone-sized portrait layouts when changing the player display.
+
 ## Project vision
 
 This project is a TikTok LIVE trivia game that will eventually support
@@ -73,13 +78,18 @@ changes.
     -   Composes `GameEngine` and `SocketManager`; owns TikTok integration.
 -   `src/realtime/SocketManager.js`
     -   Registers Socket.IO connections and browser controls, forwards
-        game state, and preserves the existing simulator commands. TikTok
-        connection operations are injected from `server.js`.
+        game state, and preserves the existing simulator commands,
+        including manual numeric votes for two stable test players and
+        automatic/manual next-set controls, champion-screen completion,
+        and the confirmed full-game reset action. TikTok connection
+        operations are injected from `server.js`.
 -   `src/game/GameEngine.js`
     -   Owns one game's question progression, state, timers, responses,
-        pause/resume, reveal, and round transitions. `stop()` clears its
-        active timer for process shutdown. It emits through an injected
-        callback and does not depend on Socket.IO.
+        pause/resume, reveal, round transitions, set championships, and
+        next-set progression. It waits for the client champion ceremony
+        before proceeding and can reset all game state to Set 1. `stop()`
+        clears its active timer for process shutdown. It emits through an
+        injected callback and does not depend on Socket.IO.
 -   `server.js` operational behavior
     -   Exposes `GET /health` while preserving the existing `GET /estado`
         response. Starts the game once after listening, reports startup
@@ -90,22 +100,31 @@ changes.
         the root `preguntas.txt` path. Keep existing variable names and
         defaults compatible with local startup.
 -   `src/questions/QuestionRepository.js`
-    -   Reads and parses the numeric question-bank format and groups
-        valid questions by round. Preserve parser behavior and warnings.
+    -   Reads and parses numbered question banks (`preguntas.txt`,
+        `preguntas2.txt`, etc.) and groups valid questions by round.
+        Preserve parser behavior, question data, and warnings.
 -   `src/scoring/ScoringService.js`
     -   Calculates the existing correct-answer score from remaining
         time. Incorrect answers receive zero points.
 -   `src/ranking/RankingService.js`
     -   Owns one instance's player map, score updates, sorted top list,
-        and clear operation. Keep ranking instances independent.
+        optional avatar URLs, and clear operation. Keep ranking
+        instances independent.
 -   `public/index.html` (or the actual HTML entry file in the project)
     -   Browser game display and client-side behavior.
     -   Shows the title, instructions, question, countdown, four answer
-        cards, response counts, facts, and leaderboard.
+        cards, response counts, facts, leaderboard, and the Spanish set
+        champion celebration with portrait fallback and co-champions
+        displayed side by side. Long podium and champion names are
+        truncated with an ellipsis.
     -   Receives game state/events from the server through Socket.IO.
 -   `preguntas.txt`
     -   Question bank read by `QuestionRepository`.
     -   Keep the parser-compatible format described below.
+-   `public/test-avatar.svg`
+    -   Local sample portrait used by test player 1 in the simulator.
+        Test player 2 intentionally has no avatar and a long name for
+        fallback and layout checks.
 -   Other project files
     -   Inspect `package.json`, startup scripts, CSS/assets, and any
         control/simulator HTML before making assumptions about
@@ -179,9 +198,10 @@ letter keys or translation layers.
     change scoring.
 -   The server maintains a leaderboard and publishes reveal results.
 -   The game supports pause/resume and round transitions.
--   The HTML uses a vertical 9:16-oriented layout, dark purple
+-   The HTML uses a phone-first vertical 9:16 layout, dark purple
     background, gold accents, and high-contrast answer cards. Preserve
-    responsive sizing and legibility when editing the layout.
+    responsive sizing and legibility on portrait phone screens when
+    editing any player-facing layout.
 -   The HTML uses numeric answer keys `1`--`4` for both labels and
     answer data. Keep the four distinct high contrast colors mapped to
     those numeric keys.
@@ -284,3 +304,38 @@ in this file.
   HTTP resources; startup/listen failures are reported with a nonzero
   exit status. `/estado` and normal gameplay contracts are preserved.
   No dependency or deployment setup was added.
+- 2026-11-27: Added numbered question-bank path selection and per-set
+  round-victory tracking. Round points still reset between rounds;
+  championship victories persist through a set. The final round keeps
+  its existing podium, then enters a completed-set state with tied
+  champions supported instead of wrapping to round one. Added focused
+  repository and GameEngine coverage. The next-set controls and
+  celebration screen were added in later approved phases.
+- 2026-11-27: Replaced the root question bank at the user's request with
+  three small test sets, `preguntas.txt`, `preguntas2.txt`, and
+  `preguntas3.txt`. Each has two rounds with one question per round and
+  numeric options. These are test banks rather than the previous full
+  question collection.
+- 2026-11-27: Added operator-panel dropdowns for two stable test players
+  and numeric answer options 1–4. Votes use the existing `ctl` event and
+  normal game answer handling, allowing test players' round results to
+  carry across the set. Added focused SocketManager coverage.
+- 2026-11-27: Added runtime automatic/manual next-set selection to the
+  control panel. Automatic mode starts only the next numbered bank;
+  manual mode waits for `Start Next Set`. Missing or invalid next banks
+  display an operator message without retry loops, and old set results
+  remain until a valid next bank starts. Progression waits for the set
+  celebration to finish.
+- 2026-11-27: Added the set champion celebration overlay after the final
+  round podium, with Spanish copy, co-champions shown together, a tilted
+  crown, optional profile portraits, fallback avatar, and gold confetti.
+  Long podium and champion names are truncated with an ellipsis. TikTok
+  connection behavior is unchanged; its existing user payload's picture
+  URL is carried as optional player data. The full game is phone-first in
+  portrait orientation. Simulator, source syntax, and narrow-viewport
+  visual checks passed.
+
+- 2026-11-27: Added a confirmed control-panel action to clear the current
+  run and restart the first question of Set 1. It resets points, responses,
+  round/set champion records, and next-set mode to manual; TikTok connection
+  remains available. Added focused engine and control-routing tests.

@@ -13,6 +13,22 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #btn-play{background:#22c55e;color:#081b0e}
 .sub-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sec{background:#2c1f50;color:#fff;font-size:14px;padding:11px 12px}
+.simulator{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,200,61,.25)}
+.simulator h2{font-size:17px;color:#ffc83d;margin:0 0 10px}
+.simulator-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.simulator label{display:flex;flex-direction:column;gap:6px;color:#cfc4ff;font-size:13px}
+.simulator select{width:100%;border:1px solid #59467d;border-radius:10px;background:#100b1e;color:#fff;padding:12px;font-size:15px}
+#btn-test-vote{grid-column:1/-1;background:#ffc83d;color:#211600;padding:12px 13px;font-size:14px}
+.simulator-note{font-size:12px;color:#aaa0c5;margin:9px 0 0}
+.set-control{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,200,61,.25)}
+.set-control h2{font-size:17px;color:#ffc83d;margin:0 0 10px}
+.set-mode{display:grid;gap:8px}
+.set-mode label{display:flex;align-items:flex-start;gap:9px;color:#e6e0f4;font-size:14px;line-height:1.35}
+.set-mode input{accent-color:#ffc83d;margin:2px 0 0}
+.set-message{font-size:13px;color:#cfc4ff;min-height:18px;margin:10px 0;overflow-wrap:anywhere}
+#btn-next-set{width:100%;background:#ffc83d;color:#211600;padding:12px 13px;font-size:14px}
+.reset-control{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,200,61,.25)}
+#btn-reset-game{width:100%;background:#ef4444;color:#fff;padding:12px 13px;font-size:14px}
 .tiktok{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,200,61,.25)}
 .tiktok h2{font-size:17px;color:#ffc83d;margin:0 0 10px}
 .tiktok-status{font-size:13px;color:#cfc4ff;min-height:18px;margin:0 0 10px;overflow-wrap:anywhere}
@@ -36,6 +52,45 @@ button:disabled{opacity:.4;cursor:not-allowed}
   <button class="sec" onclick="socket.emit('ctl',{accion:'bienvenida',n:1})">👋 Simular entrada</button>
   <button class="sec" onclick="socket.emit('ctl',{accion:'bienvenida',n:5})">👥 Simular 5 entradas</button>
  </div>
+ <section class="simulator">
+  <h2>Voto de prueba</h2>
+  <div class="simulator-row">
+   <label for="test-player">Jugador
+    <select id="test-player">
+     <option value="1">Jugador 1</option>
+     <option value="2">Jugador 2</option>
+    </select>
+   </label>
+   <label for="test-answer">Respuesta
+    <select id="test-answer">
+     <option value="1">Opción 1</option>
+     <option value="2">Opción 2</option>
+     <option value="3">Opción 3</option>
+     <option value="4">Opción 4</option>
+    </select>
+   </label>
+   <button id="btn-test-vote" onclick="enviarVotoPrueba()">Enviar respuesta</button>
+  </div>
+  <p class="simulator-note">Cada jugador puede responder una vez por pregunta.</p>
+ </section>
+ <section class="set-control">
+  <h2>Al terminar un set</h2>
+  <div class="set-mode">
+   <label><input type="radio" name="next-set-mode" value="automatico" onchange="cambiarModoSiguienteSet(this.value)">
+    <span><b>Automático</b><br>Iniciar el siguiente archivo cuando termine el set.</span>
+   </label>
+   <label><input type="radio" name="next-set-mode" value="manual" checked onchange="cambiarModoSiguienteSet(this.value)">
+    <span><b>Manual</b><br>Esperar hasta que presiones el botón.</span>
+   </label>
+  </div>
+  <div id="next-set-controls" hidden>
+   <p class="set-message" id="next-set-message" role="status" aria-live="polite"></p>
+   <button id="btn-next-set" onclick="iniciarSiguienteSet()" disabled>Start Next Set</button>
+  </div>
+ </section>
+ <section class="reset-control">
+  <button id="btn-reset-game" onclick="reiniciarJuego()">↻ Reiniciar juego desde el Set 1</button>
+ </section>
  <section class="tiktok">
   <h2>Conexión con TikTok LIVE</h2>
   <div class="tiktok-status" id="tiktok-st">Desconectado. TikTok no se conecta automáticamente.</div>
@@ -57,6 +112,23 @@ function conectarTikTok(){
 function desconectarTikTok(){
  socket.emit('ctl',{accion:'tiktok_desconectar'});
 }
+function enviarVotoPrueba(){
+ socket.emit('ctl',{
+  accion:'simular_respuesta',
+  jugador:$('test-player').value,
+  respuesta:$('test-answer').value
+ });
+}
+function cambiarModoSiguienteSet(modo){
+ socket.emit('ctl',{accion:'modo_siguiente_set',modo});
+}
+function iniciarSiguienteSet(){
+ socket.emit('ctl',{accion:'iniciar_siguiente_set'});
+}
+function reiniciarJuego(){
+ if(!window.confirm('¿Reiniciar toda la partida desde el Set 1? Se borrarán los puntos y campeonatos actuales.'))return;
+ socket.emit('ctl',{accion:'reiniciar_juego'});
+}
 socket.on('estado_tiktok',d=>{
  $('tiktok-st').textContent=d.estado || 'Sin conectar';
  if(d.usuario) $('tiktok-user').value=d.usuario;
@@ -70,5 +142,14 @@ socket.on('estado_control',d=>{
  $('st').textContent=d.pausado
   ?`⏸ EN PAUSA (${rTxt}) — Puedes hablar con el público`
   :`▶ ACTIVO · Fase: ${d.fase} · ${rTxt}`;
+ document.querySelectorAll('input[name="next-set-mode"]').forEach(input=>{
+  input.checked=input.value===(d.modoSiguienteSet||'manual');
+ });
+ const completed=!!d.setCompletado;
+ $('next-set-controls').hidden=!completed;
+ $('btn-next-set').disabled=d.modoSiguienteSet!=='manual'||!d.siguienteSetDisponible||!d.celebracionTerminada;
+ $('next-set-message').textContent=d.mensajeSet||(completed
+  ?(!d.celebracionTerminada?'Anunciando al campeón del set…':d.modoSiguienteSet==='manual'?`Set ${d.set} completado. Pulsa el botón para iniciar el Set ${d.siguienteSet}.`:'El siguiente set iniciará automáticamente.')
+  :'');
 });
 </script></body></html>

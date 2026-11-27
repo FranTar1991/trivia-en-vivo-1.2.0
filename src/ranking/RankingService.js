@@ -10,11 +10,12 @@ class RankingService {
     return this.players.size;
   }
 
-  recordCorrectAnswer(id, nombre, puntos) {
+  recordCorrectAnswer(id, nombre, puntos, avatar) {
     const player = this.players.get(id) || { id, nombre, puntos: 0, aciertos: 0 };
     player.nombre = nombre;
     player.puntos += puntos;
     player.aciertos += 1;
+    if (typeof avatar === 'string' && avatar.trim()) player.avatar = avatar.trim();
     this.players.set(id, player);
     return player;
   }

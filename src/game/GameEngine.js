@@ -5,6 +5,7 @@ const {
   PAUSA_FIN_RONDA,
   TOP_LIMIT
 } = require('../config');
+const path = require('node:path');
 const QuestionRepository = require('../questions/QuestionRepository');
 const ScoringService = require('../scoring/ScoringService');
 const RankingService = require('../ranking/RankingService');
@@ -16,7 +17,8 @@ class GameEngine {
     segundos = SEGUNDOS,
     pausaRevelar = PAUSA_REVELAR,
     pausaFinRonda = PAUSA_FIN_RONDA,
-    topLimit = TOP_LIMIT
+    topLimit = TOP_LIMIT,
+    setNumber = 1
   } = {}) {
     this.emit = emit;
     this.questionRepository = questionRepository;
@@ -25,6 +27,7 @@ class GameEngine {
     this.SEGUNDOS = segundos;
     this.PAUSA_REVELAR = pausaRevelar;
     this.PAUSA_FIN_RONDA = pausaFinRonda;
+    this.setNumber = setNumber;
 
     this.rondas = [];
     this.rondaIdx = -1;
@@ -40,6 +43,14 @@ class GameEngine {
     this.ultimo = null;
     this.ultimoPodio = null;
     this.ultimoConteo = 0;
+    this.victoriasRonda = new Map();
+    this.resultadoSet = null;
+    this.celebracionTerminada = false;
+    this.modoSiguienteSet = 'manual';
+    this.siguienteSetDisponible = false;
+    this.mensajeSet = null;
+    this.iniciandoSet = false;
+    this.rondasPrecargadas = null;
   }
 
   getStatus() {
@@ -59,6 +70,8 @@ class GameEngine {
       pregunta: this.pubQ(),
       reveal: this.ultimo,
       podio: this.ultimoPodio,
+      resultadoSet: this.resultadoSet,
+      celebracionTerminada: this.celebracionTerminada,
       ranking: this.rankingService.getTop(),
       n: this.respuestas.size
     };
@@ -91,8 +104,168 @@ class GameEngine {
       pausado: this.fase === 'pausa',
       faseAntesPausa: this.faseAntesPausa,
       ronda: this.rondas.length ? this.rondaIdx + 1 : 0,
-      totalRondas: this.rondas.length
+      totalRondas: this.rondas.length,
+      set: this.setNumber,
+      modoSiguienteSet: this.modoSiguienteSet,
+      setCompletado: this.fase === 'set_completado',
+      siguienteSet: this.setNumber + 1,
+      siguienteSetDisponible: this.siguienteSetDisponible,
+      mensajeSet: this.mensajeSet,
+      resultadoSet: this.resultadoSet,
+      celebracionTerminada: this.celebracionTerminada
     });
+  }
+
+  esUltimaRonda() {
+    return this.rondas.length > 0 && this.rondaIdx === this.rondas.length - 1;
+  }
+
+  registrarVictoriaRonda() {
+    const ranking = this.rankingService.getTop(Number.MAX_SAFE_INTEGER);
+    if (!ranking.length) return;
+    const maxPuntos = ranking[0].puntos;
+    for (const jugador of ranking) {
+      if (jugador.puntos !== maxPuntos) break;
+      const registro = this.victoriasRonda.get(jugador.id) || {
+        id: jugador.id,
+        nombre: jugador.nombre,
+        avatar: jugador.avatar,
+        victorias: 0
+      };
+      registro.nombre = jugador.nombre;
+      if (jugador.avatar) registro.avatar = jugador.avatar;
+      registro.victorias += 1;
+      this.victoriasRonda.set(jugador.id, registro);
+    }
+  }
+
+  completarSet() {
+    clearTimeout(this.timer);
+    this.timer = null;
+    this.fase = 'set_completado';
+    this.faseAntesPausa = null;
+    this.restanteMs = 0;
+    this.accionPendiente = null;
+
+    const tabla = [...this.victoriasRonda.values()]
+      .sort((a, b) => b.victorias - a.victorias);
+    const maxVictorias = tabla.length ? tabla[0].victorias : 0;
+    const campeones = tabla.filter(jugador => jugador.victorias === maxVictorias);
+    this.resultadoSet = {
+      set: this.setNumber,
+      totalRondas: this.rondas.length,
+      campeones: maxVictorias > 0 ? campeones : [],
+      victorias: maxVictorias,
+      tabla
+    };
+    this.celebracionTerminada = false;
+    const siguienteSet = this.setNumber + 1;
+    this.siguienteSetDisponible = this.questionRepository.hasSet(siguienteSet);
+    this.mensajeSet = this.siguienteSetDisponible
+      ? null
+      : `No se encontró ${this.nombreArchivoSet(siguienteSet)}. No hay otro set disponible.`;
+    this.emit('set_completado', {
+      ...this.resultadoSet,
+      siguienteSet,
+      siguienteSetDisponible: this.siguienteSetDisponible
+    });
+    this.emitirEstadoControl();
+    console.log(`[SET ${this.setNumber} COMPLETADO] Campeones:`, this.resultadoSet.campeones.map(j => `${j.nombre} (${j.victorias} victorias)`).join(' | ') || 'Sin participantes');
+  }
+
+  finalizarCelebracionSet() {
+    if (this.fase !== 'set_completado' || this.celebracionTerminada) return false;
+    this.celebracionTerminada = true;
+    this.emitirEstadoControl();
+    if (this.modoSiguienteSet === 'automatico' && this.siguienteSetDisponible) {
+      return this.iniciarSiguienteSet();
+    }
+    return true;
+  }
+
+  setModoSiguienteSet(modo) {
+    if (modo !== 'automatico' && modo !== 'manual') return false;
+    this.modoSiguienteSet = modo;
+    if (this.fase === 'set_completado') {
+      this.siguienteSetDisponible = this.questionRepository.hasSet(this.setNumber + 1);
+      this.mensajeSet = this.siguienteSetDisponible
+        ? null
+        : `No se encontró ${this.nombreArchivoSet(this.setNumber + 1)}. No hay otro set disponible.`;
+      if (modo === 'automatico' && this.celebracionTerminada && this.siguienteSetDisponible) {
+        return this.iniciarSiguienteSet();
+      }
+    }
+    this.emitirEstadoControl();
+    return true;
+  }
+
+  iniciarSiguienteSetManual() {
+    if (this.modoSiguienteSet !== 'manual' || !this.celebracionTerminada) return false;
+    return this.iniciarSiguienteSet();
+  }
+
+  nombreArchivoSet(setNumber) {
+    return path.basename(this.questionRepository.getSetPath(setNumber));
+  }
+
+  iniciarSiguienteSet() {
+    if (this.fase !== 'set_completado' || !this.celebracionTerminada || this.iniciandoSet) return false;
+    this.iniciandoSet = true;
+    const nextSet = this.setNumber + 1;
+    let rondas;
+    try {
+      if (!this.questionRepository.hasSet(nextSet)) {
+        this.siguienteSetDisponible = false;
+        this.mensajeSet = `No se encontró ${this.nombreArchivoSet(nextSet)}. No hay otro set disponible.`;
+        this.emitirEstadoControl();
+        return false;
+      }
+      rondas = this.questionRepository.load(nextSet);
+      if (!rondas.length) {
+        this.mensajeSet = `${this.nombreArchivoSet(nextSet)} no contiene preguntas válidas.`;
+        this.emitirEstadoControl();
+        return false;
+      }
+    } catch (error) {
+      this.siguienteSetDisponible = false;
+      this.mensajeSet = `No se pudo cargar ${this.nombreArchivoSet(nextSet)}: ${error.message}`;
+      console.error('[SET] No se pudo cargar el siguiente set:', error.message || error);
+      this.emitirEstadoControl();
+      return false;
+    } finally {
+      this.iniciandoSet = false;
+    }
+
+    clearTimeout(this.timer);
+    this.setNumber = nextSet;
+    this.rondas = rondas;
+    this.rondaIdx = -1;
+    this.idx = -1;
+    this.fase = 'espera';
+    this.faseAntesPausa = null;
+    this.restanteMs = 0;
+    this.accionPendiente = null;
+    this.actual = null;
+    this.endsAt = 0;
+    this.respuestas.clear();
+    this.rankingService.clear();
+    this.victoriasRonda.clear();
+    this.resultadoSet = null;
+    this.celebracionTerminada = false;
+    this.ultimo = null;
+    this.ultimoPodio = null;
+    this.ultimoConteo = 0;
+    this.siguienteSetDisponible = false;
+    this.mensajeSet = null;
+    this.rondasPrecargadas = { setNumber: nextSet, rondas };
+    this.emit('ranking', []);
+    this.siguiente();
+    return true;
+  }
+
+  avanzarDespuesDeRonda() {
+    if (this.esUltimaRonda()) this.completarSet();
+    else this.siguiente({ reiniciarPuntajes: true, avanzarRonda: true });
   }
 
   start() {
@@ -104,8 +277,55 @@ class GameEngine {
     this.timer = null;
   }
 
+  reiniciarJuego() {
+    let rondas;
+    try {
+      rondas = this.questionRepository.load(1);
+      if (!rondas.length) {
+        this.mensajeSet = 'preguntas.txt no contiene preguntas válidas.';
+        this.emitirEstadoControl();
+        return false;
+      }
+    } catch (error) {
+      this.mensajeSet = `No se pudo cargar preguntas.txt: ${error.message}`;
+      this.emitirEstadoControl();
+      return false;
+    }
+
+    clearTimeout(this.timer);
+    this.timer = null;
+    this.setNumber = 1;
+    this.rondas = rondas;
+    this.rondaIdx = -1;
+    this.idx = -1;
+    this.fase = 'espera';
+    this.faseAntesPausa = null;
+    this.restanteMs = 0;
+    this.accionPendiente = null;
+    this.actual = null;
+    this.endsAt = 0;
+    this.respuestas.clear();
+    this.rankingService.clear();
+    this.ultimo = null;
+    this.ultimoPodio = null;
+    this.ultimoConteo = 0;
+    this.victoriasRonda.clear();
+    this.resultadoSet = null;
+    this.celebracionTerminada = false;
+    this.modoSiguienteSet = 'manual';
+    this.siguienteSetDisponible = false;
+    this.mensajeSet = null;
+    this.iniciandoSet = false;
+    this.rondasPrecargadas = { setNumber: 1, rondas };
+
+    this.emit('pausa', { pausado: false });
+    this.emit('ranking', []);
+    this.siguiente();
+    return true;
+  }
+
   pausar() {
-    if (this.fase === 'pausa') return;
+    if (this.fase === 'pausa' || this.fase === 'set_completado') return;
     clearTimeout(this.timer);
     this.timer = null;
     this.faseAntesPausa = this.fase;
@@ -157,7 +377,7 @@ class GameEngine {
       this.fase = 'fin_ronda';
       this.emit('pausa', { pausado: false });
       this.accionPendiente = null;
-      this.timer = setTimeout(() => this.siguiente({ reiniciarPuntajes: true, avanzarRonda: true }), 1500);
+      this.timer = setTimeout(() => this.avanzarDespuesDeRonda(), 1500);
     } else {
       this.emit('pausa', { pausado: false });
       this.siguiente();
@@ -173,15 +393,17 @@ class GameEngine {
   }
 
   saltar() {
+    if (this.fase === 'set_completado') return;
     const lista = this.preguntasActuales();
     if (this.fase === 'pausa') this.reanudar();
     else if (this.fase === 'pregunta') this.revelar();
     else if (this.fase === 'revelar' && lista.length > 0 && this.idx >= lista.length - 1) this.finRonda();
-    else if (this.fase === 'fin_ronda') this.siguiente({ reiniciarPuntajes: true, avanzarRonda: true });
+    else if (this.fase === 'fin_ronda') this.avanzarDespuesDeRonda();
     else this.siguiente();
   }
 
   siguiente({ reiniciarPuntajes = false, avanzarRonda = false } = {}) {
+    if (this.fase === 'set_completado') return;
     clearTimeout(this.timer);
     this.faseAntesPausa = null;
     this.restanteMs = 0;
@@ -194,7 +416,12 @@ class GameEngine {
       this.emit('ranking', []);
     }
     try {
-      this.rondas = this.questionRepository.load();
+      if (this.rondasPrecargadas && this.rondasPrecargadas.setNumber === this.setNumber) {
+        this.rondas = this.rondasPrecargadas.rondas;
+        this.rondasPrecargadas = null;
+      } else {
+        this.rondas = this.questionRepository.load(this.setNumber);
+      }
     } catch (e) {
       console.error('No pude leer preguntas.txt:', e.message);
     }
@@ -248,7 +475,8 @@ class GameEngine {
     this.emit('fin_ronda', this.ultimoPodio);
     this.emitirEstadoControl();
     console.log(`[FIN DE RONDA ${rondaActualNum}/${totalRondas}] Top 3:`, podio.map((j, i) => `${i + 1}. ${j.nombre} (${j.puntos} pts)`).join(' | ') || 'Sin ganadores');
-    this.timer = setTimeout(() => this.siguiente({ reiniciarPuntajes: true, avanzarRonda: true }), this.PAUSA_FIN_RONDA);
+    this.registrarVictoriaRonda();
+    this.timer = setTimeout(() => this.avanzarDespuesDeRonda(), this.PAUSA_FIN_RONDA);
   }
 
   revelar() {
@@ -263,7 +491,7 @@ class GameEngine {
       conteos[r.op]++;
       if (r.op !== this.actual.correcta) continue;
       aciertos++;
-      this.rankingService.recordCorrectAnswer(id, r.nombre, r.pts);
+      this.rankingService.recordCorrectAnswer(id, r.nombre, r.pts, r.avatar);
     }
 
     const lista = this.preguntasActuales();
@@ -288,7 +516,7 @@ class GameEngine {
     }, this.PAUSA_REVELAR);
   }
 
-  responder(id, nombre, texto) {
+  responder(id, nombre, texto, avatar) {
     if (this.fase !== 'pregunta') return;
     if (!id || this.respuestas.has(id)) return;
 
@@ -303,7 +531,7 @@ class GameEngine {
       ? pts
       : this.scoringService.calculatePoints(true, restanteMs, duracionMs);
 
-    this.respuestas.set(id, { op, nombre, pts });
+    this.respuestas.set(id, { op, nombre, pts, avatar });
     console.log(`[VOTO] ${nombre} (${id}) -> opción ${op} (+${ptsSiAcierta} pts si acierta)`);
 
     if (Date.now() - this.ultimoConteo > 600) {

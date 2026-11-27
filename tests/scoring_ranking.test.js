@@ -43,6 +43,16 @@ test('ranking updates an existing player score, name, and correct-answer count',
   }]);
 });
 
+test('ranking retains an optional avatar URL and leaves it absent when unavailable', () => {
+  const ranking = new RankingService();
+  ranking.recordCorrectAnswer('viewer-1', 'Player', 100, '/test-avatar.svg');
+  ranking.recordCorrectAnswer('viewer-1', 'Player', 100);
+
+  assert.equal(ranking.getTop()[0].avatar, '/test-avatar.svg');
+  ranking.recordCorrectAnswer('viewer-2', 'No Avatar', 100);
+  assert.equal(Object.hasOwn(ranking.getTop().find(player => player.id === 'viewer-2'), 'avatar'), false);
+});
+
 test('ranking keeps the configured top 20 entries', () => {
   const ranking = new RankingService();
   for (let i = 1; i <= 25; i++) {

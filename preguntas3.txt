@@ -1,0 +1,17 @@
+ronda: 1
+pregunta: ¿Qué color se obtiene al mezclar azul y amarillo?
+1: Verde
+2: Morado
+3: Naranja
+4: Rojo
+correcta: 1
+dato: Al mezclar azul y amarillo se obtiene verde.
+
+ronda: 2
+pregunta: ¿Cuántos lados tiene un cuadrado?
+1: Tres
+2: Cuatro
+3: Cinco
+4: Seis
+correcta: 2
+dato: Un cuadrado tiene cuatro lados iguales.
