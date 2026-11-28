@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Trivia overlay template</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#111;color:#fff;font:600 3vw/1.25 system-ui,sans-serif}
+    #screen{width:min(100vw,56.25vh);height:100vh;margin:auto;padding:4vh 4vw;display:flex;flex-direction:column;gap:2vh}
+    #title,#counter,#timer,#ranking{padding:1vh 2vw;border:1px solid #777;border-radius:1rem}
+    #question{flex:1;display:grid;place-items:center;text-align:center;font-size:1.35em}
+    #answers{display:grid;grid-template-columns:1fr 1fr;gap:1vh}
+    #answers li{padding:1vh;border:1px solid #777;border-radius:.75rem;list-style:none}
+    #ranking{min-height:10vh}
+  </style>
+</head>
+<body>
+  <main id="screen">
+    <header id="title"></header>
+    <div id="counter"></div>
+    <section id="question"></section>
+    <ol id="answers"></ol>
+    <div id="timer"></div>
+    <section id="ranking" aria-label="Ranking"></section>
+  </main>
+  <script>
+    const session=new URLSearchParams(location.search).get('overlaySession');
+    const elements={
+      title:document.getElementById('title'),counter:document.getElementById('counter'),
+      question:document.getElementById('question'),answers:document.getElementById('answers'),
+      timer:document.getElementById('timer'),ranking:document.getElementById('ranking')
+    };
+    let clock=null,currentState={};
+    function update(state){
+      if(!state)return;
+      currentState={...currentState,...state};
+      state=currentState;
+      const q=state.pregunta;
+      elements.title.textContent=state.configuracion?.tituloJuego||'';
+      elements.counter.textContent=state.counter||(q?`Ronda ${q.ronda||1} · Pregunta ${q.n||1} de ${q.total||1}`:'');
+      elements.question.textContent=q?.texto||'';
+      elements.answers.replaceChildren(...(q?['1','2','3','4'].map(key=>{
+        const item=document.createElement('li');
+        item.textContent=`${key}) ${q.opciones?.[key]||''}`;
+        item.dataset.correct=String(state.reveal?.correcta||'')===key?'true':'false';
+        return item;
+      }):[]));
+      clearInterval(clock);
+      const offset=q&&Number.isFinite(q.ahora)?q.ahora-Date.now():0;
+      const renderTime=()=>{
+        const remaining=state.timerView?state.timerView.seconds
+          : state.pausado&&state.faseAntesPausa==='pregunta'
+          ? state.restanteMs/1000
+          : q?Math.max(0,(q.endsAt-(Date.now()+offset))/1000):0;
+        elements.timer.textContent=remaining?String(Math.ceil(remaining)):'';
+      };
+      renderTime();
+      if(q&&!state.pausado&&state.fase==='pregunta')clock=setInterval(renderTime,100);
+      elements.ranking.textContent=(state.ranking||[]).map(player=>`${player.nombre}: ${player.puntos} pts`).join(' · ');
+    }
+    function destroy(){
+      clearInterval(clock);clock=null;
+      removeEventListener('message',handleMessage);
+      removeEventListener('pagehide',handlePageHide);
+    }
+    window.TriviaOverlay={
+      init:update,update,
+      setTitle:(title,_subtitle)=>update({configuracion:{...(currentState.configuracion||{}),tituloJuego:title}}),
+      setQuestion:(question,counter)=>update({pregunta:{...question,...(counter&&typeof counter==='object'?counter:{})},counter:typeof counter==='string'?counter:''}),
+      setAnswers:(answers,correctOption)=>update({
+        pregunta:{...(currentState.pregunta||{}),opciones:answers},
+        reveal:correctOption?{correcta:String(correctOption)}:currentState.reveal
+      }),
+      setTimer:(seconds,maxSeconds)=>update({timerView:{seconds:Math.max(0,Number(seconds)||0),maxSeconds:Number(maxSeconds)||0}}),
+      setLeaderboard:players=>update({ranking:Array.isArray(players)?players:[]}),
+      updatePlayer:(rank,playerData)=>{
+        if(!playerData)return;
+        const players=[...(currentState.ranking||[])];
+        const existing=players.findIndex(player=>String(player.id)===String(playerData.id));
+        if(existing>=0)players[existing]={...players[existing],...playerData};
+        else players.splice(Math.max(0,Number(rank)-1),0,playerData);
+        update({ranking:players});
+      },
+      destroy
+    };
+    function handleMessage(event){
+      if(event.origin!==location.origin||event.source!==parent)return;
+      const message=event.data;
+      if(!message||message.session!==session)return;
+      try{
+        if(message.type==='trivia-overlay:init'){
+          window.TriviaOverlay.init(message.state);
+          parent.postMessage({type:'trivia-overlay:initialized',session},location.origin);
+        }
+        if(message.type==='trivia-overlay:update')window.TriviaOverlay.update(message.state);
+      }catch(error){
+        parent.postMessage({type:'trivia-overlay:error',session,message:String(error&&error.message||error)},location.origin);
+      }
+    }
+    function handlePageHide(){destroy()}
+    addEventListener('message',handleMessage);
+    addEventListener('pagehide',handlePageHide,{once:true});
+    parent.postMessage({type:'trivia-overlay:ready',session},location.origin);
+  </script>
+</body>
+</html>

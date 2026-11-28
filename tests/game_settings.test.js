@@ -57,6 +57,13 @@ test('changing duration during a paused question resets its remaining time', t =
   engine.start();
   engine.pausar();
 
+  const snapshot = engine.getInitialState();
+  assert.equal(snapshot.fase, 'pausa');
+  assert.equal(snapshot.pausado, true);
+  assert.equal(snapshot.faseAntesPausa, 'pregunta');
+  assert.equal(snapshot.restanteMs, engine.restanteMs);
+  assert.equal(snapshot.pregunta.texto, engine.actual.texto);
+
   assert.equal(engine.actualizarDuracionPregunta(15), true);
   assert.equal(engine.fase, 'pausa');
   assert.equal(engine.restanteMs, 15_000);

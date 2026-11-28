@@ -242,7 +242,7 @@ test('loads the current root and second question banks with their current round 
   assert.deepEqual(repository.load(1).map(round => round.length), [2]);
   assert.deepEqual(repository.load(2).map(round => round.length), [1, 1]);
   assert.deepEqual(repository.load(1).flat().map(question => question.tema), ['Geography', 'General']);
-  assert.equal(repository.load(2).flat().every(question => question.tema === 'General'), true);
+  assert.deepEqual(repository.load(2).flat().map(question => question.tema), ['History', 'General']);
   assert.equal(repository.hasSet(2), true);
   assert.equal(repository.hasSet(3), false);
 });

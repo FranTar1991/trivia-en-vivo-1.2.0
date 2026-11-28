@@ -114,8 +114,24 @@ changes.
     -   Owns one instance's player map, score updates, sorted top list,
         optional avatar URLs, and clear operation. Keep ranking
         instances independent.
--   `public/index.html` (or the actual HTML entry file in the project)
-    -   Browser game display and client-side behavior.
+-   `public/index.html`
+    -   Fullscreen player-display host. It owns the single Socket.IO
+        connection and contains the iframe used to display the active overlay.
+-   `public/overlay-manager.js`
+    -   Owns the category-to-overlay registry, iframe loading and switching,
+        same-origin/session-checked `postMessage` communication, initial state
+        snapshots, and the supported champion-ceremony control message. Unknown
+        or failed category overlays fall back to General.
+-   `public/overlays/general.html` and `public/overlays/general.js`
+    -   The General player presentation and its `window.TriviaOverlay` API.
+        Preserve the existing 9:16 design, SVG artwork, animations, sounds,
+        title, countdown display, answers, ranking, podium, and champion screen.
+        The overlay receives snapshots and updates from the host; it does not
+        connect to Socket.IO or control game timing/scoring.
+-   `public/overlays/README.md` and `public/overlays/templates/overlay-template.html`
+    -   Document the overlay API/state message contract and provide a scaffold
+        for future supplied designs. Only General is currently registered.
+-   The General presentation (`public/overlays/general.html`)
     -   Shows the title, instructions, question, countdown, four answer
         cards, response counts, facts, a live leaderboard with equal-size
         circular avatars, top-three colored avatar rings, stacked names
@@ -135,18 +151,16 @@ changes.
         pills, crown-topped metallic title, magenta instruction strip,
         question and answer column with a trophy pedestal, and a separate
         live ranking panel. Keep the title as plain configurable text.
-    -   The active overlay currently uses only the General presentation,
-        regardless of the question bank's canonical category. Keep
-        category metadata in the question data; do not add category-specific
-        presentation until its separate HTML template is supplied and
-        reviewed. `historia.html` is a History design reference; keep its
-        presentation separate from question text and do not copy sample
-        data.
+    -   The manager currently registers only General, so all question
+        categories display through that presentation. Keep category metadata
+        in question data and register a separate HTML template only after its
+        design is supplied and reviewed. `historia.html` is a History design
+        reference; keep its presentation separate from question text and do
+        not copy sample data.
     -   The countdown circle overlaps the question panel slightly; keep
         its existing elapsed-time ring behavior. Answer cards use layered
         shading, panel corners stay rounded, and a small trophy extends
         above the live-ranking frame.
-    -   Receives game state/events from the server through Socket.IO.
 -   `public/control.html`
     -   Operator panel for simulator/game controls and TikTok connection.
         Includes the live game-title input (35 characters maximum) and
@@ -186,11 +200,10 @@ theme names are not automatically accepted). To add any future theme, add
 its normalized English and Spanish keys mapped to its canonical value in
 `TEMAS` in `src/questions/QuestionRepository.js` and add parser coverage
 in `tests/question_repository.test.js`. The canonical theme is sent with
-each question, but the active player overlay currently always displays the
-General presentation and ignores category metadata. Add category visuals
-only as a separate template based on a supplied and reviewed design; do not
-add them to `public/index.html`. A file using the default theme begins like
-this:
+each question. The overlay manager currently registers only General; future
+category designs should be separate HTML files registered in
+`public/overlay-manager.js`, not added to the host page. A file using the
+default theme begins like this:
 
 ``` text
 tema: General
@@ -326,20 +339,35 @@ in this file.
 
 ## Future visual-theme structure
 
-- Keep one HTML template per supplied visual theme; the existing overlay
-  remains the General template and fallback.
+- Keep one independent HTML file per supplied visual theme. General is the
+  default and fallback at `public/overlays/general.html`.
 - Bind shared live values through named placeholders or stable element
   hooks for title, question, numeric answers, timer, avatars, and ranking.
-- Keep Socket.IO connection and game-state rendering in a shared client
-  runtime so themes provide presentation without copying game behavior.
-- Select the presentation using the active question's canonical `tema`.
-  Preserve the existing parser and question format unless explicitly
-  asked to extend them.
+- Keep Socket.IO in the host and game-state rendering in each presentation's
+  `window.TriviaOverlay` implementation. The centralized manager sends the
+  latest snapshot and event updates without copying game logic.
+- Register the presentation in `public/overlay-manager.js` using the active
+  question's canonical `tema`; preserve the parser and question format unless
+  explicitly asked to extend them.
 - Add a theme only after its HTML reference is supplied and reviewed. Do
   not invent replacement artwork or copy sample questions/player data.
 
 ## Change log
 
+- 2026-11-27: Split the player display into a thin `public/index.html` host,
+  a centralized `public/overlay-manager.js`, and the independent General
+  presentation in `public/overlays/general.html` plus `general.js`. The host
+  keeps the single Socket.IO connection; overlays use the documented
+  `window.TriviaOverlay` API and a validated same-origin, session-token
+  handshake. The manager sends current snapshots, switches only on registered
+  category changes, and falls back to General. Added a reusable overlay
+  scaffold and manager/state tests. Added paused remaining time to the initial
+  state payload for accurate display-only countdown restoration. Game timing,
+  scoring, TikTok integration, and existing visual artwork are unchanged.
+  Checks: full test suite 40/40, changed JavaScript syntax checks,
+  `git diff --check`, and local browser/simulator checks for active question,
+  vote/reveal, and championship-state restoration. Only General is registered,
+  so no separate category HTML page was available for visual testing.
 - 2026-11-27: Migrated answer identifiers from letters to numbers across
   `preguntas.txt`, `server.js`, and `public/index.html`. The question
   parser, chat votes, simulator, answer counts, and reveal payloads now
@@ -532,9 +560,9 @@ in this file.
   bank-level theme per question.
 - 2026-11-27: Removed Geography, History, Football, and other category
   presentation styling from `public/index.html`. The active player overlay
-  now always shows the General design and badge, while category metadata and
-  all SVG assets remain available for future separate overlays. No game
-  behavior or question parsing changed. `git diff --check` passed.
+  now always shows the General design, while category metadata and all SVG
+  assets remain available for future separate overlays. No game behavior or
+  question parsing changed. `git diff --check` passed.
 - 2026-11-27: Updated `QuestionRepository.js` (`normalizarTema` and
   `TEMAS`) and `AGENTS.md` so all themes—current and future—support
   case-insensitive, accent-insensitive, whitespace-normalized matching for

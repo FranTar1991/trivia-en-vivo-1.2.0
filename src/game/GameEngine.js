@@ -71,6 +71,8 @@ class GameEngine {
     return {
       fase: this.fase,
       pausado: this.fase === 'pausa',
+      faseAntesPausa: this.faseAntesPausa,
+      restanteMs: this.fase === 'pausa' ? this.restanteMs : 0,
       pregunta: this.pubQ(),
       reveal: this.ultimo,
       podio: this.ultimoPodio,
