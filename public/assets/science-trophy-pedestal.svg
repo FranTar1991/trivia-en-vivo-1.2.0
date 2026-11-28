@@ -1,0 +1,74 @@
+<svg viewBox="0 0 640 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="sciPedestalAura" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#35f2ff" stop-opacity="0.55"/>
+      <stop offset="48%" stop-color="#35f2ff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#35f2ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sciCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9fbff"/>
+      <stop offset="45%" stop-color="#35f2ff"/>
+      <stop offset="100%" stop-color="#0a7f99"/>
+    </linearGradient>
+    <radialGradient id="sciPlanetGrad" cx=".35" cy=".3">
+      <stop offset="0%" stop-color="#d9b8ff"/>
+      <stop offset="55%" stop-color="#6a35e0"/>
+      <stop offset="100%" stop-color="#1b0b66"/>
+    </radialGradient>
+    <filter id="sciCupGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#35f2ff" flood-opacity="0.7"/>
+    </filter>
+    <filter id="sciPlanetShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.85"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="320" cy="185" rx="235" ry="135" fill="url(#sciPedestalAura)"/>
+  <ellipse cx="320" cy="364" rx="292" ry="22" fill="#b36bff" opacity="0.22"/>
+
+  <!-- Tiered dark-blue & cyan pedestal with neon violet accent ring -->
+  <ellipse cx="320" cy="340" rx="255" ry="24" fill="#070b2a" stroke="url(#sciCyan)" stroke-width="5"/>
+  <ellipse cx="320" cy="322" rx="194" ry="19" fill="#101a55" stroke="url(#sciCyan)" stroke-width="4.2"/>
+  <ellipse cx="320" cy="306" rx="132" ry="14" fill="#1a2a80" stroke="#d9fbff" stroke-width="3.2"/>
+  <ellipse cx="320" cy="343" rx="242" ry="9" fill="none" stroke="#b36bff" stroke-width="3.2" opacity="0.85"/>
+
+  <!-- Left Bubbling Erlenmeyer Flask -->
+  <g transform="translate(88, 178) scale(1.65)">
+    <path d="M23 6H37V28L53 66Q56 75 47 75H13Q4 75 7 66L23 28Z" fill="rgba(53,242,255,.18)" stroke="url(#sciCyan)" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M16 54H44L50 68Q52 72 46 72H14Q8 72 10 68Z" fill="#b36bff"/>
+    <circle cx="26" cy="46" r="3" fill="#d9fbff"/>
+    <circle cx="35" cy="38" r="2" fill="#d9fbff"/>
+    <rect x="20" y="4" width="20" height="5" rx="2" fill="url(#sciCyan)"/>
+  </g>
+
+  <!-- Right Microchip -->
+  <g transform="translate(442, 184) scale(1.25)">
+    <path d="M35 10V25M50 10V25M65 10V25M35 75V90M50 75V90M65 75V90M10 35H25M10 50H25M10 65H25M75 35H90M75 50H90M75 65H90" stroke="url(#sciCyan)" stroke-width="4" stroke-linecap="round"/>
+    <rect x="25" y="25" width="50" height="50" rx="7" fill="#0b1a55" stroke="url(#sciCyan)" stroke-width="4"/>
+    <rect x="39" y="39" width="22" height="22" rx="3" fill="none" stroke="url(#sciCyan)" stroke-width="3"/>
+  </g>
+
+  <!-- Championship Cup with Atom Emblem -->
+  <g transform="translate(215, 34) scale(2.1)" filter="url(#sciCupGlow)">
+    <path d="M24 20C-2 20 0 58 30 62M76 20C102 20 100 58 70 62" fill="none" stroke="url(#sciCyan)" stroke-width="7"/>
+    <path d="M22 8H78V44C78 68 64 82 50 85C36 82 22 68 22 44Z" fill="url(#sciCyan)" stroke="#0a7f99" stroke-width="2"/>
+    <path d="M32 16V44C32 60 40 70 48 75" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/>
+    <rect x="44" y="84" width="12" height="22" fill="url(#sciCyan)"/>
+    <rect x="30" y="104" width="40" height="11" rx="3" fill="url(#sciCyan)"/>
+    <rect x="22" y="115" width="56" height="13" rx="3" fill="#0c6f86"/>
+    <rect x="22" y="115" width="56" height="5" rx="2" fill="#b8f6ff"/>
+    <g fill="none" stroke="#073447" stroke-width="3" opacity=".75">
+      <ellipse cx="50" cy="42" rx="20" ry="8"/>
+      <ellipse cx="50" cy="42" rx="20" ry="8" transform="rotate(60 50 42)"/>
+      <ellipse cx="50" cy="42" rx="20" ry="8" transform="rotate(-60 50 42)"/>
+    </g>
+    <circle cx="50" cy="42" r="4" fill="#073447"/>
+  </g>
+
+  <!-- Ringed Planet beside the pedestal -->
+  <g transform="translate(425, 246) scale(0.95)" filter="url(#sciPlanetShadow)">
+    <ellipse cx="50" cy="52" rx="48" ry="13" transform="rotate(-20 50 52)" fill="none" stroke="#35f2ff" stroke-width="4" opacity=".6"/>
+    <circle cx="50" cy="50" r="28" fill="url(#sciPlanetGrad)"/>
+    <path d="M2 52A48 13 0 0 0 98 52" transform="rotate(-20 50 52)" fill="none" stroke="#35f2ff" stroke-width="4"/>
+  </g>
+</svg>

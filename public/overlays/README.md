@@ -36,6 +36,19 @@ time, current question and server timestamps, reveal data, podium, set result,
 title/duration configuration, leaderboard, and response count. A new overlay
 must render that state without restarting the game.
 
+## Theme document requirements
+
+Use `templates/overlay-template.html` as the structural and message-protocol
+starting point. A supplied design may replace its CSS and rearrange elements,
+but the finished theme must retain the game display and phase hooks used by the
+shared runtime: `hook-title`, `num`, `qbox`, `q`, `timer`, `ring`, `t`, `ans`,
+`cnt`, `fact`, `toast`, `rank`, `rank-player-template`, `pause-banner`,
+`podium`, `champion-screen`, and `champion-player-template`. Keep the display
+readable at a 9:16 phone viewport. Do not add a Socket.IO client or duplicate
+server timing, scoring, or progression. Prefer loading `./general.js`; if a
+theme has its own client code, it must implement the complete interface and
+handshake above.
+
 ## Registering another overlay
 
 1. Add its own HTML file under `public/overlays/`, based on
@@ -44,6 +57,9 @@ must render that state without restarting the game.
 3. Add its path and category spellings to `DEFAULT_OVERLAYS` in
    `public/overlay-manager.js`.
 4. Add browser/simulator coverage for the overlay and category transition.
+5. Verify that the HTML includes the required display/phase hooks, uses the
+   shared runtime contract, and contains no copied sample question or player
+   data from the reference.
 
 Category matching ignores case, accents, and repeated whitespace. Unregistered
 categories load General. The manager keeps an overlay loaded for consecutive

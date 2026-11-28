@@ -16,7 +16,15 @@ function repositoryFor(t, content) {
 
 function canonicalTheme(value) {
   const key = value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
-  return ({ geografia: 'Geography', geography: 'Geography' })[key] || value.trim();
+  return ({
+    geografia: 'Geography', geography: 'Geography',
+    historia: 'History', history: 'History',
+    'ciencia y tecnologia': 'Science and technology', 'science and technology': 'Science and technology',
+    math: 'Mathematics', mathematics: 'Mathematics', matematicas: 'Mathematics',
+    football: 'Football', futbol: 'Football', soccer: 'Football',
+    english: 'English', ingles: 'English',
+    wildlife: 'Wildlife', 'vida salvaje': 'Wildlife', 'vida silvestre': 'Wildlife', fauna: 'Wildlife'
+  })[key] || value.trim();
 }
 
 function previousParser(content) {
@@ -102,7 +110,7 @@ test('allows per-question tema parameter to override the bank theme on individua
 });
 
 test('supports all configured theme labels and falls back to General when omitted', t => {
-  const themes = ['General', 'History', 'Geography', 'Science and technology', 'World records', 'Famous people', 'Countries and capitals', 'Weird facts', 'Mathematics', 'Football'];
+  const themes = ['General', 'History', 'Geography', 'Science and technology', 'World records', 'Famous people', 'Countries and capitals', 'Weird facts', 'Mathematics', 'Football', 'English', 'Wildlife'];
   for (const theme of themes) {
     const repository = repositoryFor(t, `tema: ${theme}\n\nronda: 1\npregunta: ${theme}\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1`);
     assert.equal(repository.load()[0][0].tema, theme);
@@ -123,12 +131,14 @@ test('accepts Spanish, unaccented, and mixed-case tema variations', t => {
     'ronda: 1\ntema: futbol\npregunta: P8\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1',
     'ronda: 1\ntema: FOOTBALL\npregunta: P9\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1',
     'ronda: 1\ntema: soccer\npregunta: P10\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1',
-    'ronda: 1\ntema: Tema desconocido\npregunta: P11\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1'
+    'ronda: 1\ntema: Physics\npregunta: P11\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1',
+    'ronda: 1\ntema: Matemáticas y física\npregunta: P12\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1',
+    'ronda: 1\ntema: Tema desconocido\npregunta: P13\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1'
   ].join('\n\n'));
 
   assert.deepEqual(
     repository.load()[0].map(question => question.tema),
-    ['Geography', 'Geography', 'Geography', 'Geography', 'Mathematics', 'History', 'Football', 'Football', 'Football', 'Football', 'General']
+    ['Geography', 'Geography', 'Geography', 'Geography', 'Mathematics', 'History', 'Football', 'Football', 'Football', 'Football', 'Mathematics', 'Mathematics', 'General']
   );
 });
 
@@ -233,16 +243,38 @@ test('matches the previous parser output for the complete current question bank'
 
   assert.deepEqual(rounds, previousParser(content));
   assert.deepEqual(warnings, []);
-  assert.equal(rounds.flat().length, 2);
-  assert.deepEqual(rounds.flat().map(question => question.tema), ['Geography', 'General']);
+  assert.equal(rounds.flat().length, 4);
+  assert.deepEqual(rounds.flat().map(question => question.tema), ['Science and technology', 'History', 'Mathematics', 'General']);
 });
 
 test('loads the current root and second question banks with their current round counts', () => {
   const repository = new QuestionRepository();
-  assert.deepEqual(repository.load(1).map(round => round.length), [2]);
+  assert.deepEqual(repository.load(1).map(round => round.length), [3, 1]);
   assert.deepEqual(repository.load(2).map(round => round.length), [1, 1]);
-  assert.deepEqual(repository.load(1).flat().map(question => question.tema), ['Geography', 'General']);
+  assert.deepEqual(repository.load(1).flat().map(question => question.tema), ['Science and technology', 'History', 'Mathematics', 'General']);
   assert.deepEqual(repository.load(2).flat().map(question => question.tema), ['History', 'General']);
   assert.equal(repository.hasSet(2), true);
   assert.equal(repository.hasSet(3), false);
+});
+
+test('normalizes English and Inglés theme variations to English', t => {
+  const repository = repositoryFor(t, [
+    'tema: Inglés',
+    '',
+    'ronda: 1\npregunta: Question one\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1',
+    'ronda: 1\ntema:  english \npregunta: Question two\n1: A\n2: B\n3: C\n4: D\ncorrecta: 2'
+  ].join('\n\n'));
+
+  assert.deepEqual(repository.load()[0].map(question => question.tema), ['English', 'English']);
+});
+
+test('normalizes English and Spanish wildlife theme variations to Wildlife', t => {
+  const repository = repositoryFor(t, [
+    'tema: Wildlife', '',
+    'ronda: 1\npregunta: Question one\n1: A\n2: B\n3: C\n4: D\ncorrecta: 1',
+    'ronda: 1\ntema: VIDA SILVESTRE\npregunta: Question two\n1: A\n2: B\n3: C\n4: D\ncorrecta: 2',
+    'ronda: 1\ntema: fauna\npregunta: Question three\n1: A\n2: B\n3: C\n4: D\ncorrecta: 3'
+  ].join('\n\n'));
+
+  assert.deepEqual(repository.load()[0].map(question => question.tema), ['Wildlife', 'Wildlife', 'Wildlife']);
 });

@@ -128,9 +128,61 @@ changes.
         title, countdown display, answers, ranking, podium, and champion screen.
         The overlay receives snapshots and updates from the host; it does not
         connect to Socket.IO or control game timing/scoring.
+-   `public/overlays/history.html`
+    -   The History (`Historia`) player presentation based on the supplied
+        `historia.html` reference (warm sepia/bronze stage, Greek meander
+        border, Cinzel dynamic title flanked by classical column and hourglass,
+        and `public/assets/history-trophy-pedestal.svg`). Reuses `./general.js`
+        for the `window.TriviaOverlay` API and `postMessage` handshake without
+        sample question or player data.
+-   `public/overlays/mathematics.html`
+    -   The Mathematics (`Matemáticas` / `Math` / `Physics` / `Física` /
+        `Matemáticas y física`) player presentation based on the supplied
+        `math_physics.html` reference (slate chalkboard stage, wooden outer
+        frame, Caveat chalk formulas, dynamic title flanked by protractor and
+        pendulum, π answer watermarks, and
+        `public/assets/mathematics-trophy-pedestal.svg`). Reuses `./general.js`
+        for the `window.TriviaOverlay` API and `postMessage` handshake without
+        sample question or player data.
+-   `public/overlays/football.html`
+    -   The Football (`Fútbol` / `Futbol` / `Soccer`) player presentation
+        based on the supplied `futbol.html` reference (green stadium turf
+        stage, floodlights, pitch lines, club escudos, CR7 celebration
+        silhouette, tactical football drawings, laurel-flanked title,
+        `public/assets/football-ball.svg` answer watermarks, and
+        `public/assets/football-trophy-pedestal.svg`). Reuses `./general.js`
+        for the `window.TriviaOverlay` API and `postMessage` handshake without
+        sample question or player data.
+-   `public/overlays/science-technology.html`
+    -   The Science and technology (`Ciencia y tecnología`) player presentation
+        based on the supplied `ciencia_tech.html` reference (deep-space blue
+        grid stage, cyan floodlights, PCB traces, rocket, DNA helix, neural
+        network, satellite, microscope, ringed planet, atom/chip title
+        ornaments, molecular hexagon answer watermarks, and
+        `public/assets/science-trophy-pedestal.svg`). Reuses `./general.js`
+        for the `window.TriviaOverlay` API and `postMessage` handshake without
+        sample question or player data.
+-   `public/overlays/english.html`
+    -   The English (`Inglés`) player presentation based on the supplied
+        `trivia-english.html` reference (navy/crimson/gold Union Jack backdrop,
+        Big Ben, teacup, Playfair Display title flanked by book and `Hi!`
+        speech bubble, `Aa` answer watermarks, and inline `Aa` trophy). Reuses
+        `./general.js` for the `window.TriviaOverlay` API and `postMessage`
+        handshake without sample question or player data.
+-   `public/overlays/wildlife.html`
+    -   The Wildlife (`Vida salvaje` / `Vida silvestre` / `Fauna`) presentation
+        adapted from `trivia-wildlife.html` (green forest/savanna stage, paw
+        and leaf ornaments, animal-track answer watermarks, and gold wildlife
+        trophy). Reuses `./general.js` for the shared API and validated
+        `postMessage` handshake; reference sample questions and players are
+        not used.
 -   `public/overlays/README.md` and `public/overlays/templates/overlay-template.html`
     -   Document the overlay API/state message contract and provide a scaffold
-        for future supplied designs. Only General is currently registered.
+        for future supplied designs. `General`, `History` (`Historia`),
+        `Mathematics` (`Matemáticas` / `Physics`), `Football` (`Fútbol` /
+        `Soccer`), `Science and technology` (`Ciencia y tecnología`),
+        `English` (`Inglés`), and `Wildlife` (`Vida salvaje` /
+        `Vida silvestre` / `Fauna`) are currently registered.
 -   The General presentation (`public/overlays/general.html`)
     -   Shows the title, instructions, question, countdown, four answer
         cards, response counts, facts, a live leaderboard with equal-size
@@ -151,12 +203,18 @@ changes.
         pills, crown-topped metallic title, magenta instruction strip,
         question and answer column with a trophy pedestal, and a separate
         live ranking panel. Keep the title as plain configurable text.
-    -   The manager currently registers only General, so all question
-        categories display through that presentation. Keep category metadata
-        in question data and register a separate HTML template only after its
-        design is supplied and reviewed. `historia.html` is a History design
-        reference; keep its presentation separate from question text and do
-        not copy sample data.
+    -   The manager registers General, History (`public/overlays/history.html`),
+        Mathematics (`public/overlays/mathematics.html`), Football
+        (`public/overlays/football.html`), Science and technology
+        (`public/overlays/science-technology.html`), English
+        (`public/overlays/english.html`), and Wildlife
+        (`public/overlays/wildlife.html`); unregistered question categories
+        still display through General. Keep category metadata in question data
+        and register additional HTML templates only after their design is
+        supplied and reviewed. `historia.html`, `math_physics.html`,
+        `futbol.html`, `ciencia_tech.html`, `trivia-english.html`, and
+        `trivia-wildlife.html` were adapted without copying sample question
+        or player data.
     -   The countdown circle overlaps the question panel slightly; keep
         its existing elapsed-time ring behavior. Answer cards use layered
         shading, panel corners stay rounded, and a small trophy extends
@@ -191,8 +249,9 @@ values are `General`, `History` (`Historia`), `Geography` (`Geografía` /
 `Geografia`), `Science and technology` (`Ciencia y tecnología`),
 `World records` (`Récords mundiales`), `Famous people` (`Personajes famosos`),
 `Countries and capitals` (`Países y capitales`), `Weird facts`
-(`Datos curiosos`), `Mathematics` (`Matemáticas`), and `Football`
-(`Fútbol` / `Futbol` / `Soccer`). Theme parsing is
+(`Datos curiosos`), `Mathematics` (`Matemáticas`), `Football`
+(`Fútbol` / `Futbol` / `Soccer`), `English` (`Inglés` / `Ingles`), and
+`Wildlife` (`Vida salvaje` / `Vida silvestre` / `Fauna`). Theme parsing is
 always case-insensitive, accent-insensitive, and whitespace-normalized,
 accepting both English and Spanish variations for every theme; if `tema:`
 is omitted or unrecognized, the parser falls back to `General` (arbitrary
@@ -200,9 +259,9 @@ theme names are not automatically accepted). To add any future theme, add
 its normalized English and Spanish keys mapped to its canonical value in
 `TEMAS` in `src/questions/QuestionRepository.js` and add parser coverage
 in `tests/question_repository.test.js`. The canonical theme is sent with
-each question. The overlay manager currently registers only General; future
-category designs should be separate HTML files registered in
-`public/overlay-manager.js`, not added to the host page. A file using the
+each question. Registered presentations are listed in
+`public/overlay-manager.js`; future category designs should be separate HTML
+files registered there, not added to the host page. A file using the
 default theme begins like this:
 
 ``` text
@@ -343,6 +402,19 @@ in this file.
   default and fallback at `public/overlays/general.html`.
 - Bind shared live values through named placeholders or stable element
   hooks for title, question, numeric answers, timer, avatars, and ranking.
+- Every new theme HTML must comply with
+  `public/overlays/templates/overlay-template.html` and the contract in
+  `public/overlays/README.md`. It may change the visual arrangement, but must
+  retain hooks for question/counter, timer/ring, answers, response counts,
+  fact, notifications, leaderboard/avatars, pause, round podium, and set
+  champion screens so all phases continue to work.
+- Load `./general.js` for the shared runtime unless the theme provides a fully
+  compatible `window.TriviaOverlay` implementation. Support `init`, `update`,
+  the documented setter methods, `destroy`, and the session-validated
+  ready/init/update message handshake. Theme documents must not connect to
+  Socket.IO or own game timing, scoring, or progression.
+- Keep the presentation legible in a 9:16 phone viewport and do not copy
+  reference sample questions or player names into live templates.
 - Keep Socket.IO in the host and game-state rendering in each presentation's
   `window.TriviaOverlay` implementation. The centralized manager sends the
   latest snapshot and event updates without copying game logic.
@@ -351,6 +423,8 @@ in this file.
   explicitly asked to extend them.
 - Add a theme only after its HTML reference is supplied and reviewed. Do
   not invent replacement artwork or copy sample questions/player data.
+- Register canonical and localized aliases in both the question repository
+  and overlay manager; add parser and overlay category/contract tests.
 
 ## Change log
 
@@ -570,3 +644,27 @@ in this file.
   `GEOGRAPHY`, `Historia`, `Matemáticas`), and documented per-question
   `tema:` overrides across all themes. `tests/question_repository.test.js`
   (13/13) and `git diff --check` passed.
+- 2026-11-27: Created contract-compliant `public/overlays/history.html` and
+  `public/assets/history-trophy-pedestal.svg` from the supplied
+  `historia.html` design reference, reusing `public/overlays/general.js` for
+  the `window.TriviaOverlay` API, `postMessage` handshake, server-driven timer,
+  and all game phases without sample question or player data. Registered
+  `History` / `Historia` in `DEFAULT_OVERLAYS` in `public/overlay-manager.js`
+  and added tests in `tests/overlay_manager.test.js`.
+- 2026-11-27: Created contract-compliant `public/overlays/mathematics.html` and
+  `public/assets/mathematics-trophy-pedestal.svg` from the supplied
+  `math_physics.html` design reference, reusing `public/overlays/general.js`
+  for the `window.TriviaOverlay` API, `postMessage` handshake, server-driven
+  timer, and all game phases without sample question or player data.
+  Registered `Mathematics` / `Matemáticas` / `Physics` / `Física` /
+  `Matemáticas y física` in `QuestionRepository.js` and `DEFAULT_OVERLAYS`
+  in `public/overlay-manager.js`, and added coverage in
+  `tests/overlay_manager.test.js` and `tests/question_repository.test.js`.
+- 2026-11-27: Added English, Science and technology, and Wildlife
+  presentations as independent HTML documents using the shared General
+  runtime. Registered their question categories and localized aliases, with
+  parser and overlay contract coverage. Wildlife is adapted from
+  `trivia-wildlife.html`; its sample questions and player names are not used.
+  Checks: full test suite 43/43, JavaScript syntax checks, `git diff --check`,
+  and a narrow portrait browser rendering check. Live state injection remains
+  covered by the overlay-manager tests.

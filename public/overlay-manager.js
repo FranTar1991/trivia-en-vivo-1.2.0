@@ -4,7 +4,29 @@
   if (root) root.TriviaOverlayManager = api.TriviaOverlayManager;
 })(typeof window === 'undefined' ? globalThis : window, function createOverlayManagerModule() {
   const DEFAULT_OVERLAYS = [
-    { path: '/overlays/general.html', categories: ['General'] }
+    { path: '/overlays/general.html', categories: ['General'] },
+    { path: '/overlays/history.html', categories: ['History', 'Historia'] },
+    {
+      path: '/overlays/mathematics.html',
+      categories: [
+        'Mathematics', 'Matemáticas', 'Matemática', 'Math',
+        'Physics', 'Física', 'Fisica',
+        'Math and physics', 'Mathematics and physics', 'Matemáticas y física'
+      ]
+    },
+    { path: '/overlays/football.html', categories: ['Football', 'Fútbol', 'Futbol', 'Soccer'] },
+    {
+      path: '/overlays/science-technology.html',
+      categories: [
+        'Science and technology', 'Ciencia y tecnología', 'Ciencia y tecnologia',
+        'Science', 'Ciencia', 'Technology', 'Tecnología', 'Tecnologia'
+      ]
+    },
+    { path: '/overlays/english.html', categories: ['English', 'Inglés', 'Ingles'] },
+    {
+      path: '/overlays/wildlife.html',
+      categories: ['Wildlife', 'Vida salvaje', 'Vida silvestre', 'Fauna']
+    }
   ];
 
   function normalizeCategory(value) {

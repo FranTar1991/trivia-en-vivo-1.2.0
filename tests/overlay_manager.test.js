@@ -1,4 +1,6 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const { test } = require('node:test');
 const { TriviaOverlayManager, normalizeCategory } = require('../public/overlay-manager');
 
@@ -161,4 +163,71 @@ test('falls back to General if a registered overlay never completes its ready ha
   await new Promise(resolve => setTimeout(resolve, 25));
   assert.equal(new URL(frame.src).pathname, '/overlays/general.html');
   manager.destroy();
+});
+
+test('registers History, Mathematics, Football, Science and technology, English, and Wildlife in DEFAULT_OVERLAYS with contract-compliant overlays and no sample data', () => {
+  const { manager } = createHarness();
+  assert.equal(manager.resolve('History').path, '/overlays/history.html');
+  assert.equal(manager.resolve('Historia').path, '/overlays/history.html');
+  assert.equal(manager.resolve('  HISTÓRIA  ').path, '/overlays/history.html');
+  assert.equal(manager.resolve('Mathematics').path, '/overlays/mathematics.html');
+  assert.equal(manager.resolve('  MATEMÁTICAS ').path, '/overlays/mathematics.html');
+  assert.equal(manager.resolve('Physics').path, '/overlays/mathematics.html');
+  assert.equal(manager.resolve('Matemáticas y física').path, '/overlays/mathematics.html');
+  assert.equal(manager.resolve('Football').path, '/overlays/football.html');
+  assert.equal(manager.resolve('  FÚTBOL ').path, '/overlays/football.html');
+  assert.equal(manager.resolve('Soccer').path, '/overlays/football.html');
+  assert.equal(manager.resolve('Science and technology').path, '/overlays/science-technology.html');
+  assert.equal(manager.resolve('  CIENCIA Y TECNOLOGÍA ').path, '/overlays/science-technology.html');
+  assert.equal(manager.resolve('English').path, '/overlays/english.html');
+  assert.equal(manager.resolve('  INGLÉS ').path, '/overlays/english.html');
+  assert.equal(manager.resolve('Wildlife').path, '/overlays/wildlife.html');
+  assert.equal(manager.resolve('  VIDA SALVAJE ').path, '/overlays/wildlife.html');
+  assert.equal(manager.resolve('Fauna').path, '/overlays/wildlife.html');
+  assert.equal(manager.resolve('Geography').path, '/overlays/general.html');
+  manager.destroy();
+
+  const overlayChecks = [
+    {
+      file: 'history.html',
+      forbidden: ['HISTORIA UNIVERSAL', 'Cristóbal Colón', '1453', 'Alex23', 'Carito']
+    },
+    {
+      file: 'mathematics.html',
+      forbidden: ['MATEMÁTICAS Y FÍSICA', 'número π', '2.14', '3.14', 'Alex23', 'Carito']
+    },
+    {
+      file: 'football.html',
+      forbidden: ['TRIVIA DE FÚTBOL', 'Mundiales de fútbol', 'Brasil', 'Alex23', 'Carito']
+    },
+    {
+      file: 'science-technology.html',
+      forbidden: ['CIENCIA Y TECNOLOGÍA', 'sistema solar', 'Júpiter', 'Saturno', 'Alex23', 'Carito']
+    },
+    {
+      file: 'english.html',
+      forbidden: ['Alex23', 'Carito']
+    },
+    {
+      file: 'wildlife.html',
+      forbidden: ['ANIMALES SALVAJES', '¿Qué animal', 'Alex23', 'Carito']
+    }
+  ];
+  for (const { file, forbidden } of overlayChecks) {
+    const filePath = path.join(__dirname, '..', 'public', 'overlays', file);
+    const html = fs.readFileSync(filePath, 'utf8');
+    for (const requiredId of [
+      'id="hook-title"', 'id="num"', 'id="qbox"', 'id="q"',
+      'id="timer"', 'id="ring"', 'id="t"', 'id="ans"',
+      'id="cnt"', 'id="fact"', 'id="toast"', 'id="rank"',
+      'id="rank-player-template"', 'id="pause-banner"',
+      'id="podium"', 'id="champion-screen"', 'id="champion-player-template"'
+    ]) {
+      assert.ok(html.includes(requiredId), `${file} is missing ${requiredId}`);
+    }
+    assert.ok(html.includes('<script src="./general.js"></script>'));
+    for (const sampleText of forbidden) {
+      assert.equal(html.includes(sampleText), false, `${file} must not contain sample data: ${sampleText}`);
+    }
+  }
 });

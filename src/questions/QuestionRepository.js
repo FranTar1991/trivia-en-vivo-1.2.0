@@ -20,9 +20,22 @@ const TEMAS = new Map([
   ['datos curiosos', 'Weird facts'],
   ['mathematics', 'Mathematics'],
   ['matematicas', 'Mathematics'],
+  ['matematica', 'Mathematics'],
+  ['math', 'Mathematics'],
+  ['physics', 'Mathematics'],
+  ['fisica', 'Mathematics'],
+  ['math and physics', 'Mathematics'],
+  ['mathematics and physics', 'Mathematics'],
+  ['matematicas y fisica', 'Mathematics'],
   ['football', 'Football'],
   ['futbol', 'Football'],
-  ['soccer', 'Football']
+  ['soccer', 'Football'],
+  ['english', 'English'],
+  ['ingles', 'English'],
+  ['wildlife', 'Wildlife'],
+  ['vida salvaje', 'Wildlife'],
+  ['vida silvestre', 'Wildlife'],
+  ['fauna', 'Wildlife']
 ]);
 
 function normalizarTema(valor) {
