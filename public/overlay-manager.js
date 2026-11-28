@@ -27,7 +27,8 @@
       path: '/overlays/wildlife.html',
       categories: ['Wildlife', 'Vida salvaje', 'Vida silvestre', 'Fauna']
     },
-    { path: '/overlays/human-body.html', categories: ['Human body', 'Cuerpo humano', 'Cuerpo'] }
+    { path: '/overlays/human-body.html', categories: ['Human body', 'Cuerpo humano', 'Cuerpo'] },
+    { path: '/overlays/countries-capitals.html', categories: ['Countries and capitals', 'Países y capitales', 'Paises y capitales'] }
   ];
 
   function normalizeCategory(value) {
@@ -119,7 +120,8 @@
       locationObject = windowObject.location,
       overlays = DEFAULT_OVERLAYS,
       onError = () => {},
-      loadTimeoutMs = 8000
+      loadTimeoutMs = 8000,
+      exitTransitionMs = 650
     }) {
       if (!frame || !socket) throw new TypeError('Overlay manager needs an iframe and a Socket.IO client.');
       this.frame = frame;
@@ -129,6 +131,7 @@
       this.overlays = overlays;
       this.onError = onError;
       this.loadTimeoutMs = loadTimeoutMs;
+      this.exitTransitionMs = exitTransitionMs;
       this.state = initialState();
       this.currentCategory = null;
       this.currentPath = null;
@@ -139,6 +142,7 @@
       this.stateVersion = 0;
       this.sentVersion = 0;
       this.loadTimer = null;
+      this.pendingSwitchTimer = null;
       this.destroyed = false;
 
       this.handleMessage = this.handleMessage.bind(this);
@@ -179,6 +183,7 @@
 
     handleGameEvent(name, payload) {
       if (this.destroyed) return;
+      const hadQuestion = Boolean(this.state && this.state.pregunta);
       if (name !== 'bienvenida') {
         this.state = reduceState(this.state, name, payload || {});
         this.stateVersion++;
@@ -186,14 +191,34 @@
       const requested = this.state.pregunta && this.state.pregunta.tema || 'General';
       const resolved = this.resolve(requested);
       if (resolved.key !== this.currentCategory || resolved.path !== this.currentPath) {
+        if (name === 'pregunta' && hadQuestion && this.ready && this.initialized && this.exitTransitionMs > 0) {
+          this.scheduleOverlaySwitch();
+          return;
+        }
         this.loadOverlay(resolved.key, resolved.path);
         return;
       }
+      this.clearPendingSwitch();
       if (this.ready) this.postUpdate(name, payload);
+    }
+
+    scheduleOverlaySwitch() {
+      this.clearPendingSwitch();
+      this.postUpdate('pregunta_salida', null);
+      this.pendingSwitchTimer = setTimeout(() => {
+        this.pendingSwitchTimer = null;
+        if (this.destroyed) return;
+        const requested = this.state.pregunta && this.state.pregunta.tema || 'General';
+        const resolved = this.resolve(requested);
+        if (resolved.key !== this.currentCategory || resolved.path !== this.currentPath) {
+          this.loadOverlay(resolved.key, resolved.path);
+        }
+      }, this.exitTransitionMs);
     }
 
     loadOverlay(category, path) {
       if (this.destroyed) return;
+      this.clearPendingSwitch();
       this.clearLoadTimer();
       this.currentCategory = category;
       this.currentPath = path;
@@ -290,9 +315,15 @@
       this.loadTimer = null;
     }
 
+    clearPendingSwitch() {
+      if (this.pendingSwitchTimer) clearTimeout(this.pendingSwitchTimer);
+      this.pendingSwitchTimer = null;
+    }
+
     destroy() {
       if (this.destroyed) return;
       this.destroyed = true;
+      this.clearPendingSwitch();
       this.clearLoadTimer();
       this.window.removeEventListener('message', this.handleMessage);
       this.frame.removeEventListener('load', this.handleLoad);

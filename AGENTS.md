@@ -130,11 +130,12 @@ changes.
         connect to Socket.IO or control game timing/scoring.
 -   `public/overlays/history.html`
     -   The History (`Historia`) player presentation based on the supplied
-        `historia.html` reference (warm sepia/bronze stage, Greek meander
-        border, Cinzel dynamic title flanked by classical column and hourglass,
-        and `public/assets/history-trophy-pedestal.svg`). Reuses `./general.js`
-        for the `window.TriviaOverlay` API and `postMessage` handshake without
-        sample question or player data.
+        `trivia-history.html` reference (warm sepia/bronze stage, Parthenon &
+        Roman arches backdrop with historical dates, Cinzel Decorative dynamic
+        title flanked by classical column and scroll, Roman numeral `I`–`IV`
+        answer watermarks, and inline `Ω` trophy). Reuses `./general.js` for the
+        `window.TriviaOverlay` API and `postMessage` handshake without sample
+        question or player data.
 -   `public/overlays/mathematics.html`
     -   The Mathematics (`Matemáticas` / `Math` / `Physics` / `Física` /
         `Matemáticas y física`) player presentation based on the supplied
@@ -146,13 +147,11 @@ changes.
         sample question or player data.
 -   `public/overlays/football.html`
     -   The Football (`Fútbol` / `Futbol` / `Soccer`) player presentation
-        based on the supplied `futbol.html` reference (green stadium turf
-        stage, floodlights, pitch lines, club escudos, CR7 celebration
-        silhouette, tactical football drawings, laurel-flanked title,
-        `public/assets/football-ball.svg` answer watermarks, and
-        `public/assets/football-trophy-pedestal.svg`). Reuses `./general.js`
-        for the `window.TriviaOverlay` API and `postMessage` handshake without
-        sample question or player data.
+        adapted from the latest supplied `trivia-futbol.html` design (green
+        stadium stage, pitch lines, club crests, football ornaments, and
+        crowd/stadium artwork). Reuses `./general.js` for the shared
+        `window.TriviaOverlay` API and `postMessage` handshake; live question
+        and player data are supplied by game state.
 -   `public/overlays/science-technology.html`
     -   The Science and technology (`Ciencia y tecnología`) player presentation
         based on the supplied `ciencia_tech.html` reference (deep-space blue
@@ -176,6 +175,13 @@ changes.
         trophy). Reuses `./general.js` for the shared API and validated
         `postMessage` handshake; reference sample questions and players are
         not used.
+-   `public/overlays/countries-capitals.html`
+    -   The Countries and capitals (`Países y capitales`) player presentation
+        based on the supplied `trivia-countries-capitals.html` reference (deep
+        ocean-blue stage with world globe and flagged capital pins, Cinzel
+        dynamic title flanked by flag and pin ornaments, star answer watermarks,
+        and inline star trophy). Reuses `./general.js` for the `window.TriviaOverlay`
+        API and `postMessage` handshake without sample question or player data.
 -   `public/overlays/human-body.html`
     -   The Human body (`Cuerpo humano` / `Cuerpo`) presentation adapted from
         `trivia-human-body.html`, reusing `./general.js` and the common
@@ -212,12 +218,14 @@ changes.
         (`public/overlays/football.html`), Science and technology
         (`public/overlays/science-technology.html`), English
         (`public/overlays/english.html`), Wildlife
-        (`public/overlays/wildlife.html`), and Human body
-        (`public/overlays/human-body.html`); unregistered question categories
+        (`public/overlays/wildlife.html`), Human body
+        (`public/overlays/human-body.html`), and Countries and capitals
+        (`public/overlays/countries-capitals.html`); unregistered question categories
         still display through General. Keep category metadata in question data
         and register additional HTML templates only after their design is
-        supplied and reviewed. `historia.html`, `math_physics.html`,
-        `futbol.html`, `ciencia_tech.html`, `trivia-english.html`, and
+        supplied and reviewed. `historia.html`, `trivia-history.html`,
+        `math_physics.html`, `futbol.html`, `trivia-futbol.html`,
+        `ciencia_tech.html`, `trivia-english.html`, and
         `trivia-wildlife.html` were adapted without copying sample question
         or player data.
     -   The countdown circle overlaps the question panel slightly; keep
@@ -681,6 +689,18 @@ in this file.
   background labels). Registered `Human body`, `Cuerpo humano`, and `Cuerpo` in
   `QuestionRepository.js` and `DEFAULT_OVERLAYS` in `public/overlay-manager.js`,
   and added coverage in `tests/overlay_manager.test.js`.
+- 2026-11-27: Added Countries and capitals (`Países y capitales`) presentation
+  from the supplied `trivia-countries-capitals.html` reference and registered
+  it in `DEFAULT_OVERLAYS` in `public/overlay-manager.js` with contract and
+  category-resolution coverage in `tests/overlay_manager.test.js`.
+- 2026-11-27: Fixed question-exit sound/animation when switching between
+  category overlays by sending `pregunta_salida` to the active overlay and
+  waiting `650 ms` before loading the next category overlay.
+- 2026-11-27: Updated `public/overlays/history.html` from the supplied
+  `trivia-history.html` reference (Parthenon & Roman arches backdrop, Cinzel
+  Decorative title with column/scroll ornaments, Roman numeral `I`–`IV` answer
+  watermarks, and inline `Ω` trophy) while keeping the existing `History` /
+  `Historia` registration and `./general.js` runtime.
 - 2026-11-27: Replaced the root bank with one round containing one question
   for each of the 13 supported categories and removed the old Set 2 bank.
   The new bank was compared against the available existing question banks;
@@ -688,3 +708,7 @@ in this file.
   not provide a complete history for older sessions, so uniqueness beyond
   those banks cannot be guaranteed. Parser coverage now checks the bank and
   that the next set is absent.
+- 2026-11-27: Replaced `public/overlays/football.html` with the supplied
+  `trivia-futbol.html` presentation while retaining the shared `general.js`
+  runtime, phase hooks, and host/iframe message protocol. Focused overlay and
+  simulator tests, inline-script syntax, and diff checks passed.

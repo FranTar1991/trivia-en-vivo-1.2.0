@@ -316,12 +316,20 @@ function iniciarReloj(p){
  },100);
 }
 
+function animarSalidaPregunta(){
+ if(!$('ans').children.length)return false;
+ play('nueva');
+ $('qbox').className='out';
+ [...$('ans').children].forEach((e,i)=>{e.style.animation='fuera .5s '+i*.06+'s ease-in forwards'});
+ return true;
+}
+
 async function pregunta(p,anim=true){
  ocultarPodio();
  ocultarCampeonesSet();
  if(p&&p.n===1)ranking([]);
  off=p.ahora-Date.now();cur=p;last=-1;clearInterval(loop);
- if(anim&&$('ans').children.length){play('nueva');$('qbox').className='out';[...$('ans').children].forEach((e,i)=>{e.style.animation='fuera .5s '+i*.06+'s ease-in forwards'});await sl(650)}
+ if(anim&&animarSalidaPregunta())await sl(650);
  pintar(p);$('cnt').textContent='';$('fact').classList.remove('show');$('fact').textContent='';$('timer').classList.remove('hurry');$('ans').classList.add('ticking');
  iniciarReloj(p);
 }
@@ -405,6 +413,7 @@ function updateOverlay(state){
  switch(event.name){
   case 'estado':renderSnapshot(state);break;
   case 'pregunta':pregunta(event.payload||state.pregunta);break;
+  case 'pregunta_salida':animarSalidaPregunta();break;
   case 'reanudar_pregunta':{
    const data=event.payload||{};
    if(!cur||!data.endsAt)return;

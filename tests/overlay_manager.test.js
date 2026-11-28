@@ -165,7 +165,32 @@ test('falls back to General if a registered overlay never completes its ready ha
   manager.destroy();
 });
 
-test('registers History, Mathematics, Football, Science and technology, English, Wildlife, and Human body in DEFAULT_OVERLAYS with contract-compliant overlays and no sample data', () => {
+test('plays exit transition before switching from an initialized question to another category', async () => {
+  const { manager, frame, socket, windowObject } = createHarness({ overlays: overlayList, exitTransitionMs: 15 });
+  socket.receive('estado', {
+    fase: 'pregunta',
+    pregunta: { tema: 'General', texto: 'Primera', n: 1, total: 2, segundos: 20, endsAt: 50000, ahora: 30000, opciones: {} },
+    ranking: [],
+    configuracion: {}
+  });
+  frame.ready(windowObject, windowObject.location.origin);
+  frame.initialized(windowObject, windowObject.location.origin);
+
+  socket.receive('pregunta', {
+    tema: 'History', texto: 'Segunda', n: 2, total: 2, segundos: 20, endsAt: 70000, ahora: 50000, opciones: {}
+  });
+  const exitMessage = frame.messages.at(-1).message;
+  assert.equal(exitMessage.type, 'trivia-overlay:update');
+  assert.equal(exitMessage.event.name, 'pregunta_salida');
+  assert.equal(frame.loadCount, 1);
+
+  await new Promise(resolve => setTimeout(resolve, 30));
+  assert.equal(frame.loadCount, 2);
+  assert.equal(new URL(frame.src).pathname, '/overlays/history.html');
+  manager.destroy();
+});
+
+test('registers History, Mathematics, Football, Science and technology, English, Wildlife, Human body, and Countries and capitals in DEFAULT_OVERLAYS with contract-compliant overlays and no sample data', () => {
   const { manager } = createHarness();
   assert.equal(manager.resolve('History').path, '/overlays/history.html');
   assert.equal(manager.resolve('Historia').path, '/overlays/history.html');
@@ -187,6 +212,8 @@ test('registers History, Mathematics, Football, Science and technology, English,
   assert.equal(manager.resolve('Human body').path, '/overlays/human-body.html');
   assert.equal(manager.resolve('  CUERPO HUMANO ').path, '/overlays/human-body.html');
   assert.equal(manager.resolve('Cuerpo').path, '/overlays/human-body.html');
+  assert.equal(manager.resolve('Countries and capitals').path, '/overlays/countries-capitals.html');
+  assert.equal(manager.resolve('  PAÍSES Y CAPITALES ').path, '/overlays/countries-capitals.html');
   assert.equal(manager.resolve('Geography').path, '/overlays/general.html');
   manager.destroy();
 
@@ -217,6 +244,10 @@ test('registers History, Mathematics, Football, Science and technology, English,
     },
     {
       file: 'human-body.html',
+      forbidden: ['Alex23', 'Carito']
+    },
+    {
+      file: 'countries-capitals.html',
       forbidden: ['Alex23', 'Carito']
     }
   ];
