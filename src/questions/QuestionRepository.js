@@ -35,7 +35,10 @@ const TEMAS = new Map([
   ['wildlife', 'Wildlife'],
   ['vida salvaje', 'Wildlife'],
   ['vida silvestre', 'Wildlife'],
-  ['fauna', 'Wildlife']
+  ['fauna', 'Wildlife'],
+  ['human body', 'Human body'],
+  ['cuerpo humano', 'Human body'],
+  ['cuerpo', 'Human body']
 ]);
 
 function normalizarTema(valor) {

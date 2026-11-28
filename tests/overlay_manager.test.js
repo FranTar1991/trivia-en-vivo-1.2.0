@@ -165,7 +165,7 @@ test('falls back to General if a registered overlay never completes its ready ha
   manager.destroy();
 });
 
-test('registers History, Mathematics, Football, Science and technology, English, and Wildlife in DEFAULT_OVERLAYS with contract-compliant overlays and no sample data', () => {
+test('registers History, Mathematics, Football, Science and technology, English, Wildlife, and Human body in DEFAULT_OVERLAYS with contract-compliant overlays and no sample data', () => {
   const { manager } = createHarness();
   assert.equal(manager.resolve('History').path, '/overlays/history.html');
   assert.equal(manager.resolve('Historia').path, '/overlays/history.html');
@@ -184,6 +184,9 @@ test('registers History, Mathematics, Football, Science and technology, English,
   assert.equal(manager.resolve('Wildlife').path, '/overlays/wildlife.html');
   assert.equal(manager.resolve('  VIDA SALVAJE ').path, '/overlays/wildlife.html');
   assert.equal(manager.resolve('Fauna').path, '/overlays/wildlife.html');
+  assert.equal(manager.resolve('Human body').path, '/overlays/human-body.html');
+  assert.equal(manager.resolve('  CUERPO HUMANO ').path, '/overlays/human-body.html');
+  assert.equal(manager.resolve('Cuerpo').path, '/overlays/human-body.html');
   assert.equal(manager.resolve('Geography').path, '/overlays/general.html');
   manager.destroy();
 
@@ -211,6 +214,10 @@ test('registers History, Mathematics, Football, Science and technology, English,
     {
       file: 'wildlife.html',
       forbidden: ['ANIMALES SALVAJES', '¿Qué animal', 'Alex23', 'Carito']
+    },
+    {
+      file: 'human-body.html',
+      forbidden: ['Alex23', 'Carito']
     }
   ];
   for (const { file, forbidden } of overlayChecks) {

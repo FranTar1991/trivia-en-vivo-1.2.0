@@ -1,43 +1,131 @@
-tema: ciencia y tecnologia
-
-ronda: 1
-pregunta: ¿Cuánto es 2 + 2?
-1: 3
-2: 4
-3: 5
-4: 6
-correcta: 2
-dato: Al sumar dos y dos obtenemos cuatro.
-
-tema: Historia
-
-ronda: 1
-pregunta: ¿Qué color se obtiene al mezclar azul y amarillo?
-1: Verde
-2: Morado
-3: Naranja
-4: Rojo
-correcta: 1
-dato: Al mezclar azul y amarillo se obtiene verde.
-
-tema: Math
-
-ronda: 1
-pregunta: ¿Qué color se obtiene al mezclar azul y amarillo?
-1: Verde
-2: Morado
-3: Naranja
-4: Rojo
-correcta: 1
-dato: Al mezclar azul y amarillo se obtiene verde.
-
 tema: General
 
-ronda: 2
-pregunta: ¿Cuántos lados tiene un cuadrado?
-1: Tres
-2: Cuatro
-3: Cinco
-4: Seis
+ronda: 1
+tema: General
+pregunta: En un semáforo, ¿qué color indica que hay que detenerse?
+1: Verde
+2: Amarillo
+3: Rojo
+4: Azul
+correcta: 3
+dato: La luz roja indica que los vehículos deben detenerse.
+
+ronda: 1
+tema: History
+pregunta: ¿En qué año llegó Cristóbal Colón a América?
+1: 1492
+2: 1510
+3: 1453
+4: 1607
+correcta: 1
+dato: La expedición de Colón llegó al Caribe en 1492.
+
+ronda: 1
+tema: Geography
+pregunta: ¿Qué cordillera se extiende a lo largo del oeste de Sudamérica?
+1: Los Alpes
+2: Los Andes
+3: El Himalaya
+4: Los Urales
 correcta: 2
-dato: Un cuadrado tiene cuatro lados iguales.
+dato: La cordillera de los Andes recorre el borde occidental de Sudamérica.
+
+ronda: 1
+tema: Science and technology
+pregunta: ¿Qué órgano celular convierte la luz solar en energía química durante la fotosíntesis?
+1: El núcleo
+2: La mitocondria
+3: El cloroplasto
+4: El ribosoma
+correcta: 3
+dato: La fotosíntesis ocurre principalmente en los cloroplastos de las células vegetales.
+
+ronda: 1
+tema: World records
+pregunta: ¿Cuál es la montaña más alta del mundo sobre el nivel del mar?
+1: K2
+2: Aconcagua
+3: Denali
+4: Everest
+correcta: 4
+dato: El Everest alcanza aproximadamente 8.849 metros sobre el nivel del mar.
+
+ronda: 1
+tema: Famous people
+pregunta: ¿A qué cantante se le conoce como el “Rey del Pop”?
+1: Freddie Mercury
+2: Michael Jackson
+3: Elvis Presley
+4: Elton John
+correcta: 2
+dato: Michael Jackson recibió ampliamente el apodo de “Rey del Pop”.
+
+ronda: 1
+tema: Countries and capitals
+pregunta: ¿Cuál es la capital de Canadá?
+1: Toronto
+2: Vancouver
+3: Ottawa
+4: Montreal
+correcta: 3
+dato: Ottawa es la capital federal de Canadá.
+
+ronda: 1
+tema: Weird facts
+pregunta: ¿Cuántos corazones tiene normalmente un pulpo?
+1: Uno
+2: Dos
+3: Tres
+4: Cuatro
+correcta: 3
+dato: Los pulpos tienen tres corazones: dos bombean sangre a las branquias y uno al resto del cuerpo.
+
+ronda: 1
+tema: Mathematics
+pregunta: ¿Cuánto es 12 multiplicado por 8?
+1: 86
+2: 96
+3: 108
+4: 92
+correcta: 2
+dato: Doce grupos de ocho suman noventa y seis.
+
+ronda: 1
+tema: Football
+pregunta: ¿Cuántos jugadores de cada equipo comienzan normalmente un partido de fútbol en la cancha?
+1: 9
+2: 10
+3: 11
+4: 12
+correcta: 3
+dato: En el fútbol asociación, cada equipo inicia con once jugadores en el campo.
+
+ronda: 1
+tema: English
+pregunta: ¿Cuál es el plural correcto de “child” en inglés?
+1: Childs
+2: Childes
+3: Children
+4: Childrens
+correcta: 3
+dato: “Children” es el plural irregular de “child”.
+
+ronda: 1
+tema: Wildlife
+pregunta: ¿Cuál es el animal más grande que vive actualmente en la Tierra?
+1: El elefante africano
+2: La jirafa
+3: El tiburón ballena
+4: La ballena azul
+correcta: 4
+dato: La ballena azul es el animal más grande conocido que vive actualmente.
+
+ronda: 1
+tema: Human body
+pregunta: ¿Cuántos huesos tiene normalmente el esqueleto de una persona adulta?
+1: 186
+2: 206
+3: 226
+4: 246
+correcta: 2
+dato: El esqueleto adulto suele tener 206 huesos; el número puede variar ligeramente entre personas.

@@ -26,7 +26,8 @@
     {
       path: '/overlays/wildlife.html',
       categories: ['Wildlife', 'Vida salvaje', 'Vida silvestre', 'Fauna']
-    }
+    },
+    { path: '/overlays/human-body.html', categories: ['Human body', 'Cuerpo humano', 'Cuerpo'] }
   ];
 
   function normalizeCategory(value) {

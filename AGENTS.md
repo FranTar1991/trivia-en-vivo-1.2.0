@@ -176,13 +176,17 @@ changes.
         trophy). Reuses `./general.js` for the shared API and validated
         `postMessage` handshake; reference sample questions and players are
         not used.
+-   `public/overlays/human-body.html`
+    -   The Human body (`Cuerpo humano` / `Cuerpo`) presentation adapted from
+        `trivia-human-body.html`, reusing `./general.js` and the common
+        session-validated overlay protocol.
 -   `public/overlays/README.md` and `public/overlays/templates/overlay-template.html`
     -   Document the overlay API/state message contract and provide a scaffold
         for future supplied designs. `General`, `History` (`Historia`),
         `Mathematics` (`Matemáticas` / `Physics`), `Football` (`Fútbol` /
         `Soccer`), `Science and technology` (`Ciencia y tecnología`),
-        `English` (`Inglés`), and `Wildlife` (`Vida salvaje` /
-        `Vida silvestre` / `Fauna`) are currently registered.
+        `English` (`Inglés`), `Wildlife` (`Vida salvaje` / `Vida silvestre` /
+        `Fauna`), and Human body (`Cuerpo humano` / `Cuerpo`) are registered.
 -   The General presentation (`public/overlays/general.html`)
     -   Shows the title, instructions, question, countdown, four answer
         cards, response counts, facts, a live leaderboard with equal-size
@@ -207,8 +211,9 @@ changes.
         Mathematics (`public/overlays/mathematics.html`), Football
         (`public/overlays/football.html`), Science and technology
         (`public/overlays/science-technology.html`), English
-        (`public/overlays/english.html`), and Wildlife
-        (`public/overlays/wildlife.html`); unregistered question categories
+        (`public/overlays/english.html`), Wildlife
+        (`public/overlays/wildlife.html`), and Human body
+        (`public/overlays/human-body.html`); unregistered question categories
         still display through General. Keep category metadata in question data
         and register additional HTML templates only after their design is
         supplied and reviewed. `historia.html`, `math_physics.html`,
@@ -251,7 +256,8 @@ values are `General`, `History` (`Historia`), `Geography` (`Geografía` /
 `Countries and capitals` (`Países y capitales`), `Weird facts`
 (`Datos curiosos`), `Mathematics` (`Matemáticas`), `Football`
 (`Fútbol` / `Futbol` / `Soccer`), `English` (`Inglés` / `Ingles`), and
-`Wildlife` (`Vida salvaje` / `Vida silvestre` / `Fauna`). Theme parsing is
+`Wildlife` (`Vida salvaje` / `Vida silvestre` / `Fauna`), and `Human body`
+(`Cuerpo humano` / `Cuerpo`). Theme parsing is
 always case-insensitive, accent-insensitive, and whitespace-normalized,
 accepting both English and Spanish variations for every theme; if `tema:`
 is omitted or unrecognized, the parser falls back to `General` (arbitrary
@@ -668,3 +674,17 @@ in this file.
   Checks: full test suite 43/43, JavaScript syntax checks, `git diff --check`,
   and a narrow portrait browser rendering check. Live state injection remains
   covered by the overlay-manager tests.
+- 2026-11-27: Added Human body (`Cuerpo humano`) presentation from the supplied
+  `trivia-human-body.html` reference (deep-purple/pink stage, heartbeat ECG
+  line, DNA helix and heart ornaments, `♥` answer watermarks, heart trophy
+  pedestal with ECG, floating biometric dust particles, and `72 BPM` / `O₂ 98%`
+  background labels). Registered `Human body`, `Cuerpo humano`, and `Cuerpo` in
+  `QuestionRepository.js` and `DEFAULT_OVERLAYS` in `public/overlay-manager.js`,
+  and added coverage in `tests/overlay_manager.test.js`.
+- 2026-11-27: Replaced the root bank with one round containing one question
+  for each of the 13 supported categories and removed the old Set 2 bank.
+  The new bank was compared against the available existing question banks;
+  exact repeated question text was not found. The available project files do
+  not provide a complete history for older sessions, so uniqueness beyond
+  those banks cannot be guaranteed. Parser coverage now checks the bank and
+  that the next set is absent.
