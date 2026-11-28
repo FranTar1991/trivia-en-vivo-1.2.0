@@ -232,6 +232,7 @@ function ranking(r){
   syncRankScroll();
   return;
  }
+ ul.querySelector('.vacio')?.remove();
  const keys=list.map((player,index)=>player.id!=null?String(player.id):`name:${player.nombre||'participante'}:${index}`);
  const orderUnchanged=keys.length===previousRankOrder.length&&keys.every((key,index)=>key===previousRankOrder[index]);
  const existing=new Map([...ul.querySelectorAll('li[data-player-key]')].map(item=>[item.dataset.playerKey,item]));
@@ -286,7 +287,11 @@ function pintar(p){
  const rTxt=(p.totalRondas&&p.totalRondas>1)?`Ronda ${p.ronda}/${p.totalRondas} · `:'';
  $('num').textContent=`${rTxt}Pregunta ${p.n} de ${p.total}`;
  const q=$('q');q.textContent=p.texto;
- q.style.fontSize='calc(var(--u)*'+(p.texto.length>110?3.8:p.texto.length>75?4.3:p.texto.length>50?4.7:5.25)+')';
+ let questionSize=5.1;
+ q.style.fontSize=`calc(var(--u)*${questionSize})`;
+ const questionBox=$('qbox'),boxStyle=getComputedStyle(questionBox);
+ const availableHeight=questionBox.clientHeight-parseFloat(boxStyle.paddingTop)-parseFloat(boxStyle.paddingBottom);
+ while(q.scrollHeight>availableHeight+1&&questionSize>2.4){questionSize=Math.max(2.4,questionSize-.15);q.style.fontSize=`calc(var(--u)*${questionSize})`}
 
  const vals=L.split('').map(k=>(p.opciones[k]||'').length);
  const maxLen=Math.max(...vals,0);
@@ -337,10 +342,20 @@ async function pregunta(p,anim=true){
 function aplicarConfiguracionJuego(configuracion){
  if(!configuracion||typeof configuracion.tituloJuego!=='string')return;
  const titulo=configuracion.tituloJuego;
- const title=titulo.trim()||'TRIVIA EN VIVO';
- const titleSize=Math.max(5,Math.min(7.8,188/Math.max(Array.from(title).length,1)));
- $('hook-title').textContent=title;
- $('hook-title').style.fontSize=`calc(var(--u)*${titleSize})`;
+ const gameTitle=titulo.trim()||'TRIVIA EN VIVO';
+ const category=document.documentElement.dataset.category||'General';
+ const title=/\bde$/i.test(gameTitle)?`${gameTitle} ${category}?`:`${gameTitle} · ${category}`;
+ const heading=$('hook-title');
+ let titleSize=Math.max(4.4,Math.min(7.3,280/Math.max(Array.from(title).length,1)));
+ heading.textContent=title;
+ heading.setAttribute('aria-label',title);
+ const titleFits=()=>{
+  const range=document.createRange();range.selectNodeContents(heading);
+  const lines=new Set(Array.from(range.getClientRects(),rect=>Math.round(rect.top)));
+  return lines.size<=2&&heading.scrollHeight<=heading.clientHeight+1;
+ };
+ heading.style.fontSize=`calc(var(--u)*${titleSize})`;
+ while(!titleFits()&&titleSize>4.4){titleSize=Math.max(4.4,titleSize-.15);heading.style.fontSize=`calc(var(--u)*${titleSize})`}
 }
 
 function revelar(v){
@@ -352,14 +367,17 @@ function revelar(v){
   if(ok)e.querySelector('.box').style.backgroundColor='#1fcf55';
   e.querySelector('.pc').textContent=v.total?Math.round(100*v.conteos[k]/v.total)+'%':'';
  });
- $('cnt').textContent=v.total?(v.aciertos+' de '+v.total+' acertaron 🎉'):'Nadie respondió esta vez 😅';
+ const respuestasLabel=v.total===1?'1 persona respondió':`${v.total} personas respondieron`;
+ $('cnt').textContent=v.total?`👥 ${respuestasLabel} · ${v.aciertos} acertaron 🎉`:'Nadie respondió esta vez 😅';
  setTimeout(()=>play('ok',v.aciertos>0),250);
  ranking(v.ranking);
 }
 
 function aplicarPausa(estadoPausa){
  pausado=!!estadoPausa;
- $('pause-banner').classList.toggle('show',pausado);
+ const banner=$('pause-banner');
+ banner.classList.toggle('show',pausado);
+ banner.setAttribute('aria-hidden',String(!pausado));
  $('ans').classList.toggle('ticking',!pausado&&!$('ans').querySelector('.ok'));
 }
 

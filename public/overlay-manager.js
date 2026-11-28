@@ -115,6 +115,7 @@
   class TriviaOverlayManager {
     constructor({
       frame,
+      standbyFrame = null,
       socket,
       windowObject = window,
       locationObject = windowObject.location,
@@ -125,6 +126,11 @@
     }) {
       if (!frame || !socket) throw new TypeError('Overlay manager needs an iframe and a Socket.IO client.');
       this.frame = frame;
+      this.primaryFrame = frame;
+      this.standbyFrame = standbyFrame;
+      this.activeFrame = frame;
+      this.loadingFrame = frame;
+      this.nextFrame = standbyFrame || frame;
       this.socket = socket;
       this.window = windowObject;
       this.origin = locationObject.origin;
@@ -149,6 +155,7 @@
       this.handleLoad = this.handleLoad.bind(this);
       this.window.addEventListener('message', this.handleMessage);
       this.frame.addEventListener('load', this.handleLoad);
+      if (this.standbyFrame) this.standbyFrame.addEventListener('load', this.handleLoad);
       this.socketHandlers = new Map();
       this.bindSocketEvents();
       const general = this.resolve('General');
@@ -218,17 +225,21 @@
 
     loadOverlay(category, path) {
       if (this.destroyed) return;
+      const isFirstLoad = !this.session;
       this.clearPendingSwitch();
       this.clearLoadTimer();
       this.currentCategory = category;
       this.currentPath = path;
+      this.loadingFrame = this.standbyFrame && !isFirstLoad
+        ? (this.activeFrame === this.primaryFrame ? this.standbyFrame : this.primaryFrame)
+        : this.activeFrame;
       this.session = this.createSession();
       this.ready = false;
       this.initialized = false;
       this.initSent = false;
       const url = new URL(path, this.origin);
       url.searchParams.set('overlaySession', this.session);
-      this.frame.src = url.href;
+      this.loadingFrame.src = url.href;
       this.loadTimer = setTimeout(() => {
         if (!this.ready) this.handleLoadFailure(category, path);
       }, this.loadTimeoutMs);
@@ -244,7 +255,7 @@
     handleLoad() {
       if (!this.session) return;
       try {
-        const loaded = new URL(this.frame.contentWindow.location.href);
+        const loaded = new URL(this.loadingFrame.contentWindow.location.href);
         if (loaded.searchParams.get('overlaySession') !== this.session) return;
       } catch (_error) {
         return;
@@ -253,7 +264,7 @@
     }
 
     handleMessage(event) {
-      if (this.destroyed || event.origin !== this.origin || event.source !== this.frame.contentWindow) return;
+      if (this.destroyed || event.origin !== this.origin || event.source !== this.loadingFrame.contentWindow) return;
       const message = event.data;
       if (!message || typeof message !== 'object' || message.session !== this.session) return;
       if (message.type === 'trivia-overlay:ready') {
@@ -264,6 +275,15 @@
       if (message.type === 'trivia-overlay:initialized' && this.initSent) {
         this.initialized = true;
         this.clearLoadTimer();
+        if (this.standbyFrame && this.loadingFrame !== this.activeFrame) {
+          const oldFrame = this.activeFrame;
+          this.activeFrame = this.loadingFrame;
+          this.frame = this.activeFrame;
+          this.loadingFrame.classList.add('overlay-active');
+          this.loadingFrame.classList.remove('overlay-inactive');
+          oldFrame.classList.add('overlay-inactive');
+          oldFrame.classList.remove('overlay-active');
+        }
         if (this.stateVersion > this.sentVersion) this.postUpdate('estado', null);
         return;
       }
@@ -297,7 +317,8 @@
     }
 
     post(message) {
-      this.frame.contentWindow.postMessage({ ...message, session: this.session }, this.origin);
+      const target = message.type === 'trivia-overlay:init' ? this.loadingFrame : this.activeFrame;
+      target.contentWindow.postMessage({ ...message, session: this.session }, this.origin);
     }
 
     handleLoadFailure(category, path) {
@@ -326,7 +347,8 @@
       this.clearPendingSwitch();
       this.clearLoadTimer();
       this.window.removeEventListener('message', this.handleMessage);
-      this.frame.removeEventListener('load', this.handleLoad);
+      this.primaryFrame.removeEventListener('load', this.handleLoad);
+      if (this.standbyFrame) this.standbyFrame.removeEventListener('load', this.handleLoad);
       for (const [name, handler] of this.socketHandlers) {
         if (typeof this.socket.off === 'function') this.socket.off(name, handler);
       }

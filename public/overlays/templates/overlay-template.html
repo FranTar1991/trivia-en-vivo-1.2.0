@@ -9,7 +9,17 @@
     html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#111;color:#fff;font:600 3vw/1.25 system-ui,sans-serif}
     #screen{width:min(100vw,56.25vh);height:100vh;margin:auto;padding:4vh 4vw;display:flex;flex-direction:column;gap:2vh}
     #title,#counter,#timer,#ranking{padding:1vh 2vw;border:1px solid #777;border-radius:1rem}
-    #question{flex:1;display:grid;place-items:center;text-align:center;font-size:1.35em}
+    /* Keep question text clear of the overlapping countdown in adapted layouts. */
+    #question{flex:1;min-height:0;display:grid;place-items:center;text-align:center;padding:1vh 2vw 3vh;overflow:hidden;font-size:1.35em}
+    #fact{position:fixed;z-index:30;top:62%;right:4vw;width:min(54vw,48vh);max-height:17vh;overflow-y:auto;display:none;padding:1.2vh 2vw;border:1px solid #777;border-radius:1rem;background:rgba(17,17,17,.94);box-shadow:0 1vh 2vh rgba(0,0,0,.7);backdrop-filter:blur(9px);pointer-events:none}
+    #fact.show{display:block}
+    #pause-banner{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:5vw;background:radial-gradient(ellipse at center,rgba(255,211,91,.18),rgba(7,5,15,.94) 55%,rgba(1,1,6,.98));backdrop-filter:blur(8px)}
+    #pause-banner.show{display:flex}
+    #pause-box{width:min(90vw,56vh);padding:6vw 5vw;border:2px solid #f6c84b;border-radius:1.5rem;background:linear-gradient(145deg,#261c3e,#070511);box-shadow:0 1rem 3rem #000b,0 0 1rem #f6c84b66;text-align:center;animation:pausePop .65s cubic-bezier(.2,1.2,.4,1) both}
+    #pause-title{display:flex;flex-direction:column;gap:.1em;margin:0;font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(1.6rem,7vw,4rem);line-height:1.02;letter-spacing:.05em;color:#fff}
+    #pause-title .pause-action{margin-top:.15em;font-size:1.2em;color:#f6c84b}
+    @keyframes pausePop{from{opacity:0;transform:translateY(2vh) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @media(prefers-reduced-motion:reduce){#pause-box{animation:none}}
     #answers{display:grid;grid-template-columns:1fr 1fr;gap:1vh}
     #answers li{padding:1vh;border:1px solid #777;border-radius:.75rem;list-style:none}
     #ranking{min-height:10vh}
@@ -20,22 +30,30 @@
     <header id="title"></header>
     <div id="counter"></div>
     <section id="question"></section>
+    <aside id="fact" aria-live="polite"></aside>
     <ol id="answers"></ol>
     <div id="timer"></div>
     <section id="ranking" aria-label="Ranking"></section>
   </main>
+  <aside id="pause-banner" aria-hidden="true">
+    <div id="pause-box"><h2 id="pause-title" aria-label="¿TE CREES TAN INTELIGENTE? ¡DEMÚESTRALO!"><span>¿TE CREES TAN INTELIGENTE?</span><span class="pause-action">¡DEMÚESTRALO!</span></h2></div>
+  </aside>
   <script>
     const session=new URLSearchParams(location.search).get('overlaySession');
     const elements={
       title:document.getElementById('title'),counter:document.getElementById('counter'),
       question:document.getElementById('question'),answers:document.getElementById('answers'),
-      timer:document.getElementById('timer'),ranking:document.getElementById('ranking')
+      timer:document.getElementById('timer'),ranking:document.getElementById('ranking'),
+      pause:document.getElementById('pause-banner')
     };
     let clock=null,currentState={};
     function update(state){
       if(!state)return;
       currentState={...currentState,...state};
       state=currentState;
+      const paused=!!state.pausado||state.fase==='pausa';
+      elements.pause.classList.toggle('show',paused);
+      elements.pause.setAttribute('aria-hidden',String(!paused));
       const q=state.pregunta;
       elements.title.textContent=state.configuracion?.tituloJuego||'';
       elements.counter.textContent=state.counter||(q?`Ronda ${q.ronda||1} · Pregunta ${q.n||1} de ${q.total||1}`:'');

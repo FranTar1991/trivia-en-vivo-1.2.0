@@ -1,7 +1,7 @@
 # Trivia overlays
 
 The player page is an isolated HTML document loaded inside the root page's
-iframe. The root page and `overlay-manager.js` own the single Socket.IO
+iframes. The root page and `overlay-manager.js` own the single Socket.IO
 connection. Overlay documents never connect to the game server and never
 control the game timer or score.
 
@@ -21,6 +21,12 @@ Every registered overlay exposes `window.TriviaOverlay` with these methods:
 - `setLeaderboard(players)`: render the current ordered leaderboard.
 - `updatePlayer(rank, playerData)`: update one displayed leaderboard row.
 - `destroy()`: stop local timers, animation loops, and listeners before unload.
+
+Each presentation declares its localized category in `data-category` on the
+root `<html>` element. The shared runtime appends that category to the live
+game title so viewers can identify the active theme. The combined title may
+wrap to two lines; the runtime reduces its font size as needed instead of
+truncating the text.
 
 The overlay posts `trivia-overlay:ready` to its parent with the session token
 from the `overlaySession` query parameter. It accepts only same-origin
@@ -47,7 +53,14 @@ shared runtime: `hook-title`, `num`, `qbox`, `q`, `timer`, `ring`, `t`, `ans`,
 readable at a 9:16 phone viewport. Do not add a Socket.IO client or duplicate
 server timing, scoring, or progression. Prefer loading `./general.js`; if a
 theme has its own client code, it must implement the complete interface and
-handshake above.
+handshake above. Preserve bottom padding in the question panel for the
+overlapping countdown; the shared runtime starts at the standard question font
+size and reduces it only when measured text height exceeds the panel's usable
+height. Keep the explanation fact as a floating, high-contrast banner beside
+the answers and above the lower live-chat comment area; include the same hook
+and positioning in new theme templates. The pause screen is a full-screen
+invitation to join, using concise challenge copy and the theme-accented design
+in the shared template.
 
 ## Registering another overlay
 
@@ -64,3 +77,8 @@ handshake above.
 Category matching ignores case, accents, and repeated whitespace. Unregistered
 categories load General. The manager keeps an overlay loaded for consecutive
 questions in the same registered category.
+
+When a registered category changes, the manager loads and initializes the next
+presentation in a hidden standby iframe. It shows that iframe only after the
+ready/init handshake completes, keeping the current presentation visible during
+document loading.

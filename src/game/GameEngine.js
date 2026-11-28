@@ -2,6 +2,7 @@ const {
   ARCHIVO,
   SEGUNDOS,
   PAUSA_REVELAR,
+  GRACIA_RESPUESTA_MS,
   PAUSA_FIN_RONDA,
   TOP_LIMIT,
   TITULO_JUEGO_PREDETERMINADO,
@@ -18,6 +19,7 @@ class GameEngine {
     questionRepository = new QuestionRepository(ARCHIVO),
     segundos = SEGUNDOS,
     pausaRevelar = PAUSA_REVELAR,
+    graciaRespuestaMs = GRACIA_RESPUESTA_MS,
     pausaFinRonda = PAUSA_FIN_RONDA,
     topLimit = TOP_LIMIT,
     setNumber = 1,
@@ -30,6 +32,7 @@ class GameEngine {
     this.SEGUNDOS = segundos;
     this.tituloJuego = tituloJuego;
     this.PAUSA_REVELAR = pausaRevelar;
+    this.GRACIA_RESPUESTA_MS = Math.max(0, Number(graciaRespuestaMs) || 0);
     this.PAUSA_FIN_RONDA = pausaFinRonda;
     this.setNumber = setNumber;
 
@@ -42,6 +45,9 @@ class GameEngine {
     this.accionPendiente = null;
     this.actual = null;
     this.endsAt = 0;
+    this.graciaActiva = false;
+    this.graciaHasta = null;
+    this.graciaRestanteMs = 0;
     this.respuestas = new Map();
     this.timer = null;
     this.ultimo = null;
@@ -150,8 +156,11 @@ class GameEngine {
 
     if (cambio && this.fase === 'pregunta') {
       clearTimeout(this.timer);
+      this.graciaActiva = false;
+      this.graciaHasta = null;
+      this.graciaRestanteMs = 0;
       this.endsAt = Date.now() + duracion * 1000;
-      this.timer = setTimeout(() => this.revelar(), duracion * 1000);
+      this.timer = setTimeout(() => this.iniciarGraciaRespuestas(), duracion * 1000);
       this.emit('reanudar_pregunta', {
         endsAt: this.endsAt,
         ahora: Date.now(),
@@ -160,6 +169,9 @@ class GameEngine {
     } else if (cambio && this.fase === 'pausa' && this.faseAntesPausa === 'pregunta') {
       this.restanteMs = duracion * 1000;
       this.endsAt = Date.now() + this.restanteMs;
+      this.graciaActiva = false;
+      this.graciaHasta = null;
+      this.graciaRestanteMs = 0;
       this.emit('reanudar_pregunta', {
         endsAt: this.endsAt,
         ahora: Date.now(),
@@ -389,7 +401,13 @@ class GameEngine {
     this.accionPendiente = null;
 
     if (this.fase === 'pregunta') {
-      this.restanteMs = Math.max(0, this.endsAt - Date.now());
+      if (this.graciaActiva || Date.now() >= this.endsAt) {
+        this.graciaActiva = true;
+        this.graciaHasta ??= this.endsAt + this.GRACIA_RESPUESTA_MS;
+        this.graciaRestanteMs = Math.max(0, this.graciaHasta - Date.now());
+      } else {
+        this.restanteMs = Math.max(0, this.endsAt - Date.now());
+      }
     } else if (this.fase === 'revelar') {
       const lista = this.preguntasActuales();
       const esUltima = lista.length > 0 && this.idx >= lista.length - 1;
@@ -414,16 +432,31 @@ class GameEngine {
 
     if (anterior === 'pregunta') {
       this.fase = 'pregunta';
-      const espera = this.restanteMs > 0 ? this.restanteMs : this.SEGUNDOS * 1000;
-      this.endsAt = Date.now() + espera;
-      this.restanteMs = 0;
-      this.emit('reanudar_pregunta', {
-        endsAt: this.endsAt,
-        ahora: Date.now(),
-        segundos: this.SEGUNDOS
-      });
-      this.emit('pausa', { pausado: false });
-      this.timer = setTimeout(() => this.revelar(), espera);
+      if (this.graciaActiva) {
+        this.graciaHasta = Date.now() + this.graciaRestanteMs;
+        this.graciaRestanteMs = 0;
+        this.restanteMs = 0;
+        this.emit('reanudar_pregunta', {
+          endsAt: this.endsAt,
+          ahora: Date.now(),
+          segundos: this.SEGUNDOS
+        });
+        this.emit('pausa', { pausado: false });
+        this.timer = setTimeout(() => this.revelar(), Math.max(0, this.graciaHasta - Date.now()));
+      } else {
+        const espera = this.restanteMs > 0 ? this.restanteMs : this.SEGUNDOS * 1000;
+        this.endsAt = Date.now() + espera;
+        this.graciaActiva = false;
+        this.graciaHasta = null;
+        this.restanteMs = 0;
+        this.emit('reanudar_pregunta', {
+          endsAt: this.endsAt,
+          ahora: Date.now(),
+          segundos: this.SEGUNDOS
+        });
+        this.emit('pausa', { pausado: false });
+        this.timer = setTimeout(() => this.iniciarGraciaRespuestas(), espera);
+      }
     } else if (anterior === 'revelar') {
       this.fase = 'revelar';
       this.emit('pausa', { pausado: false });
@@ -507,11 +540,14 @@ class GameEngine {
     this.respuestas = new Map();
     this.ultimo = null;
     this.fase = 'pregunta';
+    this.graciaActiva = false;
+    this.graciaHasta = null;
+    this.graciaRestanteMs = 0;
     this.endsAt = Date.now() + this.SEGUNDOS * 1000;
     this.emit('pregunta', this.pubQ());
     this.emitirEstadoControl();
     console.log(`[RONDA ${this.rondaIdx + 1}/${this.rondas.length} | PREGUNTA ${this.idx + 1}/${lista.length}] ${this.actual.texto} (Correcta: ${this.actual.correcta})`);
-    this.timer = setTimeout(() => this.revelar(), this.SEGUNDOS * 1000);
+    this.timer = setTimeout(() => this.iniciarGraciaRespuestas(), this.SEGUNDOS * 1000);
   }
 
   finRonda() {
@@ -539,9 +575,18 @@ class GameEngine {
     this.timer = setTimeout(() => this.avanzarDespuesDeRonda(), this.PAUSA_FIN_RONDA);
   }
 
+  iniciarGraciaRespuestas() {
+    if (this.fase !== 'pregunta') return;
+    this.graciaActiva = true;
+    this.graciaHasta = this.endsAt + this.GRACIA_RESPUESTA_MS;
+    const restante = Math.max(0, this.graciaHasta - Date.now());
+    this.timer = setTimeout(() => this.revelar(), restante);
+  }
+
   revelar({ saltar = false } = {}) {
     if (this.fase !== 'pregunta') return;
     clearTimeout(this.timer);
+    this.graciaActiva = false;
     this.fase = 'revelar';
 
     const conteos = { 1: 0, 2: 0, 3: 0, 4: 0 };
@@ -566,6 +611,7 @@ class GameEngine {
       ranking: leaderboard,
       esUltima
     };
+    this.emit('conteo', this.respuestas.size);
     this.emit('revelar', this.ultimo);
     this.emitirEstadoControl();
     console.log('[RANKING]', leaderboard.map((j, i) => `${i + 1}. ${j.nombre}: ${j.puntos} pts (${j.aciertos} aciertos)`).join(' | ') || 'Sin puntos aún');
@@ -579,6 +625,11 @@ class GameEngine {
 
   responder(id, nombre, texto, avatar) {
     if (this.fase !== 'pregunta') return;
+    const limiteRespuesta = this.graciaHasta ?? this.endsAt + this.GRACIA_RESPUESTA_MS;
+    if (Date.now() > limiteRespuesta) {
+      this.revelar();
+      return;
+    }
     if (!id || this.respuestas.has(id)) return;
 
     const m = String(texto || '').trim().match(/^(?:opci[oó]n\s*)?([1-4])\s*[).:!]?$/i);

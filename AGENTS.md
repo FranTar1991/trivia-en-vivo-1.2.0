@@ -100,9 +100,9 @@ changes.
         game timer and closing TikTok, Socket.IO, and HTTP resources.
 -   `src/config/index.js`
     -   Owns environment-variable reads and application defaults, plus
-        the default game title, allowed runtime question durations, and
-        root `preguntas.txt` path. Keep existing variable names and
-        defaults compatible with local startup.
+        the default game title, allowed runtime question durations, fixed
+        3-second answer grace, and root `preguntas.txt` path. Keep existing
+        variable names and defaults compatible with local startup.
 -   `src/questions/QuestionRepository.js`
     -   Reads and parses numbered question banks (`preguntas.txt`,
         `preguntas2.txt`, etc.) and groups valid questions by round.
@@ -208,9 +208,12 @@ changes.
         treatments based on that reference for the stage and panels.
         Keep decorative art text-free, retain the continuously rising
         gold particles behind the interface, and preserve the independent
-        configurable game title and 9:16 layout.
+        configurable game title followed by the overlay's localized category
+        name. Keep each theme's title base font size aligned with General. Let
+        the full title wrap to at most two lines and shrink its font only as
+        needed; do not truncate it. Preserve the 9:16 layout.
     -   Follow the supplied Gemini broadcast reference: live/counter
-        pills, crown-topped metallic title, magenta instruction strip,
+        pills, crown-topped metallic title with its category name, magenta instruction strip,
         question and answer column with a trophy pedestal, and a separate
         live ranking panel. Keep the title as plain configurable text.
     -   The manager registers General, History (`public/overlays/history.html`),
@@ -229,7 +232,13 @@ changes.
         `trivia-wildlife.html` were adapted without copying sample question
         or player data.
     -   The countdown circle overlaps the question panel slightly; keep
-        its existing elapsed-time ring behavior. Answer cards use layered
+        enough bottom padding in every overlay and the template to keep
+        question text clear. Start at the normal font size and shrink only
+        when the measured text does not fit. Show the explanation fact in a
+        floating, high-contrast banner beside the answers, above the lower
+        live-chat area. Style the pause screen as a full-screen invitation to
+        join, using the approved short challenge text. Keep its existing
+        elapsed-time ring behavior. Answer cards use layered
         shading, panel corners stay rounded, and a small trophy extends
         above the live-ranking frame.
 -   `public/control.html`
@@ -327,6 +336,11 @@ letter keys or translation layers.
     countdown reflects server timing data; changing only the HTML
     countdown display is not sufficient to change the actual question
     duration.
+-   Answers received up to 3 seconds after the published deadline are
+    accepted while the displayed countdown remains at zero. The deadline is
+    not extended; correct answers in this grace period receive the base score
+    without a remaining-time bonus. The final response count and ranking
+    include these answers before reveal.
 -   Skipping an active question reveals its correct answer briefly, then
     advances to the next question without waiting for the question timer.
     A skipped final question still follows the normal round/set transition.
@@ -536,7 +550,7 @@ in this file.
   round/set champion records, and next-set mode to manual; TikTok connection
   remains available. Added focused engine and control-routing tests.
 - 2026-11-27: Added live game-title and question-duration controls. The
-  title defaults to “Quién es el más inteligente” and is limited to 35
+  title defaults to “¿Qué tanto sabes de ” and is limited to 35
   characters. Runtime durations are 15, 20, 25, and 30 seconds; changing
   an active question resets its countdown. Settings synchronize through
   the engine to the player overlay and simulator without restarting.
@@ -712,3 +726,71 @@ in this file.
   `trivia-futbol.html` presentation while retaining the shared `general.js`
   runtime, phase hooks, and host/iframe message protocol. Focused overlay and
   simulator tests, inline-script syntax, and diff checks passed.
+- 2026-11-28: Added a standby iframe for category transitions. The outgoing
+  overlay remains visible while the incoming page loads and initializes, then
+  the host swaps visibility after the validated overlay handshake. Socket.IO
+  remains owned by the host and timing/state contracts are unchanged. Updated
+  `public/index.html`, `public/overlay-manager.js`,
+  `public/overlays/README.md`, and `tests/overlay_manager.test.js`. Focused
+  overlay-manager tests, JavaScript syntax, and `git diff --check` passed.
+- 2026-11-28: Polished category swaps with a 380 ms crossfade and subtle scale
+  transition, while keeping the previous overlay visible through the fade-out.
+  Added reduced-motion handling in `public/index.html`; game and overlay
+  messaging behavior is unchanged.
+- 2026-11-28: Fixed transition selectors for both iframe positions so swaps
+  animate on every category change, with a more visible fade/scale and delayed
+  outgoing visibility. Renamed the ranking panel heading to `Ranking` in all
+  registered overlays. Updated `tests/overlay_manager.test.js`; focused tests,
+  syntax check, and diff check passed.
+- 2026-11-28: Added each presentation's localized category name after the live
+  configurable game title (for example, `¿Qué tanto sabes de Historia?`). The
+  shared overlay runtime reads `data-category` from each
+  presentation document and sizes the combined title to fit. Updated all nine
+  overlay documents, `public/overlays/general.js`, overlay documentation, and
+  contract coverage. Overlay-manager tests, runtime syntax, and diff checks
+  passed.
+- 2026-11-28: Reduced question text sizing and increased the question panel's
+  bottom padding in all nine overlays to keep text clear of the overlapping
+  countdown. The shared renderer now shrinks unusually long questions until
+  they fit the available panel height. Updated overlay CSS and
+  `public/overlays/general.js`; JavaScript syntax and diff checks passed.
+- 2026-11-28: Changed the combined game title and category from truncated
+  single-line text to natural wrapping, with the shared renderer measuring and
+  shrinking the title only as needed to fit within two lines. Updated all nine
+  overlay title styles and `public/overlays/general.js`.
+- 2026-11-28: Restored the previous question font sizes after review and kept
+  the added bottom padding in all nine question panels. The countdown remains
+  clear of the question while the established text sizing is preserved.
+- 2026-11-28: Added the shared question-panel bottom padding to the reusable
+  template, aligned every category title base size with General, and updated
+  question rendering to shrink text only when its measured height exceeds the
+  padded panel. The font reduction proceeds in small steps from the normal
+  size, stopping once the question fits. Updated the nine registered overlays,
+  `public/overlays/templates/overlay-template.html`, and shared runtime/docs.
+- 2026-11-28: Increased theme title readability after review by removing the
+  `.78` title zoom, widening themed title banners to 80%, and moving the side
+  ornaments outward to preserve spacing. The title fitter now keeps a 4.4
+  font-size floor for ordinary configured titles while retaining two-line fit.
+- 2026-11-28: Fixed the leaderboard renderer so it removes the empty-state
+  prompt as soon as player rows are present. Updated `public/overlays/general.js`;
+  the shared runtime applies to all registered themes.
+- 2026-11-28: Moved the explanation fact from the flow below the answer stack
+  to a floating banner on the right beside the answers and above the lower
+  live-chat area. Added matching positioning to all nine presentations and the
+  reusable overlay template; the existing reveal event and fact content remain
+  unchanged.
+- 2026-11-28: Changed the default game title to `¿Qué tanto sabes de ` in the
+  server configuration and control panel. The shared title renderer attaches
+  the localized category directly and closes the question (for example,
+  `¿Qué tanto sabes de Fútbol?`). Updated the simulator's expected default and
+  project documentation.
+- 2026-11-28: Added a fixed 3-second answer grace after the question deadline.
+  The published deadline and visible countdown remain unchanged; reveal waits
+  until the grace closes, then includes late response counts and base points
+  for correct late answers. Pause/resume and runtime duration changes preserve
+  their existing control behavior.
+- 2026-11-28: Reworked all registered pause screens into animated full-screen
+  invitations with the approved text “¿TE CREES TAN INTELIGENTE?
+  ¡DEMÚESTRALO!” Removed the previous public-chat status line, retained theme
+  accents, and added the same pause screen to the reusable template with proper
+  pause-state accessibility updates.

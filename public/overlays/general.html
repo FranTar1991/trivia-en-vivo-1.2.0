@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Trivia en vivo</title>
+<!doctype html><html lang="es" data-category="General"><head><meta charset="utf-8"><title>Trivia en vivo</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Oswald:wght@600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--u:min(1vw,.5625vh);--gold:#ffc83d;--op1:#e8294b;--op2:#1b72e8;--op3:#e5a400;--op4:#2aa84a}
@@ -43,7 +43,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03010a;font-family:'I
 .hero-laurel.left{left:calc(var(--u)*-.7)}.hero-laurel.right{right:calc(var(--u)*-.7);transform:scaleX(-1)}
 #hook-title{
  position:relative;z-index:1;
- width:88%;margin:0;font-family:'Inter','Poppins',sans-serif;font-weight:900;font-style:italic;font-size:calc(var(--u)*7.3);line-height:1;letter-spacing:-.03em;text-align:center;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ width:88%;margin:0;font-family:'Inter','Poppins',sans-serif;font-weight:900;font-style:italic;font-size:calc(var(--u)*7.3);line-height:1;letter-spacing:-.03em;text-align:center;text-transform:uppercase;white-space:normal;overflow:visible;text-overflow:clip;max-height:100%;
  background:linear-gradient(90deg,#fffbeb 0%,#ffd426 48%,#fff 54%,#dbe4f3 100%);
  -webkit-background-clip:text;
  -webkit-text-fill-color:transparent;
@@ -71,7 +71,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03010a;font-family:'I
 #qbox{
  position:relative;flex:none;height:calc(var(--u)*34);min-height:calc(var(--u)*34);
  display:flex;align-items:center;justify-content:center;text-align:center;
- padding:calc(var(--u)*3.3) calc(var(--u)*3.1) calc(var(--u)*6.7);
+ padding:calc(var(--u)*3.3) calc(var(--u)*3.1) calc(var(--u)*10.2);
  border-radius:calc(var(--u)*3.15);
  background:radial-gradient(ellipse at 50% 25%,rgba(64,28,138,.65) 0%,rgba(22,10,56,.92) 68%,rgba(14,7,38,.97) 100%);
  box-shadow:0 calc(var(--u)*1.7) calc(var(--u)*3.7) rgba(0,0,0,.8),0 0 calc(var(--u)*3) rgba(255,185,35,.25),inset 0 0 calc(var(--u)*3.7) rgba(109,40,217,.35);
@@ -82,7 +82,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03010a;font-family:'I
 .q-watermark{position:absolute;font-family:'Inter',sans-serif;font-weight:900;color:rgba(167,139,250,.09);pointer-events:none;line-height:1}
 .q-wm-1{top:calc(var(--u)*2.2);right:calc(var(--u)*2.4);font-size:calc(var(--u)*12.2);transform:rotate(8deg)}
 .q-wm-2{bottom:calc(var(--u)*3.1);left:calc(var(--u)*3);font-size:calc(var(--u)*11.7);transform:rotate(-10deg)}
-#q{position:relative;z-index:4;font-weight:800;font-size:calc(var(--u)*5.1);line-height:1.18;text-shadow:0 calc(var(--u)*.35) calc(var(--u)*.9) rgba(0,0,0,.65)}
+#q{position:relative;z-index:4;max-width:100%;max-height:100%;overflow:hidden;overflow-wrap:anywhere;font-weight:800;font-size:calc(var(--u)*5.1);line-height:1.18;text-shadow:0 calc(var(--u)*.35) calc(var(--u)*.9) rgba(0,0,0,.65)}
 
 #timer{position:relative;z-index:10;align-self:center;flex:none;width:calc(var(--u)*20.7);height:calc(var(--u)*20.7);margin-top:calc(var(--u)*-7.3);margin-bottom:calc(var(--u)*2.2);display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle,#181030 0%,#0b0718 72%,#05030c 100%);box-shadow:0 calc(var(--u)*1.1) calc(var(--u)*2.8) rgba(0,0,0,.9),0 0 calc(var(--u)*2.6) rgba(255,190,30,.35),inset 0 0 calc(var(--u)*1.7) rgba(0,0,0,.95)}
 #timer svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
@@ -368,6 +368,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03010a;font-family:'I
 @media(max-height:700px){#champion-screen{padding-top:12px;padding-bottom:12px}#champion-title{font-size:clamp(2.8rem,10vh,5.2rem);margin-top:7px}#champion-rule{margin:10px 0 14px}.champion-avatar-wrap{width:clamp(135px,min(36vw,25vh),230px)}.champion-name{margin-top:17px;font-size:clamp(1.7rem,6vh,2.6rem)}.champion-wins{margin-top:7px}}
 @media(max-width:380px){.champion-players.co-champions{gap:6px}.champion-players.co-champions .champion-name{font-size:clamp(.76rem,3.5vw,1rem)}}
 @media(prefers-reduced-motion:reduce){#champion-screen::before,.champion-avatar-wrap,.champion-confetti-piece{animation-duration:30s}#champion-screen.show #champion-stage{animation-duration:.01ms}}
+
+/* Floating explanation: positioned beside the choices and above the live-chat area. */
+#fact{position:fixed!important;z-index:30!important;right:calc(var(--u)*3)!important;top:62%!important;width:calc(var(--u)*53)!important;max-height:calc(var(--u)*17)!important;overflow-y:auto;pointer-events:none;backdrop-filter:blur(9px);box-shadow:0 calc(var(--u)*.8) calc(var(--u)*2.8) rgba(0,0,0,.82),0 0 calc(var(--u)*1.6) rgba(255,220,130,.22)}
+
+/* High-impact waiting screen for attracting players before the live round. */
+#pause-banner{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,rgba(255,211,91,.18),rgba(7,5,15,.91) 48%,rgba(1,1,6,.97));backdrop-filter:blur(8px)}
+#pause-banner::before{content:"";position:absolute;z-index:0;inset:-35%;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 12deg,rgba(255,225,150,.075) 12deg 13deg,transparent 13deg 24deg);mask-image:radial-gradient(ellipse at center,#000 0%,transparent 72%);animation:pauseRays 80s linear infinite}
+#pause-box{position:relative;z-index:1;isolation:isolate;overflow:hidden;width:min(calc(var(--u)*90),90vw);max-width:90vw;padding:calc(var(--u)*6.2) calc(var(--u)*5);border-radius:calc(var(--u)*3.8);background:linear-gradient(145deg,rgba(38,28,62,.97),rgba(7,5,17,.98) 72%);border:calc(var(--u)*.48) solid var(--gold);box-shadow:0 calc(var(--u)*1.8) calc(var(--u)*6) rgba(0,0,0,.82),0 0 calc(var(--u)*2.6) rgba(255,205,65,.38),inset 0 0 calc(var(--u)*2) rgba(255,255,255,.08);animation:pausePop .65s cubic-bezier(.2,1.2,.4,1) both}
+#pause-box::before{content:"";position:absolute;z-index:-1;top:0;left:8%;right:8%;height:calc(var(--u)*.42);border-radius:999px;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 calc(var(--u)*1.7) var(--gold)}
+#pause-title{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.55);margin:0;color:#fff;font-family:'Bebas Neue',Impact,sans-serif;font-size:calc(var(--u)*7.2);font-weight:400;letter-spacing:.055em;line-height:1.02;text-align:center;text-wrap:balance;text-shadow:0 calc(var(--u)*.45) calc(var(--u)*1.2) rgba(0,0,0,.95),0 0 calc(var(--u)*1.8) rgba(255,255,255,.12)}
+#pause-title .pause-action{margin-top:calc(var(--u)*.55);font-size:calc(var(--u)*9.2);letter-spacing:.08em;color:var(--gold);text-shadow:0 calc(var(--u)*.45) calc(var(--u)*1.2) rgba(0,0,0,.9),0 0 calc(var(--u)*2.5) rgba(255,210,74,.55)}
+@keyframes pauseRays{to{transform:rotate(360deg)}}
+@keyframes pausePop{from{opacity:0;transform:translateY(calc(var(--u)*2.2)) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#pause-banner::before,#pause-box{animation:none!important}}
 </style></head><body>
 <div id="bg" aria-hidden="true"><div class="bg-layer volumetric-rays"></div><div class="bg-layer edge-flares"></div><div class="floor-streaks"></div><div class="floor-reflection"></div></div><canvas id="fx"></canvas>
 
@@ -379,7 +393,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03010a;font-family:'I
   <div class="banner-flare-top"></div><div class="banner-flare-bottom"></div>
   <img class="hero-laurel left" src="/assets/gemini-hero-laurel.svg" alt="">
   <img class="hero-laurel right" src="/assets/gemini-hero-laurel.svg" alt="">
-  <h1 id="hook-title">Quién es el más inteligente</h1>
+  <h1 id="hook-title">¿Qué tanto sabes de General?</h1>
  </div>
 </div>
 <div id="help" aria-label="Instrucciones del chat">
@@ -409,7 +423,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03010a;font-family:'I
    <img class="mini-trophy-crest" src="/assets/gemini-ranking-trophy.svg" alt="">
    <div class="ranking-header-box">
     <img class="ranking-laurel left" src="/assets/gemini-ranking-laurel.svg" alt="">
-    <h3>Ranking en vivo</h3>
+    <h3>Ranking</h3>
     <img class="ranking-laurel right" src="/assets/gemini-ranking-laurel.svg" alt="">
    </div>
    <div id="rank-scroll"><ol id="rank"></ol>
@@ -431,8 +445,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03010a;font-family:'I
 
 <div id="pause-banner" aria-hidden="true">
  <div id="pause-box">
-  <h2 id="pause-title">⏸ TRIVIA EN PAUSA</h2>
-  <p id="pause-sub">Conversando con el público… ¡Ya regresamos!</p>
+  <h2 id="pause-title" aria-label="¿TE CREES TAN INTELIGENTE? ¡DEMÚESTRALO!"><span class="pause-question">¿TE CREES TAN INTELIGENTE?</span><span class="pause-action">¡DEMÚESTRALO!</span></h2>
  </div>
 </div>
 

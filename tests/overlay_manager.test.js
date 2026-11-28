@@ -17,6 +17,7 @@ class FakeFrame {
     this.listeners = new Map();
     this.messages = [];
     this.loadCount = 0;
+    this.classList = { add() {}, remove() {} };
     this.contentWindow = {
       location: { href: 'about:blank' },
       postMessage: (message, origin) => this.messages.push({ message, origin })
@@ -190,6 +191,21 @@ test('plays exit transition before switching from an initialized question to ano
   manager.destroy();
 });
 
+test('keeps the active overlay visible until the next iframe has initialized', () => {
+  const standby = new FakeFrame();
+  const { manager, frame: primary, socket, windowObject } = createHarness({ overlays: overlayList, standbyFrame: standby, exitTransitionMs: 0 });
+  socket.receive('estado', { fase: 'pregunta', pregunta: { tema: 'General', texto: 'Primera' }, ranking: [] });
+  primary.ready(windowObject, windowObject.location.origin);
+  primary.initialized(windowObject, windowObject.location.origin);
+  socket.receive('pregunta', { tema: 'History', texto: 'Siguiente' });
+  assert.equal(standby.loadCount, 1);
+  assert.equal(manager.activeFrame, primary, 'the old overlay remains active while the new page loads');
+  standby.ready(windowObject, windowObject.location.origin);
+  standby.initialized(windowObject, windowObject.location.origin);
+  assert.equal(manager.activeFrame, standby, 'the new overlay becomes active after initialization');
+  manager.destroy();
+});
+
 test('registers History, Mathematics, Football, Science and technology, English, Wildlife, Human body, and Countries and capitals in DEFAULT_OVERLAYS with contract-compliant overlays and no sample data', () => {
   const { manager } = createHarness();
   assert.equal(manager.resolve('History').path, '/overlays/history.html');
@@ -254,6 +270,8 @@ test('registers History, Mathematics, Football, Science and technology, English,
   for (const { file, forbidden } of overlayChecks) {
     const filePath = path.join(__dirname, '..', 'public', 'overlays', file);
     const html = fs.readFileSync(filePath, 'utf8');
+    assert.match(html, /<h3>Ranking<\/h3>/, `${file} uses the requested ranking title`);
+    assert.match(html, /<html lang="es" data-category="[^"]+">/, `${file} declares its visible title category`);
     for (const requiredId of [
       'id="hook-title"', 'id="num"', 'id="qbox"', 'id="q"',
       'id="timer"', 'id="ring"', 'id="t"', 'id="ans"',
